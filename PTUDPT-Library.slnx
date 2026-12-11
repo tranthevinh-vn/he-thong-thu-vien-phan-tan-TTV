@@ -8,6 +8,7 @@
     <Project Path="src/Library.Worker/Library.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Library.IntegrationTests/Library.IntegrationTests.csproj" />
     <Project Path="tests/Library.Tests/Library.Tests.csproj" />
   </Folder>
 </Solution>

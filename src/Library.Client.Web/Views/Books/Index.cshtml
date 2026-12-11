@@ -1,78 +1,113 @@
-@model Library.Contracts.Dtos.PagedResult<Library.Contracts.Dtos.BookDto>
+@model Library.Client.Web.Models.BooksIndexViewModel
 @{
-    ViewData["Title"] = "Danh sách sách";
-    var query = ViewData["Query"] as string;
-    var totalPages = Model.PageSize > 0 ? (int)Math.Ceiling(Model.Total / (double)Model.PageSize) : 0;
+    ViewData["Title"] = "Danh mục sách";
+    var result = Model.Result;
+    var totalPages = result.PageSize > 0 ? (int)Math.Ceiling(result.Total / (double)result.PageSize) : 0;
+    var hasFilters = !string.IsNullOrWhiteSpace(Model.Query)
+        || !string.IsNullOrWhiteSpace(Model.Category)
+        || Model.ShelfId is not null
+        || Model.AvailableOnly;
 }
 
-<h1>Danh sách sách</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+}
 
-<form method="get" asp-action="Index" class="row g-2 mb-3">
-    <div class="col-md-6">
-        <input type="text" name="q" value="@query" class="form-control"
-               placeholder="Tìm theo tiêu đề, tác giả, ISBN, thể loại..." />
-    </div>
-    <div class="col-auto">
-        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
-    </div>
-</form>
+<section class="catalog-hero">
+    <div class="container">
+        <span class="hero__eyebrow">Kho sách thư viện</span>
+        <h1 class="catalog-hero__title">Tra cứu &amp; đặt mượn sách</h1>
+        <p class="catalog-hero__desc">
+            Tìm theo tên sách, tác giả, ISBN hoặc lọc theo thể loại và kệ sách.
+            Hiện có <strong>@result.Total</strong> đầu sách phù hợp.
+        </p>
 
-<table class="table table-striped align-middle">
-    <thead>
-        <tr>
-            <th>Tiêu đề</th>
-            <th>Tác giả</th>
-            <th>Thể loại</th>
-            <th class="text-center">Tổng bản</th>
-            <th class="text-center">Còn trống</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-    @if (Model.Items.Count == 0)
+        <form method="get" asp-action="Index" class="catalog-filters" role="search">
+            <div class="catalog-filters__search">
+                <label class="form-label" for="q">Từ khoá</label>
+                <input id="q" type="search" name="q" value="@Model.Query" class="form-control"
+                       placeholder="Tên sách, tác giả, ISBN, nhà xuất bản..." />
+            </div>
+
+            <div>
+                <label class="form-label" for="category">Thể loại</label>
+                <select id="category" name="category" class="form-select">
+                    <option value="">Tất cả thể loại</option>
+                    @foreach (var item in Model.Categories)
+                    {
+                        <option value="@item" selected="@(item == Model.Category)">@item</option>
+                    }
+                </select>
+            </div>
+
+            <div>
+                <label class="form-label" for="shelfId">Kệ sách</label>
+                <select id="shelfId" name="shelfId" class="form-select">
+                    <option value="">Tất cả kệ sách</option>
+                    @foreach (var shelf in Model.Shelves)
+                    {
+                        <option value="@shelf.Id" selected="@(shelf.Id == Model.ShelfId)">@shelf.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="catalog-filters__check">
+                <input id="availableOnly" type="checkbox" name="availableOnly" value="true"
+                       class="form-check-input" checked="@Model.AvailableOnly" />
+                <label for="availableOnly" class="form-check-label">Chỉ sách còn trống</label>
+            </div>
+
+            <div class="catalog-filters__actions">
+                <button type="submit" class="btn btn-primary">Lọc sách</button>
+                @if (hasFilters)
+                {
+                    <a class="btn btn-outline-secondary" asp-action="Index">Xoá lọc</a>
+                }
+            </div>
+        </form>
+    </div>
+</section>
+
+<main class="container py-4">
+    @if (result.Items.Count == 0)
     {
-        <tr>
-            <td colspan="6" class="text-center text-muted">Không có sách phù hợp.</td>
-        </tr>
+        <div class="alert alert-warning">
+            Không tìm thấy sách phù hợp. Hãy thử từ khoá khác hoặc bỏ bớt bộ lọc.
+        </div>
     }
     else
     {
-        foreach (var book in Model.Items)
-        {
-            <tr>
-                <td>@book.Title</td>
-                <td>@book.Author</td>
-                <td>@book.Category</td>
-                <td class="text-center">@book.TotalCopies</td>
-                <td class="text-center">
-                    @if (book.AvailableCopies > 0)
-                    {
-                        <span class="badge bg-success">@book.AvailableCopies</span>
-                    }
-                    else
-                    {
-                        <span class="badge bg-secondary">0</span>
-                    }
-                </td>
-                <td>
-                    <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@book.Id">Chi tiết</a>
-                </td>
-            </tr>
-        }
-    }
-    </tbody>
-</table>
+        <div class="catalog-grid mb-4">
+            @foreach (var book in result.Items)
+            {
+                <partial name="_BookCard" model="Library.Client.Web.Models.BookCardViewModel.FromDto(book)" />
+            }
+        </div>
 
-<nav aria-label="Phân trang">
-    <ul class="pagination">
-        <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
-            <a class="page-link" asp-action="Index" asp-route-q="@query" asp-route-page="@(Model.Page - 1)">Trước</a>
-        </li>
-        <li class="page-item disabled">
-            <span class="page-link">Trang @Model.Page / @(totalPages == 0 ? 1 : totalPages)</span>
-        </li>
-        <li class="page-item @(Model.Page >= totalPages ? "disabled" : "")">
-            <a class="page-link" asp-action="Index" asp-route-q="@query" asp-route-page="@(Model.Page + 1)">Sau</a>
-        </li>
-    </ul>
-</nav>
+        <nav aria-label="Phân trang sách">
+            <ul class="pagination">
+                <li class="page-item @(result.Page <= 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-q="@Model.Query"
+                       asp-route-category="@Model.Category"
+                       asp-route-shelfId="@Model.ShelfId"
+                       asp-route-availableOnly="@Model.AvailableOnly"
+                       asp-route-page="@(result.Page - 1)">Trước</a>
+                </li>
+                <li class="page-item disabled">
+                    <span class="page-link">Trang @result.Page / @(totalPages == 0 ? 1 : totalPages)</span>
+                </li>
+                <li class="page-item @(result.Page >= totalPages ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-q="@Model.Query"
+                       asp-route-category="@Model.Category"
+                       asp-route-shelfId="@Model.ShelfId"
+                       asp-route-availableOnly="@Model.AvailableOnly"
+                       asp-route-page="@(result.Page + 1)">Sau</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</main>

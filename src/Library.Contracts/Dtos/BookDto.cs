@@ -7,6 +7,8 @@ public class BookDto
     public string Author { get; set; } = string.Empty;
     public string Isbn { get; set; } = string.Empty;
     public string Category { get; set; } = string.Empty;
+    public string CoverTheme { get; set; } = "tech";
+    public string? ShelfName { get; set; }
     public int TotalCopies { get; set; }
     public int AvailableCopies { get; set; }
 }

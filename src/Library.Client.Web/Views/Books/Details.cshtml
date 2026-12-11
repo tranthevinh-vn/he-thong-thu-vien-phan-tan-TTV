@@ -1,70 +1,132 @@
 @model Library.Client.Web.Models.BookDetailsViewModel
 @{
-    ViewData["Title"] = "Chi tiết sách";
+    ViewData["Title"] = Model.Book.Title;
     var book = Model.Book;
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
 }
 
-<h1>@book.Title</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+}
 
-<dl class="row">
-    <dt class="col-sm-3">Tác giả</dt>
-    <dd class="col-sm-9">@book.Author</dd>
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a asp-action="Index">Sách</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@book.Title</li>
+    </ol>
+</nav>
 
-    <dt class="col-sm-3">ISBN</dt>
-    <dd class="col-sm-9">@book.Isbn</dd>
-
-    <dt class="col-sm-3">Thể loại</dt>
-    <dd class="col-sm-9">@book.Category</dd>
-
-    <dt class="col-sm-3">Số bản</dt>
-    <dd class="col-sm-9">@book.AvailableCopies / @book.TotalCopies còn trống</dd>
-</dl>
-
-@if (book.AvailableCopies > 0)
-{
-    <div class="card mb-4">
-        <div class="card-body">
-            <h5 class="card-title">Đặt mượn sách</h5>
-            <form method="post" asp-controller="Reservations" asp-action="Create" class="row g-2 align-items-end">
-                <input type="hidden" name="bookId" value="@book.Id" />
-                <div class="col-md-5">
-                    <label class="form-label" for="userId">Người mượn</label>
-                    <select id="userId" name="userId" class="form-select" required>
-                        @foreach (var user in Model.Users)
-                        {
-                            <option value="@user.Id">@user.Name (@user.Email)</option>
-                        }
-                    </select>
-                </div>
-                <div class="col-auto">
-                    <button type="submit" class="btn btn-primary">Đặt mượn</button>
-                </div>
-            </form>
+<div class="row g-4 align-items-start">
+    <div class="col-md-3">
+        <div class="book-cover book-cover--@book.CoverTheme" style="border-radius:12px;overflow:hidden;">
+            <span class="book-cover__spine" aria-hidden="true"></span>
+            <span class="book-cover__title">@book.Title</span>
         </div>
     </div>
-}
-else
-{
-    <div class="alert alert-warning">Hiện không còn bản sách nào khả dụng để đặt mượn.</div>
-}
+    <div class="col-md-9">
+        <h1 class="h2 mb-1">@book.Title</h1>
+        <p class="text-muted mb-3">@book.Author</p>
 
-<h4>Các bản sách</h4>
+        <dl class="row mb-0">
+            <dt class="col-sm-3">ISBN</dt>
+            <dd class="col-sm-9">@book.Isbn</dd>
+
+            <dt class="col-sm-3">Thể loại</dt>
+            <dd class="col-sm-9">@book.Category</dd>
+
+            <dt class="col-sm-3">Nhà xuất bản</dt>
+            <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(book.Publisher) ? "-" : book.Publisher)</dd>
+
+            <dt class="col-sm-3">Năm / số trang</dt>
+            <dd class="col-sm-9">
+                @(book.PublishYear?.ToString() ?? "-") / @(book.PageCount?.ToString() ?? "-")
+            </dd>
+
+            <dt class="col-sm-3">Kệ sách</dt>
+            <dd class="col-sm-9">
+                @if (!string.IsNullOrWhiteSpace(book.ShelfName))
+                {
+                    @if (book.ShelfId is not null)
+                    {
+                        <a asp-controller="Shelves" asp-action="Details" asp-route-id="@book.ShelfId">@book.ShelfName</a>
+                    }
+                    else
+                    {
+                        <span>@book.ShelfName</span>
+                    }
+                    <span class="text-muted">(@book.ShelfAreaCode)</span>
+                }
+                else
+                {
+                    <span class="text-muted">Chưa xếp kệ</span>
+                }
+            </dd>
+
+            <dt class="col-sm-3">Tình trạng</dt>
+            <dd class="col-sm-9">
+                <span class="badge @(book.AvailableCopies > 0 ? "text-bg-success" : "text-bg-secondary")">
+                    @book.AvailableCopies / @book.TotalCopies bản còn trống
+                </span>
+            </dd>
+        </dl>
+
+        @if (!string.IsNullOrWhiteSpace(book.Description))
+        {
+            <p class="mt-3">@book.Description</p>
+        }
+
+        @if (book.AvailableCopies > 0)
+        {
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h2 class="h5 card-title">Đặt mượn sách</h2>
+                    @if (isSignedIn)
+                    {
+                        <form method="post" asp-controller="Reservations" asp-action="Create">
+                            <input type="hidden" name="bookId" value="@book.Id" />
+                            <button type="submit" class="btn btn-primary">Đặt mượn</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <p class="mb-2">Bạn cần đăng nhập để đặt mượn sách.</p>
+                        <a class="btn btn-primary"
+                           asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Đăng nhập</a>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning mt-4">Hiện không còn bản sách nào khả dụng để đặt mượn.</div>
+        }
+    </div>
+</div>
+
+<h2 class="h5 mt-5">Các bản sách</h2>
 <table class="table table-sm table-bordered align-middle">
     <thead>
         <tr>
-            <th>Mã bản</th>
+            <th>Bản</th>
             <th>Trạng thái</th>
         </tr>
     </thead>
     <tbody>
-    @foreach (var copy in book.Copies)
+    @for (var i = 0; i < book.Copies.Count; i++)
     {
+        var copy = book.Copies[i];
+        var isAvailable = copy.Status == Library.Contracts.Enums.BookCopyStatus.Available;
         <tr>
-            <td>@copy.Id</td>
-            <td>@copy.Status</td>
+            <td>Bản #@(i + 1)</td>
+            <td>
+                <span class="badge @(isAvailable ? "text-bg-success" : "text-bg-secondary")">
+                    @(isAvailable ? "Sẵn sàng" : "Đang được mượn")
+                </span>
+            </td>
         </tr>
     }
     </tbody>
 </table>
 
-<a class="btn btn-secondary" asp-action="Index">Quay lại danh sách</a>
+<a class="btn btn-outline-secondary" asp-action="Index">Quay lại danh sách</a>

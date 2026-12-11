@@ -14,7 +14,17 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
         builder.Property(x => x.Author).IsRequired().HasMaxLength(200);
         builder.Property(x => x.Isbn).IsRequired().HasMaxLength(20);
         builder.Property(x => x.Category).IsRequired().HasMaxLength(100);
+        builder.Property(x => x.Description).HasMaxLength(2000);
+        builder.Property(x => x.CoverTheme).IsRequired().HasMaxLength(30).HasDefaultValue("tech");
+        builder.Property(x => x.Publisher).HasMaxLength(150);
         builder.HasIndex(x => x.Title);
+        builder.HasIndex(x => x.Category);
+        builder.HasIndex(x => x.ShelfId);
+
+        builder.HasOne(x => x.Shelf)
+            .WithMany(x => x.Books)
+            .HasForeignKey(x => x.ShelfId)
+            .OnDelete(DeleteBehavior.SetNull);
 
         builder.HasData(SeedData.Books);
     }

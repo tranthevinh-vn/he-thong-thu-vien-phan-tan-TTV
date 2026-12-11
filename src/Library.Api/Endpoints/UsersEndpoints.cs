@@ -16,7 +16,7 @@ public static class UsersEndpoints
             var users = await db.Users
                 .AsNoTracking()
                 .OrderBy(u => u.Name)
-                .Select(u => new UserDto { Id = u.Id, Name = u.Name, Email = u.Email })
+                .Select(u => new UserDto { Id = u.Id, Name = u.Name, Email = u.Email, Role = u.Role })
                 .ToListAsync(ct);
 
             return Results.Ok(users);

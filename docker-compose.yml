@@ -54,6 +54,7 @@ services:
       RabbitMq__UserName: ${RABBITMQ_USER:-library}
       RabbitMq__Password: ${RABBITMQ_PASSWORD:-library_pass}
       Database__AutoMigrate: "true"
+      ApiKey__Value: ${LIBRARY_API_KEY:-dev-internal-key-change-me}
     depends_on:
       postgres:
         condition: service_healthy
@@ -108,6 +109,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
       LibraryApi__BaseUrl: http://api:8080
+      LibraryApi__ApiKey: ${LIBRARY_API_KEY:-dev-internal-key-change-me}
     depends_on:
       - api
     ports:

@@ -1,0 +1,52 @@
+@model Library.Client.Web.Models.HomeLandingViewModel
+<section class="section" id="huong-dan-su-kien">
+    <div class="section-head">
+        <span class="section-head__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 20c8 0 16-4 16-16Z" fill="currentColor" /><path d="M6 18C9 12 13 9 18 7" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" /></svg>
+        </span>
+        <div>
+            <h2 class="section-head__title">Hướng dẫn &amp; Sự kiện thư viện</h2>
+            <p class="section-head__sub">Xem video hướng dẫn quy trình mượn – trả và các buổi giới thiệu sách, sự kiện tại thư viện.</p>
+        </div>
+    </div>
+
+    <ul class="nav guides-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-workflow-tab" data-bs-toggle="tab" data-bs-target="#tab-workflow" type="button" role="tab" aria-controls="tab-workflow" aria-selected="true">Quy trình mượn – trả</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-review-tab" data-bs-toggle="tab" data-bs-target="#tab-review" type="button" role="tab" aria-controls="tab-review" aria-selected="false">Review sách &amp; Sự kiện</button>
+        </li>
+    </ul>
+
+    <div class="tab-content guides-tab-content">
+        <div class="tab-pane fade show active" id="tab-workflow" role="tabpanel" aria-labelledby="tab-workflow-tab">
+            <div class="carousel" data-carousel>
+                <button class="carousel__btn carousel__btn--prev" type="button" data-carousel-prev aria-label="Cuộn sang trái">&lsaquo;</button>
+                <div class="scroll-row" data-carousel-track>
+                    @foreach (var video in Model.WorkflowVideos)
+                    {
+                        <partial name="_VideoCard" model="video" />
+                    }
+                </div>
+                <button class="carousel__btn carousel__btn--next" type="button" data-carousel-next aria-label="Cuộn sang phải">&rsaquo;</button>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="tab-review" role="tabpanel" aria-labelledby="tab-review-tab">
+            <div class="carousel" data-carousel>
+                <button class="carousel__btn carousel__btn--prev" type="button" data-carousel-prev aria-label="Cuộn sang trái">&lsaquo;</button>
+                <div class="scroll-row" data-carousel-track>
+                    @foreach (var video in Model.ReviewVideos)
+                    {
+                        <partial name="_VideoCard" model="video" />
+                    }
+                </div>
+                <button class="carousel__btn carousel__btn--next" type="button" data-carousel-next aria-label="Cuộn sang phải">&rsaquo;</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="guides-more">
+        <a class="btn guides-more__btn" asp-controller="Books" asp-action="Index">Xem thêm</a>
+    </div>
+</section>

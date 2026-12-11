@@ -1,0 +1,45 @@
+@model Library.Client.Web.Models.BookCardViewModel
+@{
+    var returnText = Model.ExpectedReturnDate?.ToString("dd/MM");
+}
+<article class="book-card">
+    <div class="book-cover book-cover--@Model.CoverImage">
+        @if (Model.IsHot)
+        {
+            <span class="book-flag book-flag--hot">HOT</span>
+        }
+        @if (Model.IsAvailable)
+        {
+            <span class="book-flag book-flag--in">Còn @Model.AvailableCopies cuốn</span>
+        }
+        else
+        {
+            <span class="book-flag book-flag--out">
+                Đang mượn hết
+                @if (returnText is not null)
+                {
+                    <small>Trả dự kiến @returnText</small>
+                }
+            </span>
+        }
+        <span class="book-cover__spine" aria-hidden="true"></span>
+        <span class="book-cover__title">@Model.Title</span>
+    </div>
+    <div class="book-card__body">
+        <h3 class="book-card__title">@Model.Title</h3>
+        <p class="book-card__author">@Model.Author</p>
+        <p class="book-card__shelf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" fill="currentColor" /></svg>
+            @Model.ShelfLocation
+        </p>
+        <p class="book-card__meta">
+            @Model.Category@if (Model.BorrowCount > 0)
+            {
+                <text> · @Model.BorrowCount lượt mượn</text>
+            }
+        </p>
+        <a class="btn book-card__cta" asp-controller="Books" asp-action="Details" asp-route-id="@Model.Id">
+            @(Model.IsAvailable ? "Đăng ký mượn" : "Xem chi tiết")
+        </a>
+    </div>
+</article>

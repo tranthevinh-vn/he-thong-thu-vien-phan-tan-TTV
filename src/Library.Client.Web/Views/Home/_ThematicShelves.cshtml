@@ -1,0 +1,49 @@
+@model Library.Client.Web.Models.HomeLandingViewModel
+<section class="section" id="tu-sach-chuyen-de">
+    <div class="section-head">
+        <span class="section-head__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 20c8 0 16-4 16-16Z" fill="currentColor" /><path d="M6 18C9 12 13 9 18 7" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" /></svg>
+        </span>
+        <div>
+            <h2 class="section-head__title">Khám phá tủ sách tại thư viện</h2>
+            <p class="section-head__sub">Chọn kệ chuyên đề phù hợp với sở thích của bạn. Mỗi tủ sách được sắp xếp theo khu vực và mã kệ để bạn dễ tìm.</p>
+        </div>
+    </div>
+
+    <div class="shelf-grid">
+        @foreach (var shelf in Model.Shelves)
+        {
+            <article class="shelf-card">
+                <div class="shelf-card__art">
+                    <partial name="_AnimalIcon" model="shelf.Animal" />
+                    @if (shelf.IsRestocking)
+                    {
+                        <span class="shelf-card__badge">Đang bổ sung sách</span>
+                    }
+                </div>
+                <h3 class="shelf-card__name">@shelf.Name</h3>
+                <p class="shelf-card__area">@shelf.AreaCode</p>
+                <p class="shelf-card__desc">@shelf.Description</p>
+                @if (Guid.TryParse(shelf.Id, out _))
+                {
+                    <a class="shelf-card__link"
+                       asp-controller="Shelves" asp-action="Details" asp-route-id="@shelf.Id">Xem tủ sách &rarr;</a>
+                }
+                else
+                {
+                    <a class="shelf-card__link"
+                       asp-controller="Books" asp-action="Index">Xem tủ sách &rarr;</a>
+                }
+            </article>
+        }
+    </div>
+
+    <section class="promo-banner" aria-label="Sự kiện thư viện">
+        <div class="promo-banner__content">
+            <span class="promo-banner__eyebrow">Sự kiện nổi bật</span>
+            <h3 class="promo-banner__title">Tuần lễ Mượn sách &amp; Bộ sưu tập sách mới nhập kho</h3>
+            <p class="promo-banner__desc">Khám phá hơn 200 tựa sách mới thuộc nhiều lĩnh vực, ưu tiên đặt trước và nhận thông báo khi sách sẵn sàng tại quầy.</p>
+        </div>
+        <a class="btn promo-banner__cta" asp-controller="Books" asp-action="Index">Xem danh mục &amp; Đặt mượn</a>
+    </section>
+</section>

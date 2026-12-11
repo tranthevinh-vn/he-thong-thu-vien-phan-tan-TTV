@@ -1,29 +1,40 @@
+using Library.Client.Web.Extensions;
 using Library.Client.Web.Models;
 using Library.Client.Web.Services;
 using Library.Contracts.Dtos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Library.Client.Web.Controllers;
 
+[Authorize]
 public class ReservationsController : Controller
 {
     private readonly LibraryApiClient _api;
 
     public ReservationsController(LibraryApiClient api) => _api = api;
 
-    public async Task<IActionResult> Index(Guid? userId, string? status, CancellationToken ct = default)
+    public async Task<IActionResult> Index(string? status, CancellationToken ct = default)
     {
-        var users = await _api.GetUsersAsync(ct) ?? new List<UserDto>();
-        var selectedUserId = userId ?? users.FirstOrDefault()?.Id;
+        var userId = User.GetUserId();
+        if (userId is null)
+        {
+            return Challenge();
+        }
 
-        var reservations = selectedUserId is null
-            ? new List<ReservationDto>()
-            : await _api.GetUserReservationsAsync(selectedUserId.Value, status, ct) ?? new List<ReservationDto>();
+        var reservations = new List<ReservationDto>();
+        try
+        {
+            reservations = await _api.GetUserReservationsAsync(userId.Value, status, ct)
+                ?? new List<ReservationDto>();
+        }
+        catch (Exception) when (!ct.IsCancellationRequested)
+        {
+            TempData["Error"] = "Không tải được danh sách đơn đặt mượn. Vui lòng thử lại sau.";
+        }
 
         return View(new ReservationsIndexViewModel
         {
-            Users = users,
-            SelectedUserId = selectedUserId,
             Status = status,
             Reservations = reservations
         });
@@ -31,9 +42,15 @@ public class ReservationsController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Guid userId, Guid bookId, CancellationToken ct = default)
+    public async Task<IActionResult> Create(Guid bookId, CancellationToken ct = default)
     {
-        var created = await _api.CreateReservationAsync(userId, bookId, ct);
+        var userId = User.GetUserId();
+        if (userId is null)
+        {
+            return Challenge();
+        }
+
+        var created = await _api.CreateReservationAsync(userId.Value, bookId, ct);
         if (created is null)
         {
             TempData["Error"] = "Không tạo được đơn đặt mượn.";
@@ -46,16 +63,58 @@ public class ReservationsController : Controller
 
     public async Task<IActionResult> Details(Guid id, CancellationToken ct = default)
     {
-        var reservation = await _api.GetReservationAsync(id, ct);
+        ReservationDto? reservation;
+        try
+        {
+            reservation = await _api.GetReservationAsync(id, ct);
+        }
+        catch (Exception) when (!ct.IsCancellationRequested)
+        {
+            TempData["Error"] = "Không tải được đơn đặt mượn. Vui lòng thử lại sau.";
+            return RedirectToAction(nameof(Index));
+        }
+
         if (reservation is null)
         {
             return NotFound();
         }
 
-        return View(reservation);
+        var userId = User.GetUserId();
+        if (!User.IsLibrarian() && reservation.UserId != userId)
+        {
+            return Forbid();
+        }
+
+        var model = new ReservationDetailsViewModel { Reservation = reservation };
+        if (User.IsLibrarian())
+        {
+            try
+            {
+                model.AuditLogs = await _api.GetReservationAuditAsync(id, ct) ?? new();
+            }
+            catch (Exception) when (!ct.IsCancellationRequested)
+            {
+                TempData["Error"] = "Không tải được lịch sử xử lý của đơn.";
+            }
+        }
+
+        return View(model);
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cancel(Guid id, CancellationToken ct = default)
+    {
+        var result = await _api.CancelAsync(id, ct);
+        TempData[result is null ? "Error" : "Message"] = result is null
+            ? "Không thể hủy đơn. Đơn chỉ được hủy khi đang chờ xử lý."
+            : "Đã hủy đơn đặt mượn.";
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "Librarian")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Borrow(Guid id, CancellationToken ct = default)
     {
@@ -68,6 +127,7 @@ public class ReservationsController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Librarian")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Return(Guid id, CancellationToken ct = default)
     {

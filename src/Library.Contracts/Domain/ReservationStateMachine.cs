@@ -6,6 +6,8 @@ public static class ReservationStateMachine
 {
     public static bool CanProcess(ReservationStatus status) => status == ReservationStatus.Pending;
 
+    public static bool CanCancel(ReservationStatus status) => status == ReservationStatus.Pending;
+
     public static bool CanBorrow(ReservationStatus status) => status == ReservationStatus.Reserved;
 
     public static bool CanReturn(ReservationStatus status) => status == ReservationStatus.Borrowed;

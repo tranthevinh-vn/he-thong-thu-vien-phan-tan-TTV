@@ -7,6 +7,13 @@ public class Book
     public string Author { get; set; } = string.Empty;
     public string Isbn { get; set; } = string.Empty;
     public string Category { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string CoverTheme { get; set; } = "tech";
+    public string Publisher { get; set; } = string.Empty;
+    public int? PublishYear { get; set; }
+    public int? PageCount { get; set; }
+    public Guid? ShelfId { get; set; }
+    public Shelf? Shelf { get; set; }
 
     public ICollection<BookCopy> Copies { get; set; } = new List<BookCopy>();
     public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();

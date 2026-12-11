@@ -10,6 +10,7 @@ public class BookCopyConfiguration : IEntityTypeConfiguration<BookCopy>
     {
         builder.ToTable("BookCopies");
         builder.HasKey(x => x.Id);
+        builder.Property<uint>("xmin").IsRowVersion();
         builder.Property(x => x.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
 
         builder.HasOne(x => x.Book)

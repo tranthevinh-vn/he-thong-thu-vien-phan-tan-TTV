@@ -1,49 +1,43 @@
 @model Library.Client.Web.Models.ReservationsIndexViewModel
 @{
     ViewData["Title"] = "Đơn đặt mượn";
-    var statuses = new[] { "", "Pending", "Reserved", "Rejected", "Borrowed", "Returned" };
+    var statuses = new[]
+    {
+        ("", "Tất cả"),
+        ("Pending", "Chờ xử lý"),
+        ("Reserved", "Đã giữ sách"),
+        ("Rejected", "Từ chối"),
+        ("Borrowed", "Đang mượn"),
+        ("Returned", "Đã trả"),
+        ("Cancelled", "Đã hủy")
+    };
 }
 
-<h1>Đơn đặt mượn</h1>
-
-<form method="get" asp-action="Index" class="row g-2 mb-3 align-items-end">
-    <div class="col-md-4">
-        <label class="form-label" for="userId">Người dùng</label>
-        <select id="userId" name="userId" class="form-select" onchange="this.form.submit()">
-            @foreach (var user in Model.Users)
-            {
-                if (user.Id == Model.SelectedUserId)
-                {
-                    <option value="@user.Id" selected>@user.Name (@user.Email)</option>
-                }
-                else
-                {
-                    <option value="@user.Id">@user.Name (@user.Email)</option>
-                }
-            }
-        </select>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="mb-1">Đơn đặt mượn</h1>
+        <p class="text-muted mb-0">Đơn của @User.GetDisplayName()</p>
     </div>
-    <div class="col-md-3">
-        <label class="form-label" for="status">Trạng thái</label>
-        <select id="status" name="status" class="form-select" onchange="this.form.submit()">
-            @foreach (var status in statuses)
-            {
-                var label = string.IsNullOrEmpty(status) ? "Tất cả" : status;
-                if (status == Model.Status)
+    <form method="get" asp-action="Index" class="d-flex gap-2 align-items-end">
+        <div>
+            <label class="form-label mb-1" for="status">Trạng thái</label>
+            <select id="status" name="status" class="form-select" onchange="this.form.submit()">
+                @foreach (var (value, label) in statuses)
                 {
-                    <option value="@status" selected>@label</option>
+                    if (value == Model.Status)
+                    {
+                        <option value="@value" selected>@label</option>
+                    }
+                    else
+                    {
+                        <option value="@value">@label</option>
+                    }
                 }
-                else
-                {
-                    <option value="@status">@label</option>
-                }
-            }
-        </select>
-    </div>
-    <div class="col-auto">
+            </select>
+        </div>
         <button type="submit" class="btn btn-outline-secondary">Lọc</button>
-    </div>
-</form>
+    </form>
+</div>
 
 <table class="table table-striped align-middle">
     <thead>
@@ -67,12 +61,12 @@
     {
         foreach (var item in Model.Reservations)
         {
-            <tr>
+            <tr data-reservation-id="@item.Id">
                 <td>@item.BookTitle</td>
-                <td><span class="badge bg-secondary">@item.Status</span></td>
+                <td><span class="badge @item.Status.ToBadgeClass()" data-status-badge>@item.Status.ToLabel()</span></td>
                 <td>@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
                 <td>@(item.ProcessedAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
-                <td>@item.RejectReason</td>
+                <td>@(string.IsNullOrWhiteSpace(item.RejectReason) ? "-" : item.RejectReason)</td>
                 <td>
                     <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.Id">Chi tiết</a>
                 </td>

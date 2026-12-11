@@ -11,9 +11,22 @@ public class ReservationStateMachineTests
     [InlineData(ReservationStatus.Rejected, false)]
     [InlineData(ReservationStatus.Borrowed, false)]
     [InlineData(ReservationStatus.Returned, false)]
+    [InlineData(ReservationStatus.Cancelled, false)]
     public void CanProcess_OnlyPending(ReservationStatus status, bool expected)
     {
         Assert.Equal(expected, ReservationStateMachine.CanProcess(status));
+    }
+
+    [Theory]
+    [InlineData(ReservationStatus.Pending, true)]
+    [InlineData(ReservationStatus.Reserved, false)]
+    [InlineData(ReservationStatus.Rejected, false)]
+    [InlineData(ReservationStatus.Borrowed, false)]
+    [InlineData(ReservationStatus.Returned, false)]
+    [InlineData(ReservationStatus.Cancelled, false)]
+    public void CanCancel_OnlyPending(ReservationStatus status, bool expected)
+    {
+        Assert.Equal(expected, ReservationStateMachine.CanCancel(status));
     }
 
     [Theory]
@@ -22,6 +35,7 @@ public class ReservationStateMachineTests
     [InlineData(ReservationStatus.Rejected, false)]
     [InlineData(ReservationStatus.Borrowed, false)]
     [InlineData(ReservationStatus.Returned, false)]
+    [InlineData(ReservationStatus.Cancelled, false)]
     public void CanBorrow_OnlyReserved(ReservationStatus status, bool expected)
     {
         Assert.Equal(expected, ReservationStateMachine.CanBorrow(status));
@@ -33,6 +47,7 @@ public class ReservationStateMachineTests
     [InlineData(ReservationStatus.Rejected, false)]
     [InlineData(ReservationStatus.Borrowed, true)]
     [InlineData(ReservationStatus.Returned, false)]
+    [InlineData(ReservationStatus.Cancelled, false)]
     public void CanReturn_OnlyBorrowed(ReservationStatus status, bool expected)
     {
         Assert.Equal(expected, ReservationStateMachine.CanReturn(status));

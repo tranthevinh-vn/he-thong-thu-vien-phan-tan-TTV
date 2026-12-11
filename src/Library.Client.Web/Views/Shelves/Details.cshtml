@@ -1,0 +1,58 @@
+@model Library.Client.Web.Models.ShelfDetailsViewModel
+@{
+    ViewData["Title"] = Model.Shelf.Name;
+    var result = Model.Books;
+    var totalPages = result.PageSize > 0 ? (int)Math.Ceiling(result.Total / (double)result.PageSize) : 0;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+}
+
+<section class="catalog-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index">Kệ sách</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Shelf.Name</li>
+            </ol>
+        </nav>
+        <span class="hero__eyebrow">@Model.Shelf.AreaCode</span>
+        <h1 class="catalog-hero__title">@Model.Shelf.Name</h1>
+        <p class="catalog-hero__desc">@Model.Shelf.Description</p>
+        <p class="mb-0"><strong>@result.Total</strong> đầu sách trên kệ</p>
+    </div>
+</section>
+
+<main class="container py-4">
+    @if (result.Items.Count == 0)
+    {
+        <div class="alert alert-info">Kệ này hiện chưa có sách.</div>
+    }
+    else
+    {
+        <div class="catalog-grid mb-4">
+            @foreach (var book in result.Items)
+            {
+                <partial name="_BookCard" model="Library.Client.Web.Models.BookCardViewModel.FromDto(book)" />
+            }
+        </div>
+
+        @if (totalPages > 1)
+        {
+            <nav aria-label="Phân trang sách">
+                <ul class="pagination">
+                    <li class="page-item @(result.Page <= 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Details" asp-route-id="@Model.Shelf.Id" asp-route-page="@(result.Page - 1)">Trước</a>
+                    </li>
+                    <li class="page-item disabled">
+                        <span class="page-link">Trang @result.Page / @totalPages</span>
+                    </li>
+                    <li class="page-item @(result.Page >= totalPages ? "disabled" : "")">
+                        <a class="page-link" asp-action="Details" asp-route-id="@Model.Shelf.Id" asp-route-page="@(result.Page + 1)">Sau</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    }
+</main>

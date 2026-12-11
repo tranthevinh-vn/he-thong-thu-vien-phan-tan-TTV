@@ -1,0 +1,58 @@
+@{
+    var year = DateTime.Now.Year;
+}
+<footer class="site-footer">
+    <div class="container site-footer__top">
+        <div class="site-footer__brand">
+            <a class="site-footer__logo" asp-controller="Home" asp-action="Index">
+                <span class="site-footer__logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z" fill="#2f7d4f" /><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5" fill="none" stroke="#2f7d4f" stroke-width="1.6" /><path d="M8 7h7M8 10h5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" /></svg>
+                </span>
+                <span class="site-footer__logo-text">Thư viện PTUDPT</span>
+            </a>
+            <p class="site-footer__about">Phòng Mượn – Trả sách, Tầng 1, Nhà A, Trường Đại học PTUDPT. Không gian đọc và học tập mở cho mọi bạn đọc.</p>
+            <ul class="site-footer__contact">
+                <li>Điện thoại quầy: (024) 1234 5678</li>
+                <li>Giờ mở cửa: Thứ 2 – Thứ 7: 07:30 – 17:30</li>
+                <li><a href="#" aria-label="Website thư viện">library.ptudpt.edu.vn</a></li>
+            </ul>
+        </div>
+
+        <nav class="site-footer__col" aria-label="Tra cứu và mượn sách">
+            <h4>Tra cứu &amp; Mượn sách</h4>
+            <ul>
+                <li><a asp-controller="Books" asp-action="Index">Sách mới</a></li>
+                <li><a asp-controller="Books" asp-action="Index">Sách mượn nhiều</a></li>
+                <li><a asp-controller="Books" asp-action="Index">Đặt trước sách</a></li>
+            </ul>
+        </nav>
+
+        <nav class="site-footer__col" aria-label="Tài khoản bạn đọc">
+            <h4>Tài khoản bạn đọc</h4>
+            <ul>
+                <li><a asp-controller="Reservations" asp-action="Index">Sách đang mượn</a></li>
+                <li><a asp-controller="Reservations" asp-action="Index">Lịch sử mượn trả</a></li>
+                <li><a asp-controller="Reservations" asp-action="Index">Gia hạn sách</a></li>
+            </ul>
+        </nav>
+
+        <nav class="site-footer__col" aria-label="Nội quy thư viện">
+            <h4>Nội quy thư viện</h4>
+            <ul>
+                <li><a asp-controller="Home" asp-action="Privacy">Quy định mượn – trả</a></li>
+                <li><a asp-controller="Home" asp-action="Privacy">Phí quá hạn</a></li>
+                <li><a asp-controller="Home" asp-action="Privacy">Chính sách bảo mật thẻ</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+        <div class="container site-footer__bottom-inner">
+            <span>&copy; @year Thư viện PTUDPT. Bảo lưu mọi quyền.</span>
+            <span class="site-footer__legal">
+                <a asp-controller="Home" asp-action="Privacy">Quy định mượn – trả &amp; Phí quá hạn</a>
+                <a asp-controller="Home" asp-action="Privacy">Chính sách bảo mật thẻ bạn đọc</a>
+            </span>
+        </div>
+    </div>
+</footer>

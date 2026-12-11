@@ -6,5 +6,6 @@ public enum ReservationStatus
     Reserved = 1,
     Rejected = 2,
     Borrowed = 3,
-    Returned = 4
+    Returned = 4,
+    Cancelled = 5
 }

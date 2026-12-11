@@ -11,6 +11,7 @@ public class LibraryDbContext : DbContext
 
     public DbSet<User> Users => Set<User>();
     public DbSet<Book> Books => Set<Book>();
+    public DbSet<Shelf> Shelves => Set<Shelf>();
     public DbSet<BookCopy> BookCopies => Set<BookCopy>();
     public DbSet<Reservation> Reservations => Set<Reservation>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();

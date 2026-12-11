@@ -19,8 +19,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Library.Data\Library.Data.csproj" />
     <ProjectReference Include="..\..\src\Library.Contracts\Library.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Library.Api\Library.Api.csproj" />
+    <ProjectReference Include="..\..\src\Library.Client.Web\Library.Client.Web.csproj" />
   </ItemGroup>
 
 </Project>

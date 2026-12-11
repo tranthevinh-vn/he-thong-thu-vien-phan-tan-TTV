@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Library.Api.Security;
 using Library.Contracts.Domain;
 using Library.Contracts.Dtos;
 using Library.Contracts.Enums;
@@ -83,7 +84,45 @@ public static class ReservationsEndpoints
 
             return Results.Accepted($"/reservations/{reservation.Id}", body);
         })
-        .WithName("CreateReservation");
+        .WithName("CreateReservation")
+        .AddEndpointFilter<ApiKeyEndpointFilter>();
+
+        group.MapGet("/", async (string? status, int? take, LibraryDbContext db, CancellationToken ct) =>
+        {
+            var limit = Math.Clamp(take ?? 100, 1, 200);
+            var query = db.Reservations.AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(status))
+            {
+                if (!Enum.TryParse<ReservationStatus>(status, ignoreCase: true, out var parsedStatus))
+                {
+                    return Results.BadRequest(new { error = "Trạng thái không hợp lệ." });
+                }
+
+                query = query.Where(r => r.Status == parsedStatus);
+            }
+
+            var items = await query
+                .OrderByDescending(r => r.CreatedAt)
+                .Take(limit)
+                .Select(r => new ReservationDto
+                {
+                    Id = r.Id,
+                    UserId = r.UserId,
+                    BookId = r.BookId,
+                    BookTitle = r.Book.Title,
+                    UserName = r.User.Name,
+                    UserEmail = r.User.Email,
+                    Status = r.Status,
+                    CreatedAt = r.CreatedAt,
+                    ProcessedAt = r.ProcessedAt,
+                    RejectReason = r.RejectReason
+                })
+                .ToListAsync(ct);
+
+            return Results.Ok(items);
+        })
+        .WithName("GetAllReservations");
 
         group.MapGet("/{id:guid}", async (Guid id, LibraryDbContext db, CancellationToken ct) =>
         {
@@ -96,6 +135,8 @@ public static class ReservationsEndpoints
                     UserId = r.UserId,
                     BookId = r.BookId,
                     BookTitle = r.Book.Title,
+                    UserName = r.User.Name,
+                    UserEmail = r.User.Email,
                     Status = r.Status,
                     CreatedAt = r.CreatedAt,
                     ProcessedAt = r.ProcessedAt,
@@ -106,6 +147,115 @@ public static class ReservationsEndpoints
             return dto is null ? Results.NotFound() : Results.Ok(dto);
         })
         .WithName("GetReservationById");
+
+        group.MapGet("/recent", async (int? take, LibraryDbContext db, CancellationToken ct) =>
+        {
+            var limit = Math.Clamp(take ?? 20, 1, 50);
+
+            var items = await db.Reservations
+                .AsNoTracking()
+                .OrderByDescending(r => r.ProcessedAt ?? r.CreatedAt)
+                .Take(limit)
+                .Select(r => new ReservationDto
+                {
+                    Id = r.Id,
+                    UserId = r.UserId,
+                    BookId = r.BookId,
+                    BookTitle = r.Book.Title,
+                    Status = r.Status,
+                    CreatedAt = r.CreatedAt,
+                    ProcessedAt = r.ProcessedAt,
+                    RejectReason = r.RejectReason
+                })
+                .ToListAsync(ct);
+
+            return Results.Ok(items);
+        })
+        .WithName("GetRecentReservations");
+
+        group.MapGet("/{id:guid}/audit", async (Guid id, LibraryDbContext db, CancellationToken ct) =>
+        {
+            if (!await db.Reservations.AnyAsync(r => r.Id == id, ct))
+            {
+                return Results.NotFound();
+            }
+
+            var logs = await db.AuditLogs
+                .AsNoTracking()
+                .Where(a => a.ReservationId == id)
+                .OrderBy(a => a.Timestamp)
+                .Select(a => new AuditLogDto
+                {
+                    Id = a.Id,
+                    ReservationId = a.ReservationId,
+                    Event = a.Event,
+                    Status = a.Status,
+                    Timestamp = a.Timestamp,
+                    CorrelationId = a.CorrelationId
+                })
+                .ToListAsync(ct);
+
+            return Results.Ok(logs);
+        })
+        .WithName("GetReservationAudit");
+
+        group.MapPost("/{id:guid}/cancel", async (Guid id, LibraryDbContext db, HttpContext http, CancellationToken ct) =>
+        {
+            var header = http.Request.Headers["X-User-Id"].FirstOrDefault();
+            if (!Guid.TryParse(header, out var requesterId))
+            {
+                return Results.Json(new { error = "Thiếu thông tin người dùng." }, statusCode: StatusCodes.Status401Unauthorized);
+            }
+
+            var reservation = await db.Reservations
+                .Include(r => r.Book)
+                .Include(r => r.BookCopy)
+                .FirstOrDefaultAsync(r => r.Id == id, ct);
+
+            if (reservation is null)
+            {
+                return Results.NotFound();
+            }
+
+            if (reservation.UserId != requesterId)
+            {
+                return Results.Json(new { error = "Bạn chỉ có thể hủy đơn của mình." }, statusCode: StatusCodes.Status403Forbidden);
+            }
+
+            if (!ReservationStateMachine.CanCancel(reservation.Status))
+            {
+                return Results.Conflict(new { error = "Chỉ có thể hủy đơn đang chờ xử lý." });
+            }
+
+            var correlationId = ResolveCorrelationId(http);
+            var now = DateTime.UtcNow;
+            var oldStatus = reservation.Status;
+
+            reservation.Status = ReservationStatus.Cancelled;
+            reservation.RejectReason = "Người đọc hủy đơn";
+            reservation.ProcessedAt = now;
+
+            if (reservation.BookCopy is { Status: BookCopyStatus.Reserved })
+            {
+                reservation.BookCopy.Status = BookCopyStatus.Available;
+            }
+
+            AddAuditLog(db, reservation, "reservation.cancelled", correlationId);
+            AddStatusChangedEvent(db, reservation, oldStatus, now, correlationId);
+
+            try
+            {
+                await db.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return Results.Conflict(new { error = "Đơn đã được thay đổi bởi thao tác khác, vui lòng tải lại." });
+            }
+
+            return Results.Ok(ToDto(reservation));
+        })
+        .WithName("CancelReservation")
+        .AddEndpointFilter<ApiKeyEndpointFilter>();
 
         group.MapPost("/{id:guid}/borrow", async (Guid id, LibraryDbContext db, HttpContext http, CancellationToken ct) =>
         {
@@ -129,15 +279,29 @@ public static class ReservationsEndpoints
                 return Results.Conflict(new { error = "Đơn chưa được gán bản sách." });
             }
 
+            var correlationId = ResolveCorrelationId(http);
+            var now = DateTime.UtcNow;
+            var oldStatus = reservation.Status;
+
             reservation.Status = ReservationStatus.Borrowed;
             reservation.BookCopy.Status = BookCopyStatus.Borrowed;
 
-            AddAuditLog(db, reservation, "reservation.borrowed", ResolveCorrelationId(http));
-            await db.SaveChangesAsync(ct);
+            AddAuditLog(db, reservation, "reservation.borrowed", correlationId);
+            AddStatusChangedEvent(db, reservation, oldStatus, now, correlationId);
+
+            try
+            {
+                await db.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return Results.Conflict(new { error = "Đơn đã được thay đổi bởi thao tác khác, vui lòng tải lại." });
+            }
 
             return Results.Ok(ToDto(reservation));
         })
-        .WithName("BorrowReservation");
+        .WithName("BorrowReservation")
+        .AddEndpointFilter<ApiKeyEndpointFilter>();
 
         group.MapPost("/{id:guid}/return", async (Guid id, LibraryDbContext db, HttpContext http, CancellationToken ct) =>
         {
@@ -161,15 +325,29 @@ public static class ReservationsEndpoints
                 return Results.Conflict(new { error = "Đơn chưa được gán bản sách." });
             }
 
+            var correlationId = ResolveCorrelationId(http);
+            var now = DateTime.UtcNow;
+            var oldStatus = reservation.Status;
+
             reservation.Status = ReservationStatus.Returned;
             reservation.BookCopy.Status = BookCopyStatus.Available;
 
-            AddAuditLog(db, reservation, "reservation.returned", ResolveCorrelationId(http));
-            await db.SaveChangesAsync(ct);
+            AddAuditLog(db, reservation, "reservation.returned", correlationId);
+            AddStatusChangedEvent(db, reservation, oldStatus, now, correlationId);
+
+            try
+            {
+                await db.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return Results.Conflict(new { error = "Đơn đã được thay đổi bởi thao tác khác, vui lòng tải lại." });
+            }
 
             return Results.Ok(ToDto(reservation));
         })
-        .WithName("ReturnReservation");
+        .WithName("ReturnReservation")
+        .AddEndpointFilter<ApiKeyEndpointFilter>();
 
         return app;
     }
@@ -185,6 +363,34 @@ public static class ReservationsEndpoints
         ProcessedAt = reservation.ProcessedAt,
         RejectReason = reservation.RejectReason
     };
+
+    private static void AddStatusChangedEvent(
+        LibraryDbContext db,
+        Reservation reservation,
+        ReservationStatus oldStatus,
+        DateTime now,
+        string correlationId)
+    {
+        var evt = new ReservationStatusChanged
+        {
+            MessageId = Guid.NewGuid(),
+            ReservationId = reservation.Id,
+            OldStatus = oldStatus.ToString(),
+            NewStatus = reservation.Status.ToString(),
+            Reason = reservation.RejectReason,
+            CorrelationId = correlationId,
+            OccurredAt = now
+        };
+
+        db.OutboxMessages.Add(new OutboxMessage
+        {
+            Id = Guid.NewGuid(),
+            Type = RoutingKeys.ReservationStatusChanged,
+            Payload = JsonSerializer.Serialize(evt, MessagingJson.Options),
+            OccurredAt = now,
+            CorrelationId = correlationId
+        });
+    }
 
     private static void AddAuditLog(LibraryDbContext db, Reservation reservation, string eventName, string correlationId)
     {

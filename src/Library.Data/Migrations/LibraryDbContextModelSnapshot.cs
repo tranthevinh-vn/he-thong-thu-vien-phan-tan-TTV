@@ -72,10 +72,36 @@ namespace Library.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("CoverTheme")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasDefaultValue("tech");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
                     b.Property<string>("Isbn")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
+
+                    b.Property<int?>("PageCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("PublishYear")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Publisher")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<Guid?>("ShelfId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -83,6 +109,10 @@ namespace Library.Data.Migrations
                         .HasColumnType("character varying(300)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Category");
+
+                    b.HasIndex("ShelfId");
 
                     b.HasIndex("Title");
 
@@ -94,7 +124,13 @@ namespace Library.Data.Migrations
                             Id = new Guid("22222222-2222-2222-2222-222222222201"),
                             Author = "Phạm Hữu Khang",
                             Category = "Công nghệ thông tin",
+                            CoverTheme = "tech",
+                            Description = "Giáo trình nhập môn lập trình C#: cú pháp, kiểu dữ liệu, hướng đối tượng và bài tập thực hành trên .NET.",
                             Isbn = "9786040000001",
+                            PageCount = 420,
+                            PublishYear = 2022,
+                            Publisher = "NXB Bách khoa Hà Nội",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
                             Title = "Lập trình C# căn bản"
                         },
                         new
@@ -102,7 +138,13 @@ namespace Library.Data.Migrations
                             Id = new Guid("22222222-2222-2222-2222-222222222202"),
                             Author = "Nguyễn Văn An",
                             Category = "Công nghệ thông tin",
+                            CoverTheme = "architecture",
+                            Description = "Các mô hình kiến trúc phân tán, giao tiếp bất đồng bộ, nhất quán dữ liệu và thiết kế hệ thống chịu lỗi.",
                             Isbn = "9786040000002",
+                            PageCount = 380,
+                            PublishYear = 2023,
+                            Publisher = "NXB Khoa học và Kỹ thuật",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
                             Title = "Kiến trúc phần mềm phân tán"
                         },
                         new
@@ -110,7 +152,13 @@ namespace Library.Data.Migrations
                             Id = new Guid("22222222-2222-2222-2222-222222222203"),
                             Author = "Trần Thị Bình",
                             Category = "Công nghệ thông tin",
+                            CoverTheme = "data",
+                            Description = "Mô hình quan hệ, chuẩn hóa, ngôn ngữ SQL và thiết kế cơ sở dữ liệu cho ứng dụng thực tế.",
                             Isbn = "9786040000003",
+                            PageCount = 350,
+                            PublishYear = 2021,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
                             Title = "Cơ sở dữ liệu"
                         },
                         new
@@ -118,7 +166,13 @@ namespace Library.Data.Migrations
                             Id = new Guid("22222222-2222-2222-2222-222222222204"),
                             Author = "Lê Văn Cường",
                             Category = "Công nghệ thông tin",
+                            CoverTheme = "network",
+                            Description = "Nguyên lý mạng, mô hình TCP/IP, định tuyến, bảo mật và các giao thức phổ biến.",
                             Isbn = "9786040000004",
+                            PageCount = 400,
+                            PublishYear = 2020,
+                            Publisher = "NXB Thông tin và Truyền thông",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
                             Title = "Mạng máy tính"
                         },
                         new
@@ -126,7 +180,13 @@ namespace Library.Data.Migrations
                             Id = new Guid("22222222-2222-2222-2222-222222222205"),
                             Author = "Đỗ Minh Dũng",
                             Category = "Công nghệ thông tin",
+                            CoverTheme = "ai",
+                            Description = "Tổng quan trí tuệ nhân tạo, học máy, mạng nơ-ron và ứng dụng trong thực tiễn.",
                             Isbn = "9786040000005",
+                            PageCount = 460,
+                            PublishYear = 2024,
+                            Publisher = "NXB Khoa học và Kỹ thuật",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
                             Title = "Trí tuệ nhân tạo"
                         },
                         new
@@ -134,7 +194,13 @@ namespace Library.Data.Migrations
                             Id = new Guid("22222222-2222-2222-2222-222222222206"),
                             Author = "Vũ Thị Em",
                             Category = "Toán học",
+                            CoverTheme = "math",
+                            Description = "Logic, tập hợp, quan hệ, đồ thị và tổ hợp – nền tảng toán học cho khoa học máy tính.",
                             Isbn = "9786040000006",
+                            PageCount = 300,
+                            PublishYear = 2019,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
                             Title = "Toán rời rạc"
                         },
                         new
@@ -142,7 +208,13 @@ namespace Library.Data.Migrations
                             Id = new Guid("22222222-2222-2222-2222-222222222207"),
                             Author = "Hoàng Văn Phúc",
                             Category = "Khoa học tự nhiên",
+                            CoverTheme = "science",
+                            Description = "Cơ học, nhiệt học, điện từ và quang học với ví dụ minh họa sinh động.",
                             Isbn = "9786040000007",
+                            PageCount = 320,
+                            PublishYear = 2018,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
                             Title = "Vật lý đại cương"
                         },
                         new
@@ -150,7 +222,13 @@ namespace Library.Data.Migrations
                             Id = new Guid("22222222-2222-2222-2222-222222222208"),
                             Author = "Ngô Thị Giang",
                             Category = "Kinh tế",
+                            CoverTheme = "economy",
+                            Description = "Các khái niệm kinh tế vĩ mô, chính sách tài khóa, tiền tệ và mô hình tăng trưởng.",
                             Isbn = "9786040000008",
+                            PageCount = 280,
+                            PublishYear = 2022,
+                            Publisher = "NXB Lao động",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
                             Title = "Kinh tế vĩ mô"
                         },
                         new
@@ -158,7 +236,13 @@ namespace Library.Data.Migrations
                             Id = new Guid("22222222-2222-2222-2222-222222222209"),
                             Author = "Bùi Văn Hải",
                             Category = "Khoa học xã hội",
+                            CoverTheme = "architecture",
+                            Description = "Tiến trình lịch sử Việt Nam từ thời dựng nước đến hiện đại, gắn với truyền thống yêu nước.",
                             Isbn = "9786040000009",
+                            PageCount = 520,
+                            PublishYear = 2017,
+                            Publisher = "NXB Chính trị quốc gia",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
                             Title = "Lịch sử Việt Nam"
                         },
                         new
@@ -166,7 +250,13 @@ namespace Library.Data.Migrations
                             Id = new Guid("22222222-2222-2222-2222-222222222210"),
                             Author = "Phan Thị Lan",
                             Category = "Ngoại ngữ",
+                            CoverTheme = "network",
+                            Description = "Mẫu câu giao tiếp theo tình huống, luyện nghe – nói và từ vựng thông dụng.",
                             Isbn = "9786040000010",
+                            PageCount = 240,
+                            PublishYear = 2023,
+                            Publisher = "NXB Đại học Quốc gia",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
                             Title = "Tiếng Anh giao tiếp"
                         });
                 });
@@ -184,6 +274,12 @@ namespace Library.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
+
+                    b.Property<uint>("xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
 
                     b.HasKey("Id");
 
@@ -402,6 +498,12 @@ namespace Library.Data.Migrations
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
 
+                    b.Property<uint>("xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
                     b.HasKey("Id");
 
                     b.HasIndex("BookCopyId");
@@ -413,6 +515,107 @@ namespace Library.Data.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Reservations", (string)null);
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.Shelf", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Animal")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("AreaCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<bool>("IsRestocking")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name");
+
+                    b.ToTable("Shelves", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Animal = "deer",
+                            AreaCode = "Khu A – Kệ VH01",
+                            Description = "Tác phẩm văn học, truyện ngắn, thơ ca Việt Nam.",
+                            IsRestocking = false,
+                            Name = "Văn học Việt Nam"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Animal = "cat",
+                            AreaCode = "Khu B – Kệ KH02",
+                            Description = "Toán, lý, hóa, sinh và sách tham khảo khoa học.",
+                            IsRestocking = false,
+                            Name = "Khoa học tự nhiên"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Animal = "fox",
+                            AreaCode = "Khu A – Kệ KN03",
+                            Description = "Phát triển bản thân, giao tiếp, tài chính cá nhân.",
+                            IsRestocking = true,
+                            Name = "Kỹ năng sống"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Animal = "dolphin",
+                            AreaCode = "Khu C – Kệ BH04",
+                            Description = "Sách về Chủ tịch Hồ Chí Minh, lịch sử và truyền thống cách mạng.",
+                            IsRestocking = false,
+                            Name = "Tủ sách Bác Hồ"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Animal = "bear",
+                            AreaCode = "Khu B – Kệ ST05",
+                            Description = "Công nghệ, kỹ thuật, tin học và các dự án sáng tạo.",
+                            IsRestocking = false,
+                            Name = "STEM & Sáng tạo"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Animal = "lizard",
+                            AreaCode = "Khu C – Kệ NT06",
+                            Description = "Hội họa, âm nhạc, thiết kế và mỹ thuật ứng dụng.",
+                            IsRestocking = true,
+                            Name = "Nghệ thuật"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Animal = "mouse",
+                            AreaCode = "Khu A – Kệ DN07",
+                            Description = "Tiểu sử, câu chuyện về các danh nhân và nhà khoa học.",
+                            IsRestocking = false,
+                            Name = "Danh nhân thế giới"
+                        });
                 });
 
             modelBuilder.Entity("Library.Data.Entities.User", b =>
@@ -429,10 +632,22 @@ namespace Library.Data.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
 
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("Reader");
 
                     b.HasKey("Id");
 
@@ -447,22 +662,47 @@ namespace Library.Data.Migrations
                             Id = new Guid("11111111-1111-1111-1111-111111111101"),
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "an@example.com",
-                            Name = "Nguyễn Văn An"
+                            IsActive = true,
+                            Name = "Nguyễn Văn An",
+                            Role = "Reader"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111102"),
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "binh@example.com",
-                            Name = "Trần Thị Bình"
+                            IsActive = true,
+                            Name = "Trần Thị Bình",
+                            Role = "Reader"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111103"),
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "cuong@example.com",
-                            Name = "Lê Văn Cường"
+                            IsActive = true,
+                            Name = "Lê Văn Cường",
+                            Role = "Reader"
+                        },
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111104"),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "admin@example.com",
+                            IsActive = true,
+                            Name = "Quản trị viên",
+                            Role = "Librarian"
                         });
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.Book", b =>
+                {
+                    b.HasOne("Library.Data.Entities.Shelf", "Shelf")
+                        .WithMany("Books")
+                        .HasForeignKey("ShelfId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Shelf");
                 });
 
             modelBuilder.Entity("Library.Data.Entities.BookCopy", b =>
@@ -512,6 +752,11 @@ namespace Library.Data.Migrations
             modelBuilder.Entity("Library.Data.Entities.BookCopy", b =>
                 {
                     b.Navigation("Reservations");
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.Shelf", b =>
+                {
+                    b.Navigation("Books");
                 });
 
             modelBuilder.Entity("Library.Data.Entities.User", b =>

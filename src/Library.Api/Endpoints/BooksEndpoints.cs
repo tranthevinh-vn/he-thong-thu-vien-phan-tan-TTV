@@ -11,7 +11,14 @@ public static class BooksEndpoints
     {
         var group = app.MapGroup("/books").WithTags("Books");
 
-        group.MapGet("/", async (LibraryDbContext db, int page = 1, int pageSize = 10, string? q = null) =>
+        group.MapGet("/", async (
+            LibraryDbContext db,
+            int page = 1,
+            int pageSize = 10,
+            string? q = null,
+            string? category = null,
+            Guid? shelfId = null,
+            bool availableOnly = false) =>
         {
             if (page < 1) page = 1;
             if (pageSize is < 1 or > 100) pageSize = 10;
@@ -25,7 +32,24 @@ public static class BooksEndpoints
                     EF.Functions.ILike(b.Title, term) ||
                     EF.Functions.ILike(b.Author, term) ||
                     EF.Functions.ILike(b.Isbn, term) ||
-                    EF.Functions.ILike(b.Category, term));
+                    EF.Functions.ILike(b.Category, term) ||
+                    EF.Functions.ILike(b.Publisher, term));
+            }
+
+            if (!string.IsNullOrWhiteSpace(category))
+            {
+                var selectedCategory = category.Trim();
+                query = query.Where(b => b.Category == selectedCategory);
+            }
+
+            if (shelfId is not null)
+            {
+                query = query.Where(b => b.ShelfId == shelfId);
+            }
+
+            if (availableOnly)
+            {
+                query = query.Where(b => b.Copies.Any(c => c.Status == BookCopyStatus.Available));
             }
 
             var total = await query.CountAsync();
@@ -41,6 +65,8 @@ public static class BooksEndpoints
                     Author = b.Author,
                     Isbn = b.Isbn,
                     Category = b.Category,
+                    CoverTheme = b.CoverTheme,
+                    ShelfName = b.Shelf != null ? b.Shelf.Name : null,
                     TotalCopies = b.Copies.Count,
                     AvailableCopies = b.Copies.Count(c => c.Status == BookCopyStatus.Available)
                 })
@@ -58,6 +84,19 @@ public static class BooksEndpoints
         })
         .WithName("GetBooks");
 
+        group.MapGet("/categories", async (LibraryDbContext db) =>
+        {
+            var categories = await db.Books
+                .AsNoTracking()
+                .Select(b => b.Category)
+                .Distinct()
+                .OrderBy(c => c)
+                .ToListAsync();
+
+            return Results.Ok(categories);
+        })
+        .WithName("GetBookCategories");
+
         group.MapGet("/{id:guid}", async (Guid id, LibraryDbContext db) =>
         {
             var book = await db.Books
@@ -70,6 +109,14 @@ public static class BooksEndpoints
                     Author = b.Author,
                     Isbn = b.Isbn,
                     Category = b.Category,
+                    CoverTheme = b.CoverTheme,
+                    ShelfName = b.Shelf != null ? b.Shelf.Name : null,
+                    ShelfId = b.ShelfId,
+                    ShelfAreaCode = b.Shelf != null ? b.Shelf.AreaCode : null,
+                    Description = b.Description,
+                    Publisher = b.Publisher,
+                    PublishYear = b.PublishYear,
+                    PageCount = b.PageCount,
                     TotalCopies = b.Copies.Count,
                     AvailableCopies = b.Copies.Count(c => c.Status == BookCopyStatus.Available),
                     Copies = b.Copies

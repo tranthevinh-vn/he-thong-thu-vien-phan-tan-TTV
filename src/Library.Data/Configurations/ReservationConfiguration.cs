@@ -10,6 +10,7 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
     {
         builder.ToTable("Reservations");
         builder.HasKey(x => x.Id);
+        builder.Property<uint>("xmin").IsRowVersion();
         builder.Property(x => x.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
         builder.Property(x => x.CorrelationId).HasMaxLength(100);
         builder.Property(x => x.RejectReason).HasMaxLength(500);

@@ -170,6 +170,17 @@ public sealed class AuditConsumer : BackgroundService
                 timestamp = evt.OccurredAt;
                 break;
             }
+            case RoutingKeys.ReservationStatusChanged:
+            {
+                var evt = JsonSerializer.Deserialize<ReservationStatusChanged>(body.Span, MessagingJson.Options)
+                    ?? throw new InvalidOperationException("Payload ReservationStatusChanged không hợp lệ.");
+                messageId = evt.MessageId;
+                reservationId = evt.ReservationId;
+                status = evt.NewStatus;
+                correlationId = evt.CorrelationId;
+                timestamp = evt.OccurredAt;
+                break;
+            }
             default:
                 _logger.LogWarning("Bỏ qua routing key không hỗ trợ: {RoutingKey}", routingKey);
                 return;
