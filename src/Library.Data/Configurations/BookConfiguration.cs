@@ -16,6 +16,9 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
         builder.Property(x => x.Category).IsRequired().HasMaxLength(100);
         builder.Property(x => x.Description).HasMaxLength(2000);
         builder.Property(x => x.CoverTheme).IsRequired().HasMaxLength(30).HasDefaultValue("tech");
+        builder.Property(x => x.CoverImageUrl).HasMaxLength(500);
+        builder.Property(x => x.PreviewPdfUrl).HasMaxLength(500);
+        builder.Property(x => x.PreviewPageCount).HasDefaultValue(5).IsRequired();
         builder.Property(x => x.Publisher).HasMaxLength(150);
         builder.HasIndex(x => x.Title);
         builder.HasIndex(x => x.Category);

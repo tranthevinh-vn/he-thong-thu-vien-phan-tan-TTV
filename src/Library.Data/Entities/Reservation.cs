@@ -14,6 +14,9 @@ public class Reservation
     public ReservationStatus Status { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? ProcessedAt { get; set; }
+    public DateTime? BorrowedAt { get; set; }
+    public DateTime? DueDate { get; set; }
+    public DateTime? ReturnedAt { get; set; }
     public string? RejectReason { get; set; }
     public string CorrelationId { get; set; } = string.Empty;
 }

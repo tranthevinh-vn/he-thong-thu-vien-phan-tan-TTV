@@ -1,6 +1,7 @@
 @model Library.Client.Web.Models.ReservationsIndexViewModel
 @{
     ViewData["Title"] = "Đơn đặt mượn";
+    var now = DateTime.UtcNow;
     var statuses = new[]
     {
         ("", "Tất cả"),
@@ -21,7 +22,7 @@
     <form method="get" asp-action="Index" class="d-flex gap-2 align-items-end">
         <div>
             <label class="form-label mb-1" for="status">Trạng thái</label>
-            <select id="status" name="status" class="form-select" onchange="this.form.submit()">
+            <select id="status" name="status" class="form-select" data-auto-submit>
                 @foreach (var (value, label) in statuses)
                 {
                     if (value == Model.Status)
@@ -39,39 +40,59 @@
     </form>
 </div>
 
-<table class="table table-striped align-middle">
-    <thead>
-        <tr>
-            <th>Sách</th>
-            <th>Trạng thái</th>
-            <th>Ngày tạo</th>
-            <th>Xử lý lúc</th>
-            <th>Lý do từ chối</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-    @if (Model.Reservations.Count == 0)
-    {
-        <tr>
-            <td colspan="6" class="text-center text-muted">Chưa có đơn đặt mượn.</td>
-        </tr>
-    }
-    else
-    {
-        foreach (var item in Model.Reservations)
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <caption class="visually-hidden">Danh sách đơn đặt mượn của bạn</caption>
+        <thead>
+            <tr>
+                <th scope="col">Sách</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Ngày tạo</th>
+                <th scope="col">Xử lý lúc</th>
+                <th scope="col">Hạn trả</th>
+                <th scope="col">Lý do từ chối</th>
+                <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (Model.Reservations.Count == 0)
         {
-            <tr data-reservation-id="@item.Id">
-                <td>@item.BookTitle</td>
-                <td><span class="badge @item.Status.ToBadgeClass()" data-status-badge>@item.Status.ToLabel()</span></td>
-                <td>@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
-                <td>@(item.ProcessedAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
-                <td>@(string.IsNullOrWhiteSpace(item.RejectReason) ? "-" : item.RejectReason)</td>
-                <td>
-                    <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.Id">Chi tiết</a>
+            <tr>
+                <td colspan="7" class="text-center text-muted">
+                    Chưa có đơn đặt mượn. <a asp-controller="Books" asp-action="Index">Tìm sách để đặt mượn</a>.
                 </td>
             </tr>
         }
-    }
-    </tbody>
-</table>
+        else
+        {
+            foreach (var item in Model.Reservations)
+            {
+                <tr data-reservation-id="@item.Id">
+                    <td>@item.BookTitle</td>
+                    <td><span class="badge @item.Status.ToBadgeClass()" data-status-badge>@item.Status.ToLabel()</span></td>
+                    <td>@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@(item.ProcessedAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
+                    <td>
+                        @if (item.DueDate is null)
+                        {
+                            <span>-</span>
+                        }
+                        else
+                        {
+                            @item.DueDate.Value.ToLocalTime().ToString("dd/MM/yyyy")
+                            @if (item.Status == Library.Contracts.Enums.ReservationStatus.Borrowed && item.DueDate.Value < now)
+                            {
+                                <span class="badge text-bg-danger ms-1">Quá hạn</span>
+                            }
+                        }
+                    </td>
+                    <td>@(string.IsNullOrWhiteSpace(item.RejectReason) ? "-" : item.RejectReason)</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.Id">Chi tiết</a>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>

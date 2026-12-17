@@ -8,6 +8,9 @@ public class BookDto
     public string Isbn { get; set; } = string.Empty;
     public string Category { get; set; } = string.Empty;
     public string CoverTheme { get; set; } = "tech";
+    public string? CoverImageUrl { get; set; }
+    public string? PreviewPdfUrl { get; set; }
+    public int PreviewPageCount { get; set; }
     public string? ShelfName { get; set; }
     public int TotalCopies { get; set; }
     public int AvailableCopies { get; set; }

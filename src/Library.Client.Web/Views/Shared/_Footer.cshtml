@@ -1,5 +1,6 @@
 @{
     var year = DateTime.Now.Year;
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
 }
 <footer class="site-footer">
     <div class="container site-footer__top">
@@ -14,34 +15,32 @@
             <ul class="site-footer__contact">
                 <li>Điện thoại quầy: (024) 1234 5678</li>
                 <li>Giờ mở cửa: Thứ 2 – Thứ 7: 07:30 – 17:30</li>
-                <li><a href="#" aria-label="Website thư viện">library.ptudpt.edu.vn</a></li>
+                <li>Website: library.ptudpt.edu.vn</li>
             </ul>
         </div>
 
         <nav class="site-footer__col" aria-label="Tra cứu và mượn sách">
             <h4>Tra cứu &amp; Mượn sách</h4>
             <ul>
-                <li><a asp-controller="Books" asp-action="Index">Sách mới</a></li>
-                <li><a asp-controller="Books" asp-action="Index">Sách mượn nhiều</a></li>
-                <li><a asp-controller="Books" asp-action="Index">Đặt trước sách</a></li>
+                <li><a asp-controller="Books" asp-action="Index">Tìm sách</a></li>
+                <li><a asp-controller="Books" asp-action="Index" asp-route-availableOnly="true">Sách còn trống</a></li>
+                <li><a asp-controller="Shelves" asp-action="Index">Kệ sách chuyên đề</a></li>
             </ul>
         </nav>
 
         <nav class="site-footer__col" aria-label="Tài khoản bạn đọc">
             <h4>Tài khoản bạn đọc</h4>
             <ul>
-                <li><a asp-controller="Reservations" asp-action="Index">Sách đang mượn</a></li>
-                <li><a asp-controller="Reservations" asp-action="Index">Lịch sử mượn trả</a></li>
-                <li><a asp-controller="Reservations" asp-action="Index">Gia hạn sách</a></li>
-            </ul>
-        </nav>
-
-        <nav class="site-footer__col" aria-label="Nội quy thư viện">
-            <h4>Nội quy thư viện</h4>
-            <ul>
-                <li><a asp-controller="Home" asp-action="Privacy">Quy định mượn – trả</a></li>
-                <li><a asp-controller="Home" asp-action="Privacy">Phí quá hạn</a></li>
-                <li><a asp-controller="Home" asp-action="Privacy">Chính sách bảo mật thẻ</a></li>
+                @if (isSignedIn)
+                {
+                    <li><a asp-controller="Reservations" asp-action="Index">Đơn đặt mượn</a></li>
+                    <li><a asp-controller="Reservations" asp-action="Index" asp-route-status="Borrowed">Đang mượn</a></li>
+                    <li><a asp-controller="Reservations" asp-action="Index" asp-route-status="Returned">Đã trả</a></li>
+                }
+                else
+                {
+                    <li><a asp-controller="Account" asp-action="Login">Đăng nhập</a></li>
+                }
             </ul>
         </nav>
     </div>
@@ -50,8 +49,7 @@
         <div class="container site-footer__bottom-inner">
             <span>&copy; @year Thư viện PTUDPT. Bảo lưu mọi quyền.</span>
             <span class="site-footer__legal">
-                <a asp-controller="Home" asp-action="Privacy">Quy định mượn – trả &amp; Phí quá hạn</a>
-                <a asp-controller="Home" asp-action="Privacy">Chính sách bảo mật thẻ bạn đọc</a>
+                <a asp-controller="Home" asp-action="Privacy">Giới thiệu thư viện</a>
             </span>
         </div>
     </div>

@@ -10,14 +10,21 @@
         </div>
     </div>
 
-    <div class="carousel" data-carousel>
-        <button class="carousel__btn carousel__btn--prev" type="button" data-carousel-prev aria-label="Cuộn sang trái">&lsaquo;</button>
-        <div class="scroll-row" data-carousel-track>
-            @foreach (var book in Model.FeaturedBooks)
-            {
-                <partial name="_BookCard" model="book" />
-            }
+    @if (Model.FeaturedBooks.Count == 0)
+    {
+        <div class="alert alert-info mb-0">Chưa có sách nổi bật để hiển thị.</div>
+    }
+    else
+    {
+        <div class="carousel" data-carousel>
+            <button class="carousel__btn carousel__btn--prev" type="button" data-carousel-prev aria-label="Cuộn sang trái">&lsaquo;</button>
+            <div class="scroll-row" data-carousel-track>
+                @foreach (var book in Model.FeaturedBooks)
+                {
+                    <partial name="_BookCard" model="book" />
+                }
+            </div>
+            <button class="carousel__btn carousel__btn--next" type="button" data-carousel-next aria-label="Cuộn sang phải">&rsaquo;</button>
         </div>
-        <button class="carousel__btn carousel__btn--next" type="button" data-carousel-next aria-label="Cuộn sang phải">&rsaquo;</button>
-    </div>
+    }
 </section>

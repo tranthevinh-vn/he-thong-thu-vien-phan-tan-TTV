@@ -10,10 +10,11 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Library.IntegrationTests;
 
-public sealed class ReservationApiTests : IClassFixture<LibraryApiFactory>
+public sealed class ReservationApiTests : IClassFixture<LibraryApiFactory>, IAsyncLifetime
 {
     private static readonly Guid SeedUser = new("11111111-1111-1111-1111-111111111101");
     private static readonly Guid OtherUser = new("11111111-1111-1111-1111-111111111102");
+    private static readonly Guid SeedLibrarian = new("11111111-1111-1111-1111-111111111104");
     private static readonly Guid SeedBook = new("22222222-2222-2222-2222-222222222201");
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
@@ -27,6 +28,10 @@ public sealed class ReservationApiTests : IClassFixture<LibraryApiFactory>
     {
         _factory = factory;
     }
+
+    public Task InitializeAsync() => CleanupAsync();
+
+    public Task DisposeAsync() => CleanupAsync();
 
     [IntegrationFact]
     public async Task CreateAndGet_ReturnsPending()
@@ -48,13 +53,46 @@ public sealed class ReservationApiTests : IClassFixture<LibraryApiFactory>
         var fetched = await client.GetFromJsonAsync<ReservationDto>($"/reservations/{created.Id}", JsonOptions);
         Assert.NotNull(fetched);
         Assert.Equal(ReservationStatus.Pending, fetched!.Status);
-        Assert.Equal("Lập trình C# căn bản", fetched.BookTitle);
+        Assert.Equal("Chí Phèo", fetched.BookTitle);
+    }
+
+    [IntegrationFact]
+    public async Task Create_DuplicateActive_ReturnsConflict()
+    {
+        var client = CreateClient(SeedUser);
+        await CreatePendingAsync(client);
+
+        var response = await client.PostAsJsonAsync("/reservations", new CreateReservationRequest
+        {
+            UserId = SeedUser,
+            BookId = SeedBook
+        });
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        var error = await response.Content.ReadFromJsonAsync<ApiError>(JsonOptions);
+        Assert.Equal("Bạn đã có đơn đặt mượn đang hoạt động cho cuốn sách này.", error!.Error);
+    }
+
+    [IntegrationFact]
+    public async Task Create_WhenExistingIsCancelled_ReturnsAccepted()
+    {
+        var client = CreateClient(SeedUser);
+        var firstId = await CreatePendingAsync(client);
+        (await client.PostAsync($"/reservations/{firstId}/cancel", null)).EnsureSuccessStatusCode();
+
+        var response = await client.PostAsJsonAsync("/reservations", new CreateReservationRequest
+        {
+            UserId = SeedUser,
+            BookId = SeedBook
+        });
+
+        Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
     }
 
     [IntegrationFact]
     public async Task Borrow_WhenPending_ReturnsConflict()
     {
-        var client = CreateClient();
+        var client = CreateClient(SeedLibrarian);
         var id = await CreatePendingAsync(client);
 
         var response = await client.PostAsync($"/reservations/{id}/borrow", null);
@@ -63,11 +101,36 @@ public sealed class ReservationApiTests : IClassFixture<LibraryApiFactory>
     }
 
     [IntegrationFact]
-    public async Task Borrow_WhenReserved_MarksBorrowed()
+    public async Task Borrow_WithoutUser_ReturnsUnauthorized()
     {
-        var client = CreateClient();
+        var noUserClient = CreateClient();
+        var id = await CreatePendingAsync(noUserClient);
+        await MarkReservedAsync(id);
+
+        var response = await noUserClient.PostAsync($"/reservations/{id}/borrow", null);
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [IntegrationFact]
+    public async Task Borrow_ByReader_ReturnsForbidden()
+    {
+        var readerClient = CreateClient(SeedUser);
+        var id = await CreatePendingAsync(readerClient);
+        await MarkReservedAsync(id);
+
+        var response = await readerClient.PostAsync($"/reservations/{id}/borrow", null);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+    }
+
+    [IntegrationFact]
+    public async Task Borrow_WhenReserved_MarksBorrowedWithLoanDates()
+    {
+        var client = CreateClient(SeedLibrarian);
         var id = await CreatePendingAsync(client);
         var copyId = await MarkReservedAsync(id);
+        var beforeBorrow = DateTime.UtcNow;
 
         var response = await client.PostAsync($"/reservations/{id}/borrow", null);
 
@@ -75,11 +138,88 @@ public sealed class ReservationApiTests : IClassFixture<LibraryApiFactory>
 
         var dto = await response.Content.ReadFromJsonAsync<ReservationDto>(JsonOptions);
         Assert.Equal(ReservationStatus.Borrowed, dto!.Status);
+        Assert.NotNull(dto.BorrowedAt);
+        Assert.NotNull(dto.DueDate);
+        Assert.Null(dto.ReturnedAt);
+        Assert.Equal(14, (dto.DueDate!.Value - dto.BorrowedAt!.Value).TotalDays, 3);
+        Assert.True(dto.BorrowedAt.Value >= beforeBorrow.AddSeconds(-1));
 
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
         var copy = await db.BookCopies.AsNoTracking().FirstAsync(c => c.Id == copyId);
         Assert.Equal(BookCopyStatus.Borrowed, copy.Status);
+    }
+
+    [IntegrationFact]
+    public async Task Return_WhenBorrowed_ReleasesCopyAndSetsReturnedAt()
+    {
+        var client = CreateClient(SeedLibrarian);
+        var id = await CreatePendingAsync(client);
+        var copyId = await MarkReservedAsync(id);
+        (await client.PostAsync($"/reservations/{id}/borrow", null)).EnsureSuccessStatusCode();
+
+        var response = await client.PostAsync($"/reservations/{id}/return", null);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var dto = await response.Content.ReadFromJsonAsync<ReservationDto>(JsonOptions);
+        Assert.Equal(ReservationStatus.Returned, dto!.Status);
+        Assert.NotNull(dto.ReturnedAt);
+        Assert.NotNull(dto.BorrowedAt);
+        Assert.NotNull(dto.DueDate);
+
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
+        var copy = await db.BookCopies.AsNoTracking().FirstAsync(c => c.Id == copyId);
+        Assert.Equal(BookCopyStatus.Available, copy.Status);
+    }
+
+    [IntegrationFact]
+    public async Task Return_WhenNotBorrowed_ReturnsConflict()
+    {
+        var client = CreateClient(SeedLibrarian);
+        var id = await CreatePendingAsync(client);
+
+        var response = await client.PostAsync($"/reservations/{id}/return", null);
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+    }
+
+    [IntegrationFact]
+    public async Task Return_ByReader_ReturnsForbidden()
+    {
+        var librarianClient = CreateClient(SeedLibrarian);
+        var id = await CreatePendingAsync(librarianClient);
+        await MarkReservedAsync(id);
+        (await librarianClient.PostAsync($"/reservations/{id}/borrow", null)).EnsureSuccessStatusCode();
+
+        var readerClient = CreateClient(SeedUser);
+        var response = await readerClient.PostAsync($"/reservations/{id}/return", null);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
+        var status = await db.Reservations.Where(r => r.Id == id).Select(r => r.Status).FirstAsync();
+        Assert.Equal(ReservationStatus.Borrowed, status);
+    }
+
+    [IntegrationFact]
+    public async Task Cancel_WhenReserved_ByOwner_ReleasesCopy()
+    {
+        var client = CreateClient(SeedUser);
+        var id = await CreatePendingAsync(client);
+        var copyId = await MarkReservedAsync(id);
+
+        var response = await client.PostAsync($"/reservations/{id}/cancel", null);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var dto = await response.Content.ReadFromJsonAsync<ReservationDto>(JsonOptions);
+        Assert.Equal(ReservationStatus.Cancelled, dto!.Status);
+        Assert.Equal("Người đọc hủy đơn", dto.RejectReason);
+
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
+        var copy = await db.BookCopies.AsNoTracking().FirstAsync(c => c.Id == copyId);
+        Assert.Equal(BookCopyStatus.Available, copy.Status);
     }
 
     [IntegrationFact]
@@ -190,4 +330,15 @@ public sealed class ReservationApiTests : IClassFixture<LibraryApiFactory>
         await db.SaveChangesAsync();
         return copy.Id;
     }
+
+    private async Task CleanupAsync()
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<LibraryDbContext>();
+        await db.AuditLogs.ExecuteDeleteAsync();
+        await db.Reservations.ExecuteDeleteAsync();
+        await db.BookCopies.ExecuteUpdateAsync(s => s.SetProperty(c => c.Status, BookCopyStatus.Available));
+    }
+
+    private sealed record ApiError(string? Error);
 }

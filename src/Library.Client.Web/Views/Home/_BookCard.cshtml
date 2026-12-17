@@ -1,9 +1,10 @@
 @model Library.Client.Web.Models.BookCardViewModel
 @{
     var returnText = Model.ExpectedReturnDate?.ToString("dd/MM");
+    var hasCoverImage = !string.IsNullOrWhiteSpace(Model.CoverImageUrl);
 }
 <article class="book-card">
-    <div class="book-cover book-cover--@Model.CoverImage">
+    <div class="book-cover book-cover--@Model.CoverImage @(hasCoverImage ? "book-cover--has-image" : null)">
         @if (Model.IsHot)
         {
             <span class="book-flag book-flag--hot">HOT</span>
@@ -22,8 +23,12 @@
                 }
             </span>
         }
+        @if (hasCoverImage)
+        {
+            <img class="book-cover__image" src="@Model.CoverImageUrl" alt="Bìa sách @Model.Title" loading="lazy" data-cover-image />
+        }
         <span class="book-cover__spine" aria-hidden="true"></span>
-        <span class="book-cover__title">@Model.Title</span>
+        <span class="book-cover__title" aria-hidden="true">@Model.Title</span>
     </div>
     <div class="book-card__body">
         <h3 class="book-card__title">@Model.Title</h3>
@@ -38,7 +43,8 @@
                 <text> · @Model.BorrowCount lượt mượn</text>
             }
         </p>
-        <a class="btn book-card__cta" asp-controller="Books" asp-action="Details" asp-route-id="@Model.Id">
+        <a class="btn book-card__cta" asp-controller="Books" asp-action="Details" asp-route-id="@Model.Id"
+           aria-label="@(Model.IsAvailable ? "Đăng ký mượn " + Model.Title : "Xem chi tiết " + Model.Title)">
             @(Model.IsAvailable ? "Đăng ký mượn" : "Xem chi tiết")
         </a>
     </div>

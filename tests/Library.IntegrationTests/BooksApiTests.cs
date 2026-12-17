@@ -1,10 +1,17 @@
 using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Library.Contracts.Dtos;
 
 namespace Library.IntegrationTests;
 
 public sealed class BooksApiTests : IClassFixture<LibraryApiFactory>
 {
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
+    {
+        Converters = { new JsonStringEnumConverter() }
+    };
+
     private readonly LibraryApiFactory _factory;
 
     public BooksApiTests(LibraryApiFactory factory)
@@ -47,7 +54,13 @@ public sealed class BooksApiTests : IClassFixture<LibraryApiFactory>
 
         Assert.NotNull(byShelf);
         Assert.NotEmpty(byShelf!.Items);
-        Assert.All(byShelf.Items, b => Assert.Equal(shelf.Name, b.ShelfName));
+        Assert.All(byShelf.Items, b =>
+        {
+            Assert.Equal(shelf.Name, b.ShelfName);
+            Assert.False(string.IsNullOrWhiteSpace(b.CoverImageUrl));
+            Assert.False(string.IsNullOrWhiteSpace(b.PreviewPdfUrl));
+            Assert.Equal(5, b.PreviewPageCount);
+        });
 
         var category = Uri.EscapeDataString("Công nghệ thông tin");
         var available = await client.GetFromJsonAsync<PagedResult<BookDto>>(
@@ -64,5 +77,21 @@ public sealed class BooksApiTests : IClassFixture<LibraryApiFactory>
         var categories = await client.GetFromJsonAsync<List<string>>("/books/categories");
         Assert.NotNull(categories);
         Assert.Contains("Công nghệ thông tin", categories!);
+    }
+
+    [IntegrationFact]
+    public async Task BookDetail_IncludesCoverAndPublicPreviewMetadata()
+    {
+        var client = _factory.CreateClient();
+        var bookId = Guid.Parse("22222222-2222-2222-2222-222222222201");
+
+        var detail = await client.GetFromJsonAsync<BookDetailDto>($"/books/{bookId}", JsonOptions);
+
+        Assert.NotNull(detail);
+        Assert.Equal("Chí Phèo", detail!.Title);
+        Assert.Equal("/images/covers/chi-pheo.jpg", detail.CoverImageUrl);
+        Assert.Equal("/previews/chi-pheo.pdf", detail.PreviewPdfUrl);
+        Assert.Equal(5, detail.PreviewPageCount);
+        Assert.Equal(3, detail.TotalCopies);
     }
 }

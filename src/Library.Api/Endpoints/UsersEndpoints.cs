@@ -53,6 +53,9 @@ public static class UsersEndpoints
                     Status = r.Status,
                     CreatedAt = r.CreatedAt,
                     ProcessedAt = r.ProcessedAt,
+                    BorrowedAt = r.BorrowedAt,
+                    DueDate = r.DueDate,
+                    ReturnedAt = r.ReturnedAt,
                     RejectReason = r.RejectReason
                 })
                 .ToListAsync(ct);

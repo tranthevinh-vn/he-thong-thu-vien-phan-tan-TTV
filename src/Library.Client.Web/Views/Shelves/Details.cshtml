@@ -24,17 +24,18 @@
     </div>
 </section>
 
-<main class="container py-4">
+<div class="container py-4">
     @if (result.Items.Count == 0)
     {
         <div class="alert alert-info">Kệ này hiện chưa có sách.</div>
     }
     else
     {
+        <h2 class="visually-hidden">Danh sách sách trên kệ</h2>
         <div class="catalog-grid mb-4">
             @foreach (var book in result.Items)
             {
-                <partial name="_BookCard" model="Library.Client.Web.Models.BookCardViewModel.FromDto(book)" />
+                <partial name="~/Views/Home/_BookCard.cshtml" model="Library.Client.Web.Models.BookCardViewModel.FromDto(book)" />
             }
         </div>
 
@@ -55,4 +56,4 @@
             </nav>
         }
     }
-</main>
+</div>

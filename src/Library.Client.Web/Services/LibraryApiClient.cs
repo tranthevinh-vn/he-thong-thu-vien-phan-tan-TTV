@@ -77,7 +77,7 @@ public class LibraryApiClient
         return await _http.GetFromJsonAsync<List<UserDto>>("/users", JsonOptions, ct);
     }
 
-    public async Task<ReservationDto?> CreateReservationAsync(Guid userId, Guid bookId, CancellationToken ct = default)
+    public async Task<ReservationActionResult> CreateReservationAsync(Guid userId, Guid bookId, CancellationToken ct = default)
     {
         try
         {
@@ -89,14 +89,19 @@ public class LibraryApiClient
 
             if (!response.IsSuccessStatusCode)
             {
-                return null;
+                return new ReservationActionResult(
+                    null,
+                    await ReadErrorAsync(response, ct) ?? "Không tạo được đơn đặt mượn.");
             }
 
-            return await response.Content.ReadFromJsonAsync<ReservationDto>(JsonOptions, ct);
+            var reservation = await response.Content.ReadFromJsonAsync<ReservationDto>(JsonOptions, ct);
+            return reservation is null
+                ? new ReservationActionResult(null, "Library API trả về dữ liệu không hợp lệ.")
+                : new ReservationActionResult(reservation, null);
         }
         catch (Exception) when (!ct.IsCancellationRequested)
         {
-            return null;
+            return new ReservationActionResult(null, "Không kết nối được Library API. Vui lòng thử lại sau.");
         }
     }
 
@@ -150,36 +155,65 @@ public class LibraryApiClient
         return await _http.GetFromJsonAsync<List<AuditLogDto>>($"/reservations/{id}/audit", JsonOptions, ct);
     }
 
-    public async Task<ReservationDto?> BorrowAsync(Guid id, CancellationToken ct = default)
+    public Task<ReservationActionResult> BorrowAsync(Guid id, CancellationToken ct = default)
     {
-        return await PostReservationActionAsync($"/reservations/{id}/borrow", ct);
+        return PostReservationActionAsync($"/reservations/{id}/borrow", "Không thể mượn sách. Vui lòng thử lại.", ct);
     }
 
-    public async Task<ReservationDto?> CancelAsync(Guid id, CancellationToken ct = default)
+    public Task<ReservationActionResult> CancelAsync(Guid id, CancellationToken ct = default)
     {
-        return await PostReservationActionAsync($"/reservations/{id}/cancel", ct);
+        return PostReservationActionAsync($"/reservations/{id}/cancel", "Không thể hủy đơn. Vui lòng thử lại.", ct);
     }
 
-    public async Task<ReservationDto?> ReturnAsync(Guid id, CancellationToken ct = default)
+    public Task<ReservationActionResult> ReturnAsync(Guid id, CancellationToken ct = default)
     {
-        return await PostReservationActionAsync($"/reservations/{id}/return", ct);
+        return PostReservationActionAsync($"/reservations/{id}/return", "Không thể trả sách. Vui lòng thử lại.", ct);
     }
 
-    private async Task<ReservationDto?> PostReservationActionAsync(string url, CancellationToken ct)
+    private async Task<ReservationActionResult> PostReservationActionAsync(string url, string fallbackError, CancellationToken ct)
     {
         try
         {
             var response = await _http.PostAsync(url, content: null, ct);
             if (!response.IsSuccessStatusCode)
             {
-                return null;
+                return new ReservationActionResult(null, await ReadErrorAsync(response, ct) ?? fallbackError);
             }
 
-            return await response.Content.ReadFromJsonAsync<ReservationDto>(JsonOptions, ct);
+            var reservation = await response.Content.ReadFromJsonAsync<ReservationDto>(JsonOptions, ct);
+            return reservation is null
+                ? new ReservationActionResult(null, "Library API trả về dữ liệu không hợp lệ.")
+                : new ReservationActionResult(reservation, null);
         }
         catch (Exception) when (!ct.IsCancellationRequested)
         {
-            return null;
+            return new ReservationActionResult(null, "Không kết nối được Library API. Vui lòng thử lại sau.");
         }
+    }
+
+    private static async Task<string?> ReadErrorAsync(HttpResponseMessage response, CancellationToken ct)
+    {
+        try
+        {
+            var content = await response.Content.ReadAsStringAsync(ct);
+            if (string.IsNullOrWhiteSpace(content))
+            {
+                return null;
+            }
+
+            using var document = JsonDocument.Parse(content);
+            if (document.RootElement.ValueKind == JsonValueKind.Object
+                && document.RootElement.TryGetProperty("error", out var error)
+                && error.ValueKind == JsonValueKind.String)
+            {
+                var message = error.GetString();
+                return string.IsNullOrWhiteSpace(message) ? null : message;
+            }
+        }
+        catch (JsonException)
+        {
+        }
+
+        return null;
     }
 }

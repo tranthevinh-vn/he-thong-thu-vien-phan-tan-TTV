@@ -10,108 +10,111 @@ public static class MockLibraryData
 {
     public static HomeLandingViewModel Build()
     {
-        var today = DateTime.Today;
-
         var featured = new List<BookCardViewModel>
         {
             new()
             {
                 Id = "22222222-2222-2222-2222-222222222201",
-                Title = "Lập trình C# căn bản",
-                Author = "Phạm Hữu Khang",
-                CoverImage = "tech",
-                Category = "Công nghệ thông tin",
-                ShelfLocation = "Kệ A1 - Tầng 1",
+                Title = "Chí Phèo",
+                Author = "Nam Cao",
+                CoverImage = "architecture",
+                CoverImageUrl = "/images/covers/chi-pheo.jpg",
+                Category = "Văn học",
+                ShelfLocation = "Văn học Việt Nam",
                 TotalCopies = 3,
                 AvailableCopies = 3,
-                BorrowCount = 152
+                BorrowCount = 0
             },
             new()
             {
                 Id = "22222222-2222-2222-2222-222222222202",
-                Title = "Kiến trúc phần mềm phân tán",
-                Author = "Nguyễn Văn An",
-                CoverImage = "architecture",
-                Category = "Công nghệ thông tin",
-                ShelfLocation = "Kệ A2 - Tầng 1",
-                TotalCopies = 2,
-                AvailableCopies = 0,
-                BorrowCount = 138,
-                ExpectedReturnDate = today.AddDays(5)
-            },
-            new()
-            {
-                Id = "22222222-2222-2222-2222-222222222203",
-                Title = "Cơ sở dữ liệu",
-                Author = "Trần Thị Bình",
-                CoverImage = "data",
-                Category = "Công nghệ thông tin",
-                ShelfLocation = "Kệ A2 - Tầng 1",
+                Title = "Dế Mèn phiêu lưu ký",
+                Author = "Tô Hoài",
+                CoverImage = "economy",
+                CoverImageUrl = "/images/covers/de-men-phieu-luu-ky.jpg",
+                Category = "Văn học",
+                ShelfLocation = "Văn học Việt Nam",
                 TotalCopies = 3,
-                AvailableCopies = 1,
-                BorrowCount = 96
-            },
-            new()
-            {
-                Id = "22222222-2222-2222-2222-222222222204",
-                Title = "Mạng máy tính",
-                Author = "Lê Văn Cường",
-                CoverImage = "network",
-                Category = "Công nghệ thông tin",
-                ShelfLocation = "Kệ A3 - Tầng 1",
-                TotalCopies = 1,
-                AvailableCopies = 0,
-                BorrowCount = 74,
-                ExpectedReturnDate = today.AddDays(3)
+                AvailableCopies = 3,
+                BorrowCount = 0
             },
             new()
             {
                 Id = "22222222-2222-2222-2222-222222222205",
-                Title = "Trí tuệ nhân tạo",
-                Author = "Đỗ Minh Dũng",
-                CoverImage = "ai",
-                Category = "Công nghệ thông tin",
-                ShelfLocation = "Kệ B1 - Tầng 2",
-                TotalCopies = 2,
-                AvailableCopies = 2,
-                BorrowCount = 121
-            },
-            new()
-            {
-                Id = "22222222-2222-2222-2222-222222222206",
-                Title = "Toán rời rạc",
-                Author = "Vũ Thị Em",
-                CoverImage = "math",
-                Category = "Toán học",
-                ShelfLocation = "Kệ C1 - Tầng 2",
-                TotalCopies = 2,
-                AvailableCopies = 2,
-                BorrowCount = 45
+                Title = "Mắt biếc",
+                Author = "Nguyễn Nhật Ánh",
+                CoverImage = "architecture",
+                CoverImageUrl = "/images/covers/mat-biec.jpg",
+                Category = "Văn học",
+                ShelfLocation = "Văn học Việt Nam",
+                TotalCopies = 3,
+                AvailableCopies = 3,
+                BorrowCount = 0
             },
             new()
             {
                 Id = "22222222-2222-2222-2222-222222222207",
-                Title = "Vật lý đại cương",
-                Author = "Hoàng Văn Phúc",
-                CoverImage = "science",
-                Category = "Khoa học tự nhiên",
-                ShelfLocation = "Kệ C2 - Tầng 2",
-                TotalCopies = 1,
-                AvailableCopies = 0,
-                BorrowCount = 63,
-                ExpectedReturnDate = today.AddDays(7)
+                Title = "Ho Chi Minh: A Life",
+                Author = "William J. Duiker",
+                CoverImage = "architecture",
+                CoverImageUrl = "/images/covers/ho-chi-minh-a-life.jpg",
+                Category = "Lịch sử",
+                ShelfLocation = "Tủ sách Bác Hồ",
+                TotalCopies = 3,
+                AvailableCopies = 3,
+                BorrowCount = 0
             },
             new()
             {
-                Id = "22222222-2222-2222-2222-222222222208",
-                Title = "Kinh tế vĩ mô",
-                Author = "Ngô Thị Giang",
+                Id = "22222222-2222-2222-2222-222222222211",
+                Title = "Lược sử thời gian (A Brief History of Time)",
+                Author = "Stephen Hawking",
+                CoverImage = "science",
+                CoverImageUrl = "/images/covers/a-brief-history-of-time.jpg",
+                Category = "Khoa học tự nhiên",
+                ShelfLocation = "Khoa học tự nhiên",
+                TotalCopies = 3,
+                AvailableCopies = 3,
+                BorrowCount = 0
+            },
+            new()
+            {
+                Id = "22222222-2222-2222-2222-222222222215",
+                Title = "Đắc nhân tâm (How to Win Friends and Influence People)",
+                Author = "Dale Carnegie",
                 CoverImage = "economy",
-                Category = "Kinh tế",
-                ShelfLocation = "Kệ D1 - Tầng 3",
-                TotalCopies = 2,
-                AvailableCopies = 1,
-                BorrowCount = 88
+                CoverImageUrl = "/images/covers/how-to-win-friends.jpg",
+                Category = "Kỹ năng sống",
+                ShelfLocation = "Kỹ năng sống",
+                TotalCopies = 3,
+                AvailableCopies = 3,
+                BorrowCount = 0
+            },
+            new()
+            {
+                Id = "22222222-2222-2222-2222-222222222219",
+                Title = "Clean Code – Mã sạch và nghệ thuật phát triển phần mềm",
+                Author = "Robert C. Martin",
+                CoverImage = "tech",
+                CoverImageUrl = "/images/covers/clean-code.jpg",
+                Category = "Công nghệ thông tin",
+                ShelfLocation = "STEM & Sáng tạo",
+                TotalCopies = 3,
+                AvailableCopies = 3,
+                BorrowCount = 0
+            },
+            new()
+            {
+                Id = "22222222-2222-2222-2222-222222222227",
+                Title = "Steve Jobs",
+                Author = "Walter Isaacson",
+                CoverImage = "tech",
+                CoverImageUrl = "/images/covers/steve-jobs.jpg",
+                Category = "Danh nhân",
+                ShelfLocation = "Danh nhân thế giới",
+                TotalCopies = 3,
+                AvailableCopies = 3,
+                BorrowCount = 0
             }
         };
 
@@ -177,32 +180,10 @@ public static class MockLibraryData
             }
         };
 
-        var workflowVideos = new List<VideoGuideViewModel>
-        {
-            new() { Id = "wf-1", Tab = "workflow", Thumbnail = "green", Duration = "04:12", Title = "Hướng dẫn: Cách tra cứu mã kệ và đặt giữ sách trước" },
-            new() { Id = "wf-2", Tab = "workflow", Thumbnail = "teal", Duration = "03:05", Title = "Hướng dẫn: Quy trình mượn sách tại quầy trong 3 bước" },
-            new() { Id = "wf-3", Tab = "workflow", Thumbnail = "blue", Duration = "02:48", Title = "Hướng dẫn: Gia hạn sách trực tuyến khi gần đến hạn" },
-            new() { Id = "wf-4", Tab = "workflow", Thumbnail = "amber", Duration = "03:30", Title = "Hướng dẫn: Trả sách đúng hạn và tránh phí quá hạn" },
-            new() { Id = "wf-5", Tab = "workflow", Thumbnail = "olive", Duration = "05:20", Title = "Hướng dẫn: Sử dụng thẻ bạn đọc và tra cứu lịch sử mượn" },
-            new() { Id = "wf-6", Tab = "workflow", Thumbnail = "purple", Duration = "04:02", Title = "Hướng dẫn: Đăng ký thẻ bạn đọc cho sinh viên mới" }
-        };
-
-        var reviewVideos = new List<VideoGuideViewModel>
-        {
-            new() { Id = "rv-1", Tab = "review", Thumbnail = "indigo", Duration = "06:15", Title = "Giới thiệu sách: Kiến trúc phần mềm phân tán" },
-            new() { Id = "rv-2", Tab = "review", Thumbnail = "rose", Duration = "05:10", Title = "Giới thiệu sách: Lập trình C# căn bản cho người mới" },
-            new() { Id = "rv-3", Tab = "review", Thumbnail = "cyan", Duration = "07:00", Title = "Review sách: Trí tuệ nhân tạo và tương lai" },
-            new() { Id = "rv-4", Tab = "review", Thumbnail = "lime", Duration = "04:45", Title = "Giới thiệu sách: Toán rời rạc qua ví dụ thực tế" },
-            new() { Id = "rv-5", Tab = "review", Thumbnail = "orange", Duration = "08:30", Title = "Sự kiện: Tuần lễ Mượn sách và Sách mới nhập kho" },
-            new() { Id = "rv-6", Tab = "review", Thumbnail = "violet", Duration = "05:55", Title = "Giao lưu: Góc bạn đọc chia sẻ cuốn sách tâm đắc" }
-        };
-
         return new HomeLandingViewModel
         {
             FeaturedBooks = featured,
-            Shelves = shelves,
-            WorkflowVideos = workflowVideos,
-            ReviewVideos = reviewVideos
+            Shelves = shelves
         };
     }
 }

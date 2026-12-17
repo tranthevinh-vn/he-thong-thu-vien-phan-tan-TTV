@@ -10,40 +10,49 @@
         </div>
     </div>
 
-    <div class="shelf-grid">
-        @foreach (var shelf in Model.Shelves)
-        {
-            <article class="shelf-card">
-                <div class="shelf-card__art">
-                    <partial name="_AnimalIcon" model="shelf.Animal" />
-                    @if (shelf.IsRestocking)
+    @if (Model.Shelves.Count == 0)
+    {
+        <div class="alert alert-info mb-0">Chưa có dữ liệu kệ sách để hiển thị.</div>
+    }
+    else
+    {
+        <div class="shelf-grid">
+            @foreach (var shelf in Model.Shelves)
+            {
+                <article class="shelf-card">
+                    <div class="shelf-card__art">
+                        <partial name="_AnimalIcon" model="shelf.Animal" />
+                        @if (shelf.IsRestocking)
+                        {
+                            <span class="shelf-card__badge">Đang bổ sung sách</span>
+                        }
+                    </div>
+                    <h3 class="shelf-card__name">@shelf.Name</h3>
+                    <p class="shelf-card__area">@shelf.AreaCode</p>
+                    <p class="shelf-card__desc">@shelf.Description</p>
+                    @if (Guid.TryParse(shelf.Id, out _))
                     {
-                        <span class="shelf-card__badge">Đang bổ sung sách</span>
+                        <a class="shelf-card__link"
+                           asp-controller="Shelves" asp-action="Details" asp-route-id="@shelf.Id"
+                           aria-label="Xem tủ sách @shelf.Name">Xem tủ sách &rarr;</a>
                     }
-                </div>
-                <h3 class="shelf-card__name">@shelf.Name</h3>
-                <p class="shelf-card__area">@shelf.AreaCode</p>
-                <p class="shelf-card__desc">@shelf.Description</p>
-                @if (Guid.TryParse(shelf.Id, out _))
-                {
-                    <a class="shelf-card__link"
-                       asp-controller="Shelves" asp-action="Details" asp-route-id="@shelf.Id">Xem tủ sách &rarr;</a>
-                }
-                else
-                {
-                    <a class="shelf-card__link"
-                       asp-controller="Books" asp-action="Index">Xem tủ sách &rarr;</a>
-                }
-            </article>
-        }
-    </div>
-
-    <section class="promo-banner" aria-label="Sự kiện thư viện">
-        <div class="promo-banner__content">
-            <span class="promo-banner__eyebrow">Sự kiện nổi bật</span>
-            <h3 class="promo-banner__title">Tuần lễ Mượn sách &amp; Bộ sưu tập sách mới nhập kho</h3>
-            <p class="promo-banner__desc">Khám phá hơn 200 tựa sách mới thuộc nhiều lĩnh vực, ưu tiên đặt trước và nhận thông báo khi sách sẵn sàng tại quầy.</p>
+                    else
+                    {
+                        <a class="shelf-card__link"
+                           asp-controller="Books" asp-action="Index"
+                           aria-label="Xem sách của @shelf.Name">Xem tủ sách &rarr;</a>
+                    }
+                </article>
+            }
         </div>
-        <a class="btn promo-banner__cta" asp-controller="Books" asp-action="Index">Xem danh mục &amp; Đặt mượn</a>
+    }
+
+    <section class="promo-banner" aria-label="Khám phá danh mục sách">
+        <div class="promo-banner__content">
+            <span class="promo-banner__eyebrow">Tra cứu sách</span>
+            <h3 class="promo-banner__title">Tìm cuốn sách phù hợp với bạn</h3>
+            <p class="promo-banner__desc">Tra cứu theo tên sách, tác giả, thể loại hoặc kệ sách và đặt mượn trực tuyến khi còn bản trống.</p>
+        </div>
+        <a class="btn promo-banner__cta" asp-controller="Books" asp-action="Index">Xem danh mục sách</a>
     </section>
 </section>

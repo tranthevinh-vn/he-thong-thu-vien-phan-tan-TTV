@@ -15,6 +15,7 @@ public class BookCardViewModelTests
             Author = "Tanenbaum",
             Category = "Network",
             CoverTheme = "network",
+            CoverImageUrl = "/images/covers/test.jpg",
             ShelfName = "Kệ STEM",
             TotalCopies = 3,
             AvailableCopies = 2
@@ -25,6 +26,7 @@ public class BookCardViewModelTests
         Assert.Equal(book.Id.ToString(), card.Id);
         Assert.Equal(book.Title, card.Title);
         Assert.Equal("network", card.CoverImage);
+        Assert.Equal("/images/covers/test.jpg", card.CoverImageUrl);
         Assert.Equal("Kệ STEM", card.ShelfLocation);
         Assert.True(card.IsAvailable);
         Assert.False(card.IsHot);
@@ -42,6 +44,7 @@ public class BookCardViewModelTests
         });
 
         Assert.Equal("tech", card.CoverImage);
+        Assert.Null(card.CoverImageUrl);
         Assert.Equal("Chưa xếp kệ", card.ShelfLocation);
         Assert.False(card.IsAvailable);
     }

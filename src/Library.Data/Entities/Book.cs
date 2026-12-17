@@ -9,6 +9,9 @@ public class Book
     public string Category { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string CoverTheme { get; set; } = "tech";
+    public string? CoverImageUrl { get; set; }
+    public string? PreviewPdfUrl { get; set; }
+    public int PreviewPageCount { get; set; } = 5;
     public string Publisher { get; set; } = string.Empty;
     public int? PublishYear { get; set; }
     public int? PageCount { get; set; }

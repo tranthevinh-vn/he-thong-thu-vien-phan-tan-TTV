@@ -15,19 +15,20 @@
     </div>
 </section>
 
-<main class="container py-4">
+<div class="container py-4">
     @if (Model.Count == 0)
     {
         <div class="alert alert-warning">Chưa có dữ liệu kệ sách.</div>
     }
     else
     {
+        <h2 class="visually-hidden">Danh sách kệ sách</h2>
         <div class="shelf-grid">
             @foreach (var shelf in Model)
             {
                 <article class="shelf-card">
                     <div class="shelf-card__art">
-                        <partial name="_AnimalIcon" model="shelf.Animal" />
+                        <partial name="~/Views/Home/_AnimalIcon.cshtml" model="shelf.Animal" />
                         @if (shelf.IsRestocking)
                         {
                             <span class="shelf-card__badge">Đang bổ sung sách</span>
@@ -42,4 +43,4 @@
             }
         </div>
     }
-</main>
+</div>

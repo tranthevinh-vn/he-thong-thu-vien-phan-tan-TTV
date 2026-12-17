@@ -110,8 +110,11 @@ $env:RUN_INTEGRATION_TESTS = "1"
 dotnet test tests/Library.IntegrationTests
 ```
 
-Bộ unit test hiện có 74 test, bao phủ state machine, seed data, messaging, API key filter,
+Bộ unit test hiện có 78 test, bao phủ state machine, seed data, messaging, API key filter,
 claims/role, nhãn trạng thái, view model sách, `LibraryApiClient` và các HTTP handler.
+
+Bộ test tích hợp hiện có 19 test, kiểm tra API sách, đặt mượn, hủy đơn, mượn/trả, audit,
+thống kê và metadata bìa/đọc thử trên PostgreSQL thật qua Testcontainers.
 
 ## Chạy toàn hệ thống bằng Docker (demo)
 
@@ -155,7 +158,10 @@ docker compose up -d --build
 - Cùng sự kiện được phát tới nhóm `librarians` dưới tên `adminReservationUpdated` để trang quản trị
   hiện nút **Tải lại** khi có thay đổi mới.
 - Trình duyệt hiển thị toast và cập nhật badge trạng thái; trang chi tiết tự tải lại sau khi trạng thái đổi.
-- Người đọc có thể hủy đơn khi còn `Pending`; API kiểm tra `X-User-Id` khớp chủ đơn và trả `403` nếu khác.
+- Người đọc có thể hủy đơn khi còn `Pending` hoặc `Reserved`; hủy đơn `Reserved` trả bản sách về `Available`.
+  API kiểm tra `X-User-Id` khớp chủ đơn và trả `403` nếu khác.
+- Mỗi bạn đọc chỉ có tối đa một đơn đang hoạt động (`Pending`/`Reserved`/`Borrowed`) cho cùng một cuốn sách;
+  API trả `409` và database có filtered unique index để chống trùng kể cả khi request đến đồng thời.
 - `GET /statistics/reservations` trả tổng số đơn theo từng trạng thái và số đơn tạo trong ngày.
 - `ReservationExpiryService` tự chuyển đơn `Reserved` quá hạn giữ sách sang `Rejected`
   (lý do "Hết hạn giữ sách"), trả bản sách về `Available` và phát `reservation.status-changed`.
@@ -163,19 +169,25 @@ docker compose up -d --build
 - Cấu hình trong `appsettings.json` của `Library.Api`:
 
 ```json
-"Reservations": { "HoldHours": 48, "ExpiryCheckMinutes": 5 },
+"Reservations": { "HoldHours": 48, "ExpiryCheckMinutes": 5, "LoanDays": 14 },
 "Maintenance": { "IntervalMinutes": 60, "RetentionDays": 7 }
 ```
 
 - `Borrow`/`Return` dùng optimistic concurrency `xmin`; nếu hai thao tác cập nhật cùng lúc,
   request sau trả `409 Conflict` thay vì ghi đè.
+- `Borrow` chỉ hợp lệ khi đơn `Reserved` và bản sách đang `Reserved`; ghi `BorrowedAt` và hạn trả
+  `DueDate = BorrowedAt + LoanDays` (mặc định 14 ngày). `Return` chỉ hợp lệ khi đơn `Borrowed` và bản sách
+  đang `Borrowed`; ghi `ReturnedAt` và trả bản sách về `Available`.
+- API `Borrow`/`Return` tự kiểm tra `X-User-Id` phải là tài khoản `Librarian`: thiếu header trả `401`,
+  không đủ quyền trả `403`. Lỗi nghiệp vụ được trả về dạng `{ "error": "..." }` và client hiển thị nguyên văn.
 
 ## Bảo mật & độ ổn định
 
 - `POST /reservations`, `POST /reservations/{id}/cancel`, `POST /reservations/{id}/borrow`,
   `POST /reservations/{id}/return` yêu cầu header `X-Api-Key` khớp `ApiKey:Value` của API.
 - MVC client đăng nhập bằng cookie; `ReservationsController` yêu cầu đăng nhập, riêng
-  Borrow/Return yêu cầu role `Librarian`. Người đọc chỉ xem được đơn của mình.
+  Borrow/Return yêu cầu role `Librarian`. Người đọc chỉ xem được đơn của mình. API cũng xác minh lại
+  role `Librarian` của `X-User-Id` cho Borrow/Return, không chỉ dựa vào controller.
 - `/Admin` và toàn bộ `AdminController` yêu cầu role `Librarian`.
 - `HttpClient` của client dùng timeout 30s và **tắt retry** để tránh gửi lặp yêu cầu tạo đơn.
 - API key được so sánh bằng SHA-256 + `FixedTimeEquals`, không dùng so sánh chuỗi thông thường.
@@ -192,12 +204,28 @@ docker compose up -d --build
 - Trang chủ lấy sách nổi bật và kệ sách từ API; nếu API chưa sẵn sàng thì dùng dữ liệu mẫu.
 - `/Books` hiển thị dạng lưới thẻ, tìm theo từ khoá và lọc theo thể loại, kệ sách, sách còn trống.
 - `/Shelves` liệt kê kệ chuyên đề; `/Shelves/{id}` hiển thị sách trên kệ kèm phân trang.
-- Trang chi tiết sách hiển thị bìa gradient, metadata, nhà xuất bản, số trang, kệ và tình trạng bản sách.
+- Thẻ sách và trang chi tiết hiển thị ảnh bìa thật lưu cục bộ; nếu ảnh lỗi hoặc thiếu sẽ tự chuyển
+  sang bìa gradient theo `CoverTheme` kèm tiêu đề sách.
+- Trang chi tiết sách hiển thị metadata, nhà xuất bản, số trang, kệ và tình trạng bản sách; có nút
+  **Đọc thử** mở PDF 5 trang công khai (nội dung minh họa tự biên soạn, không phải toàn văn).
+- Nếu bạn đọc đã có đơn đang hoạt động cho cuốn sách, trang chi tiết hiển thị trạng thái đơn và liên kết
+  đến đơn thay vì form đặt mượn mới; hạn trả và cảnh báo quá hạn hiển thị ở danh sách/chi tiết đơn và trang quản trị.
+
+## Danh mục sách mẫu
+
+- Seed gồm 30 đầu sách thật, mỗi cuốn 3 bản (tổng 90 bản), trải trên 7 kệ: Văn học Việt Nam (6),
+  Tủ sách Bác Hồ (4), Khoa học tự nhiên (4), Kỹ năng sống (4), STEM & Sáng tạo (5), Nghệ thuật (3),
+  Danh nhân thế giới (4).
+- Thông tin thư mục (tác giả, nhà xuất bản, năm, ISBN-13, số trang) được kiểm tra mã kiểm tra ISBN;
+  trường `PageCount` để trống nếu nguồn không xác định.
+- Ảnh bìa thật nằm tại `src/Library.Client.Web/wwwroot/images/covers/{slug}.jpg`; mỗi đầu sách có
+  một PDF đọc thử 5 trang tại `src/Library.Client.Web/wwwroot/previews/{slug}.pdf`, phục vụ công khai
+  không cần đăng nhập.
 
 ## Trạng thái đặt mượn
 
 `Pending -> Reserved -> Borrowed -> Returned` (hoặc `Rejected` khi hết bản/không hợp lệ,
-hoặc `Cancelled` khi người đọc tự hủy lúc còn `Pending`).
+hoặc `Cancelled` khi người đọc tự hủy lúc còn `Pending` hoặc `Reserved`).
 
 ## Trang quản trị
 
@@ -214,11 +242,13 @@ hoặc `Cancelled` khi người đọc tự hủy lúc còn `Pending`).
 2. Mở client `http://<VM_IP>:8081`, bấm **Đăng nhập** và chọn tài khoản demo.
 3. Vào **Sách** → **Chi tiết** → **Đặt mượn** (đơn gắn với tài khoản đang đăng nhập).
 4. Ở trang **Đặt mượn**, mở chi tiết đơn `Pending` và thử **Hủy đơn**; badge đổi sang `Cancelled`.
+   Có thể thử hủy đơn `Reserved` để thấy bản sách được trả về `Available`; đặt lại cùng sách khi đơn cũ đã hủy.
 5. API lưu đơn `Pending` + outbox trong cùng transaction; OutboxPublisher phát `reservation.requested`.
 6. Worker khoá bản sách bằng `FOR UPDATE SKIP LOCKED`, cập nhật `Reserved`/`Rejected` và ghi outbox `reservation.processed`.
 7. Audit nhận cả hai event và ghi `AuditLogs`; theo dõi đơn ở mục **Đặt mượn**.
 8. Đăng nhập bằng tài khoản thủ thư, mở **Quản trị** để xem thống kê, lọc đơn toàn hệ thống,
-   xem lịch sử audit và **Xác nhận mượn** / **Trả sách**.
+   xem lịch sử audit và **Xác nhận mượn** / **Trả sách**. Sau khi mượn, đơn hiển thị ngày mượn và hạn trả
+   14 ngày; sau khi trả, đơn chuyển `Returned`, hiển thị ngày trả và bản sách về `Available`.
 9. Quan sát toast thông báo trạng thái realtime chỉ trên tài khoản sở hữu đơn; dashboard quản trị
    hiện banner tải lại; kiểm tra `GET /statistics/reservations` và `/reservations/{id}/audit`.
 10. Kiểm tra `http://<VM_IP>:8080/health`, RabbitMQ management `http://<VM_IP>:15672`, log Serilog của 4 tiến trình.
@@ -239,3 +269,4 @@ hoặc `Cancelled` khi người đọc tự hủy lúc còn `Pending`).
 - [x] Tuần 12: Hủy đơn Pending, realtime theo từng người dùng, cập nhật badge/toast đúng chủ đơn
 - [x] Tuần 13: Dashboard quản trị, thống kê, danh sách đơn toàn hệ thống, lịch sử audit cho thủ thư
 - [x] Tuần 14: Gia cố ổn định, correlation ID toàn API, ProblemDetails, API key constant-time, mở rộng unit test
+- [x] Tuần 15: Danh mục 30 sách thật (90 bản), ảnh bìa thật cục bộ, PDF đọc thử 5 trang công khai

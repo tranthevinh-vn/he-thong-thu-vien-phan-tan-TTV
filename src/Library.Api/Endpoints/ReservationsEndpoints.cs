@@ -5,9 +5,12 @@ using Library.Contracts.Dtos;
 using Library.Contracts.Enums;
 using Library.Contracts.Events;
 using Library.Contracts.Messaging;
+using Library.Contracts.Options;
 using Library.Data;
 using Library.Data.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Npgsql;
 
 namespace Library.Api.Endpoints;
 
@@ -32,6 +35,20 @@ public static class ReservationsEndpoints
             if (bookTitle is null)
             {
                 return Results.BadRequest(new { error = "Sách không tồn tại." });
+            }
+
+            const string duplicateError = "Bạn đã có đơn đặt mượn đang hoạt động cho cuốn sách này.";
+            var hasActiveReservation = await db.Reservations.AnyAsync(
+                r => r.UserId == request.UserId
+                    && r.BookId == request.BookId
+                    && (r.Status == ReservationStatus.Pending
+                        || r.Status == ReservationStatus.Reserved
+                        || r.Status == ReservationStatus.Borrowed),
+                ct);
+
+            if (hasActiveReservation)
+            {
+                return Results.Conflict(new { error = duplicateError });
             }
 
             var correlationId = ResolveCorrelationId(http);
@@ -69,8 +86,16 @@ public static class ReservationsEndpoints
             await using var tx = await db.Database.BeginTransactionAsync(ct);
             db.Reservations.Add(reservation);
             db.OutboxMessages.Add(outbox);
-            await db.SaveChangesAsync(ct);
-            await tx.CommitAsync(ct);
+
+            try
+            {
+                await db.SaveChangesAsync(ct);
+                await tx.CommitAsync(ct);
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+            {
+                return Results.Conflict(new { error = duplicateError });
+            }
 
             var body = new ReservationDto
             {
@@ -116,6 +141,9 @@ public static class ReservationsEndpoints
                     Status = r.Status,
                     CreatedAt = r.CreatedAt,
                     ProcessedAt = r.ProcessedAt,
+                    BorrowedAt = r.BorrowedAt,
+                    DueDate = r.DueDate,
+                    ReturnedAt = r.ReturnedAt,
                     RejectReason = r.RejectReason
                 })
                 .ToListAsync(ct);
@@ -140,6 +168,9 @@ public static class ReservationsEndpoints
                     Status = r.Status,
                     CreatedAt = r.CreatedAt,
                     ProcessedAt = r.ProcessedAt,
+                    BorrowedAt = r.BorrowedAt,
+                    DueDate = r.DueDate,
+                    ReturnedAt = r.ReturnedAt,
                     RejectReason = r.RejectReason
                 })
                 .FirstOrDefaultAsync(ct);
@@ -165,6 +196,9 @@ public static class ReservationsEndpoints
                     Status = r.Status,
                     CreatedAt = r.CreatedAt,
                     ProcessedAt = r.ProcessedAt,
+                    BorrowedAt = r.BorrowedAt,
+                    DueDate = r.DueDate,
+                    ReturnedAt = r.ReturnedAt,
                     RejectReason = r.RejectReason
                 })
                 .ToListAsync(ct);
@@ -224,7 +258,7 @@ public static class ReservationsEndpoints
 
             if (!ReservationStateMachine.CanCancel(reservation.Status))
             {
-                return Results.Conflict(new { error = "Chỉ có thể hủy đơn đang chờ xử lý." });
+                return Results.Conflict(new { error = "Chỉ có thể hủy đơn đang chờ xử lý hoặc đang giữ sách." });
             }
 
             var correlationId = ResolveCorrelationId(http);
@@ -257,8 +291,14 @@ public static class ReservationsEndpoints
         .WithName("CancelReservation")
         .AddEndpointFilter<ApiKeyEndpointFilter>();
 
-        group.MapPost("/{id:guid}/borrow", async (Guid id, LibraryDbContext db, HttpContext http, CancellationToken ct) =>
+        group.MapPost("/{id:guid}/borrow", async (Guid id, LibraryDbContext db, HttpContext http, IOptions<ReservationOptions> options, CancellationToken ct) =>
         {
+            var authError = await RequireLibrarianAsync(http, db, ct);
+            if (authError is not null)
+            {
+                return authError;
+            }
+
             var reservation = await db.Reservations
                 .Include(r => r.Book)
                 .Include(r => r.BookCopy)
@@ -279,11 +319,20 @@ public static class ReservationsEndpoints
                 return Results.Conflict(new { error = "Đơn chưa được gán bản sách." });
             }
 
+            if (reservation.BookCopy.Status != BookCopyStatus.Reserved)
+            {
+                return Results.Conflict(new { error = "Bản sách không còn ở trạng thái được giữ." });
+            }
+
             var correlationId = ResolveCorrelationId(http);
             var now = DateTime.UtcNow;
             var oldStatus = reservation.Status;
+            var loanDays = Math.Max(1, options.Value.LoanDays);
 
             reservation.Status = ReservationStatus.Borrowed;
+            reservation.BorrowedAt = now;
+            reservation.DueDate = now.AddDays(loanDays);
+            reservation.ReturnedAt = null;
             reservation.BookCopy.Status = BookCopyStatus.Borrowed;
 
             AddAuditLog(db, reservation, "reservation.borrowed", correlationId);
@@ -305,6 +354,12 @@ public static class ReservationsEndpoints
 
         group.MapPost("/{id:guid}/return", async (Guid id, LibraryDbContext db, HttpContext http, CancellationToken ct) =>
         {
+            var authError = await RequireLibrarianAsync(http, db, ct);
+            if (authError is not null)
+            {
+                return authError;
+            }
+
             var reservation = await db.Reservations
                 .Include(r => r.Book)
                 .Include(r => r.BookCopy)
@@ -325,11 +380,17 @@ public static class ReservationsEndpoints
                 return Results.Conflict(new { error = "Đơn chưa được gán bản sách." });
             }
 
+            if (reservation.BookCopy.Status != BookCopyStatus.Borrowed)
+            {
+                return Results.Conflict(new { error = "Bản sách không ở trạng thái đang mượn." });
+            }
+
             var correlationId = ResolveCorrelationId(http);
             var now = DateTime.UtcNow;
             var oldStatus = reservation.Status;
 
             reservation.Status = ReservationStatus.Returned;
+            reservation.ReturnedAt = now;
             reservation.BookCopy.Status = BookCopyStatus.Available;
 
             AddAuditLog(db, reservation, "reservation.returned", correlationId);
@@ -361,8 +422,27 @@ public static class ReservationsEndpoints
         Status = reservation.Status,
         CreatedAt = reservation.CreatedAt,
         ProcessedAt = reservation.ProcessedAt,
+        BorrowedAt = reservation.BorrowedAt,
+        DueDate = reservation.DueDate,
+        ReturnedAt = reservation.ReturnedAt,
         RejectReason = reservation.RejectReason
     };
+
+    private static async Task<IResult?> RequireLibrarianAsync(HttpContext http, LibraryDbContext db, CancellationToken ct)
+    {
+        if (!Guid.TryParse(http.Request.Headers["X-User-Id"].FirstOrDefault(), out var userId))
+        {
+            return Results.Json(new { error = "Thiếu thông tin người dùng." }, statusCode: StatusCodes.Status401Unauthorized);
+        }
+
+        var isLibrarian = await db.Users.AnyAsync(
+            u => u.Id == userId && u.Role == "Librarian",
+            ct);
+
+        return isLibrarian
+            ? null
+            : Results.Json(new { error = "Chỉ thủ thư mới được thực hiện thao tác này." }, statusCode: StatusCodes.Status403Forbidden);
+    }
 
     private static void AddStatusChangedEvent(
         LibraryDbContext db,

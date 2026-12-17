@@ -49,11 +49,26 @@ public class LibraryApiClientTests
     }
 
     [Fact]
-    public async Task CreateReservationAsync_ReturnsNull_OnApiError()
+    public async Task CreateReservationAsync_ReturnsApiError_OnApiError()
     {
         var client = CreateClient(JsonHandler("""{"error":"bad"}""", HttpStatusCode.BadRequest));
 
-        Assert.Null(await client.CreateReservationAsync(Guid.NewGuid(), Guid.NewGuid()));
+        var result = await client.CreateReservationAsync(Guid.NewGuid(), Guid.NewGuid());
+
+        Assert.False(result.Success);
+        Assert.Null(result.Reservation);
+        Assert.Equal("bad", result.Error);
+    }
+
+    [Fact]
+    public async Task CreateReservationAsync_UsesDefaultError_WhenErrorBodyMissing()
+    {
+        var client = CreateClient(JsonHandler("", HttpStatusCode.InternalServerError));
+
+        var result = await client.CreateReservationAsync(Guid.NewGuid(), Guid.NewGuid());
+
+        Assert.False(result.Success);
+        Assert.Equal("Không tạo được đơn đặt mượn.", result.Error);
     }
 
     [Fact]
@@ -69,9 +84,11 @@ public class LibraryApiClientTests
 
         var result = await client.CreateReservationAsync(userId, bookId);
 
-        Assert.NotNull(result);
-        Assert.Equal(reservationId, result!.Id);
-        Assert.Equal(ReservationStatus.Pending, result.Status);
+        Assert.True(result.Success);
+        Assert.NotNull(result.Reservation);
+        Assert.Null(result.Error);
+        Assert.Equal(reservationId, result.Reservation!.Id);
+        Assert.Equal(ReservationStatus.Pending, result.Reservation.Status);
 
         var request = handler.Requests[0];
         Assert.Equal(HttpMethod.Post, request.Method);
@@ -81,12 +98,31 @@ public class LibraryApiClientTests
     }
 
     [Fact]
-    public async Task CancelAsync_ReturnsNull_WhenTransportFails()
+    public async Task CancelAsync_ReturnsError_WhenTransportFails()
     {
         var handler = new TestHttpHandler(_ => throw new HttpRequestException("down"));
         var client = CreateClient(handler);
 
-        Assert.Null(await client.CancelAsync(Guid.NewGuid()));
+        var result = await client.CancelAsync(Guid.NewGuid());
+
+        Assert.False(result.Success);
+        Assert.Null(result.Reservation);
+        Assert.Equal("Không kết nối được Library API. Vui lòng thử lại sau.", result.Error);
+    }
+
+    [Fact]
+    public async Task BorrowAsync_ReturnsServerError_FromApi()
+    {
+        var handler = JsonHandler(
+            """{"error":"Chỉ thủ thư mới được thực hiện thao tác này."}""",
+            HttpStatusCode.Forbidden);
+        var client = CreateClient(handler);
+
+        var result = await client.BorrowAsync(Guid.NewGuid());
+
+        Assert.False(result.Success);
+        Assert.Equal("Chỉ thủ thư mới được thực hiện thao tác này.", result.Error);
+        Assert.Equal(HttpMethod.Post, handler.Requests[0].Method);
     }
 
     private static LibraryApiClient CreateClient(TestHttpHandler handler) =>

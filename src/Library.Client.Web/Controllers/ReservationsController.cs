@@ -51,14 +51,14 @@ public class ReservationsController : Controller
         }
 
         var created = await _api.CreateReservationAsync(userId.Value, bookId, ct);
-        if (created is null)
+        if (!created.Success)
         {
-            TempData["Error"] = "Không tạo được đơn đặt mượn.";
+            TempData["Error"] = created.Error ?? "Không tạo được đơn đặt mượn.";
             return RedirectToAction("Details", "Books", new { id = bookId });
         }
 
         TempData["Message"] = "Đã gửi yêu cầu đặt mượn. Đơn đang chờ worker xử lý.";
-        return RedirectToAction(nameof(Details), new { id = created.Id });
+        return RedirectToAction(nameof(Details), new { id = created.Reservation!.Id });
     }
 
     public async Task<IActionResult> Details(Guid id, CancellationToken ct = default)
@@ -106,9 +106,9 @@ public class ReservationsController : Controller
     public async Task<IActionResult> Cancel(Guid id, CancellationToken ct = default)
     {
         var result = await _api.CancelAsync(id, ct);
-        TempData[result is null ? "Error" : "Message"] = result is null
-            ? "Không thể hủy đơn. Đơn chỉ được hủy khi đang chờ xử lý."
-            : "Đã hủy đơn đặt mượn.";
+        TempData[result.Success ? "Message" : "Error"] = result.Success
+            ? "Đã hủy đơn đặt mượn."
+            : result.Error ?? "Không thể hủy đơn.";
 
         return RedirectToAction(nameof(Details), new { id });
     }
@@ -119,9 +119,9 @@ public class ReservationsController : Controller
     public async Task<IActionResult> Borrow(Guid id, CancellationToken ct = default)
     {
         var result = await _api.BorrowAsync(id, ct);
-        TempData[result is null ? "Error" : "Message"] = result is null
-            ? "Không thể mượn sách. Kiểm tra trạng thái đơn."
-            : "Đã ghi nhận mượn sách.";
+        TempData[result.Success ? "Message" : "Error"] = result.Success
+            ? "Đã ghi nhận mượn sách."
+            : result.Error ?? "Không thể mượn sách. Kiểm tra trạng thái đơn.";
 
         return RedirectToAction(nameof(Details), new { id });
     }
@@ -132,9 +132,9 @@ public class ReservationsController : Controller
     public async Task<IActionResult> Return(Guid id, CancellationToken ct = default)
     {
         var result = await _api.ReturnAsync(id, ct);
-        TempData[result is null ? "Error" : "Message"] = result is null
-            ? "Không thể trả sách. Kiểm tra trạng thái đơn."
-            : "Đã ghi nhận trả sách.";
+        TempData[result.Success ? "Message" : "Error"] = result.Success
+            ? "Đã ghi nhận trả sách."
+            : result.Error ?? "Không thể trả sách. Kiểm tra trạng thái đơn.";
 
         return RedirectToAction(nameof(Details), new { id });
     }

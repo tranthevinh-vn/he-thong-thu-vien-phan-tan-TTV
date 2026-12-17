@@ -1,6 +1,8 @@
+using Library.Client.Web.Extensions;
 using Library.Client.Web.Models;
 using Library.Client.Web.Services;
 using Library.Contracts.Dtos;
+using Library.Contracts.Enums;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Library.Client.Web.Controllers;
@@ -69,6 +71,23 @@ public class BooksController : Controller
             return NotFound();
         }
 
-        return View(new BookDetailsViewModel { Book = book });
+        var model = new BookDetailsViewModel { Book = book };
+        var userId = User.GetUserId();
+        if (userId is not null)
+        {
+            try
+            {
+                var reservations = await _api.GetUserReservationsAsync(userId.Value, null, ct);
+                model.ActiveReservation = reservations?.FirstOrDefault(r =>
+                    r.BookId == book.Id
+                    && r.Status is ReservationStatus.Pending or ReservationStatus.Reserved or ReservationStatus.Borrowed);
+            }
+            catch (Exception) when (!ct.IsCancellationRequested)
+            {
+                // Không chặn trang chi tiết sách nếu chưa tải được đơn hiện tại.
+            }
+        }
+
+        return View(model);
     }
 }

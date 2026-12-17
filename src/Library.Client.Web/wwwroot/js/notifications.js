@@ -26,6 +26,12 @@
     Cancelled: "text-bg-secondary"
   };
 
+  function removeToast(toast) {
+    if (toast.parentNode) {
+      toast.parentNode.removeChild(toast);
+    }
+  }
+
   function showToast(payload) {
     if (!container || !payload) {
       return;
@@ -33,6 +39,10 @@
 
     var toast = document.createElement("div");
     toast.className = "lib-toast";
+    toast.setAttribute("role", "status");
+
+    var body = document.createElement("div");
+    body.className = "lib-toast__body";
 
     var title = document.createElement("strong");
     title.textContent = payload.bookTitle || "Đơn đặt mượn";
@@ -41,15 +51,43 @@
     var label = statusLabels[payload.status] || payload.status;
     detail.textContent = "Trạng thái mới: " + label;
 
-    toast.appendChild(title);
-    toast.appendChild(detail);
+    body.appendChild(title);
+    body.appendChild(detail);
+
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "lib-toast__close";
+    close.setAttribute("aria-label", "Đóng thông báo");
+    close.textContent = "\u00d7";
+    close.addEventListener("click", function () {
+      removeToast(toast);
+    });
+
+    toast.appendChild(body);
+    toast.appendChild(close);
     container.appendChild(toast);
 
-    window.setTimeout(function () {
-      if (toast.parentNode) {
-        toast.parentNode.removeChild(toast);
-      }
-    }, 6000);
+    function schedule(delay) {
+      return window.setTimeout(function () {
+        removeToast(toast);
+      }, delay);
+    }
+
+    var timeoutId = schedule(8000);
+
+    function pause() {
+      window.clearTimeout(timeoutId);
+    }
+
+    function resume() {
+      window.clearTimeout(timeoutId);
+      timeoutId = schedule(4000);
+    }
+
+    toast.addEventListener("mouseenter", pause);
+    toast.addEventListener("mouseleave", resume);
+    toast.addEventListener("focusin", pause);
+    toast.addEventListener("focusout", resume);
   }
 
   function applyStatusUpdate(payload) {

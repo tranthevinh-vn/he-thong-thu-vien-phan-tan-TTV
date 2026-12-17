@@ -4,6 +4,15 @@
     var reservation = Model.Reservation;
     var canManage = User.IsLibrarian();
     var isOwner = reservation.UserId == User.GetUserId();
+    var now = DateTime.UtcNow;
+    var isOverdue = reservation.Status == Library.Contracts.Enums.ReservationStatus.Borrowed
+        && reservation.DueDate is not null
+        && reservation.DueDate.Value < now;
+    var canCancel = isOwner && reservation.Status is Library.Contracts.Enums.ReservationStatus.Pending
+        or Library.Contracts.Enums.ReservationStatus.Reserved;
+    var cancelConfirm = reservation.Status == Library.Contracts.Enums.ReservationStatus.Reserved
+        ? "Bạn có chắc muốn hủy đơn giữ sách này? Bản sách sẽ được giải phóng cho bạn đọc khác."
+        : "Bạn có chắc muốn hủy đơn đặt mượn này?";
     var auditLabels = new Dictionary<string, string>
     {
         ["reservation.requested"] = "Tạo yêu cầu",
@@ -58,26 +67,58 @@
         <dt class="col-sm-3">Xử lý lúc</dt>
         <dd class="col-sm-9">@(reservation.ProcessedAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss") ?? "-")</dd>
 
+        @if (reservation.BorrowedAt is not null)
+        {
+            <dt class="col-sm-3">Ngày mượn</dt>
+            <dd class="col-sm-9">@reservation.BorrowedAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</dd>
+        }
+
+        @if (reservation.DueDate is not null)
+        {
+            <dt class="col-sm-3">Hạn trả</dt>
+            <dd class="col-sm-9">
+                @reservation.DueDate.Value.ToLocalTime().ToString("dd/MM/yyyy")
+                @if (isOverdue)
+                {
+                    <span class="badge text-bg-danger ms-2">Quá hạn</span>
+                }
+            </dd>
+        }
+
+        @if (reservation.ReturnedAt is not null)
+        {
+            <dt class="col-sm-3">Ngày trả</dt>
+            <dd class="col-sm-9">@reservation.ReturnedAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</dd>
+        }
+
         <dt class="col-sm-3">Lý do từ chối</dt>
         <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(reservation.RejectReason) ? "-" : reservation.RejectReason)</dd>
     </dl>
 
-    @if (isOwner && reservation.Status == Library.Contracts.Enums.ReservationStatus.Pending)
+    @if (canCancel)
     {
-        <form method="post" asp-action="Cancel" asp-route-id="@reservation.Id" class="d-inline">
+        <form method="post" asp-action="Cancel" asp-route-id="@reservation.Id" class="d-inline"
+              data-confirm="@cancelConfirm" data-submit-once>
             <button type="submit" class="btn btn-outline-danger">Hủy đơn</button>
         </form>
     }
 
+    @if (isOverdue)
+    {
+        <div class="alert alert-warning mt-3 mb-0">Sách đã quá hạn trả. Vui lòng liên hệ thủ thư để trả sách.</div>
+    }
+
     @if (canManage && reservation.Status == Library.Contracts.Enums.ReservationStatus.Reserved)
     {
-        <form method="post" asp-action="Borrow" asp-route-id="@reservation.Id" class="d-inline">
+        <form method="post" asp-action="Borrow" asp-route-id="@reservation.Id" class="d-inline"
+              data-confirm="Xác nhận bạn đọc đã nhận sách và chuyển đơn sang trạng thái đang mượn?" data-submit-once>
             <button type="submit" class="btn btn-success">Xác nhận mượn</button>
         </form>
     }
     else if (canManage && reservation.Status == Library.Contracts.Enums.ReservationStatus.Borrowed)
     {
-        <form method="post" asp-action="Return" asp-route-id="@reservation.Id" class="d-inline">
+        <form method="post" asp-action="Return" asp-route-id="@reservation.Id" class="d-inline"
+              data-confirm="Xác nhận bạn đọc đã trả sách?" data-submit-once>
             <button type="submit" class="btn btn-warning">Trả sách</button>
         </form>
     }
@@ -100,12 +141,13 @@
             {
                 <div class="table-responsive">
                     <table class="table table-sm align-middle">
+                        <caption class="visually-hidden">Lịch sử xử lý đơn đặt mượn</caption>
                         <thead>
                             <tr>
-                                <th>Thời điểm</th>
-                                <th>Sự kiện</th>
-                                <th>Trạng thái</th>
-                                <th>Correlation</th>
+                                <th scope="col">Thời điểm</th>
+                                <th scope="col">Sự kiện</th>
+                                <th scope="col">Trạng thái</th>
+                                <th scope="col">Correlation</th>
                             </tr>
                         </thead>
                         <tbody>

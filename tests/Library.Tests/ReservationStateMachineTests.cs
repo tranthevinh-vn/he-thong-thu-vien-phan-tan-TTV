@@ -19,12 +19,12 @@ public class ReservationStateMachineTests
 
     [Theory]
     [InlineData(ReservationStatus.Pending, true)]
-    [InlineData(ReservationStatus.Reserved, false)]
+    [InlineData(ReservationStatus.Reserved, true)]
     [InlineData(ReservationStatus.Rejected, false)]
     [InlineData(ReservationStatus.Borrowed, false)]
     [InlineData(ReservationStatus.Returned, false)]
     [InlineData(ReservationStatus.Cancelled, false)]
-    public void CanCancel_OnlyPending(ReservationStatus status, bool expected)
+    public void CanCancel_PendingOrReserved(ReservationStatus status, bool expected)
     {
         Assert.Equal(expected, ReservationStateMachine.CanCancel(status));
     }

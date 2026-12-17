@@ -17,33 +17,14 @@
         }
         else
         {
-            <form method="post" asp-action="Login">
+            <form method="post" asp-action="Login" data-submit-once>
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="returnUrl" value="@returnUrl" />
 
-                <h2 class="h6 text-uppercase text-muted mt-4">Bạn đọc</h2>
-                <div class="row g-2">
-                    @foreach (var user in readers)
-                    {
-                        <div class="col-md-6">
-                            <label class="card h-100 border-0 shadow-sm account-option">
-                                <span class="card-body d-flex gap-3 align-items-center">
-                                    <input class="form-check-input mt-0" type="radio" name="userId" value="@user.Id" required />
-                                    <span>
-                                        <strong class="d-block">@user.Name</strong>
-                                        <small class="text-muted">@user.Email</small>
-                                    </span>
-                                </span>
-                            </label>
-                        </div>
-                    }
-                </div>
-
-                @if (librarians.Count > 0)
-                {
-                    <h2 class="h6 text-uppercase text-muted mt-4">Thủ thư</h2>
+                <fieldset class="border-0 p-0 m-0 mt-4">
+                    <legend class="h6 text-uppercase text-muted">Bạn đọc</legend>
                     <div class="row g-2">
-                        @foreach (var user in librarians)
+                        @foreach (var user in readers)
                         {
                             <div class="col-md-6">
                                 <label class="card h-100 border-0 shadow-sm account-option">
@@ -58,6 +39,29 @@
                             </div>
                         }
                     </div>
+                </fieldset>
+
+                @if (librarians.Count > 0)
+                {
+                    <fieldset class="border-0 p-0 m-0 mt-4">
+                        <legend class="h6 text-uppercase text-muted">Thủ thư</legend>
+                        <div class="row g-2">
+                            @foreach (var user in librarians)
+                            {
+                                <div class="col-md-6">
+                                    <label class="card h-100 border-0 shadow-sm account-option">
+                                        <span class="card-body d-flex gap-3 align-items-center">
+                                            <input class="form-check-input mt-0" type="radio" name="userId" value="@user.Id" required />
+                                            <span>
+                                                <strong class="d-block">@user.Name</strong>
+                                                <small class="text-muted">@user.Email</small>
+                                            </span>
+                                        </span>
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </fieldset>
                 }
 
                 <button type="submit" class="btn btn-primary mt-4">Đăng nhập</button>

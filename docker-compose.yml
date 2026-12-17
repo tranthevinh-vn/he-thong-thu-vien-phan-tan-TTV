@@ -46,6 +46,7 @@ services:
     container_name: library-api
     restart: unless-stopped
     environment:
+      TZ: Asia/Ho_Chi_Minh
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
       ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-library_db};Username=${POSTGRES_USER:-library};Password=${POSTGRES_PASSWORD:-library_pass}"
@@ -70,6 +71,7 @@ services:
     container_name: library-worker
     restart: unless-stopped
     environment:
+      TZ: Asia/Ho_Chi_Minh
       ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-library_db};Username=${POSTGRES_USER:-library};Password=${POSTGRES_PASSWORD:-library_pass}"
       RabbitMq__Host: rabbitmq
       RabbitMq__Port: 5672
@@ -88,6 +90,7 @@ services:
     container_name: library-audit
     restart: unless-stopped
     environment:
+      TZ: Asia/Ho_Chi_Minh
       ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-library_db};Username=${POSTGRES_USER:-library};Password=${POSTGRES_PASSWORD:-library_pass}"
       RabbitMq__Host: rabbitmq
       RabbitMq__Port: 5672
@@ -106,6 +109,7 @@ services:
     container_name: library-client
     restart: unless-stopped
     environment:
+      TZ: Asia/Ho_Chi_Minh
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
       LibraryApi__BaseUrl: http://api:8080

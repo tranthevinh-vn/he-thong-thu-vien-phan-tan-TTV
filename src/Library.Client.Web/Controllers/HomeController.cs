@@ -14,7 +14,7 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index(CancellationToken ct = default)
     {
-        var model = MockLibraryData.Build();
+        var model = new HomeLandingViewModel();
 
         try
         {
@@ -23,20 +23,24 @@ public class HomeController : Controller
             await Task.WhenAll(shelvesTask, booksTask);
 
             var shelves = shelvesTask.Result;
-            if (shelves is { Count: > 0 })
+            var books = booksTask.Result;
+
+            if (shelves is null || books is null)
+            {
+                model = MockLibraryData.Build();
+                model.IsFallback = true;
+            }
+            else
             {
                 model.Shelves = shelves.Select(ToShelf).ToList();
-            }
-
-            var books = booksTask.Result;
-            if (books is { Items.Count: > 0 })
-            {
-                model.FeaturedBooks = books.Items.Select(BookCardViewModel.FromDto).ToList();
+                model.FeaturedBooks = books.Items?.Select(BookCardViewModel.FromDto).ToList() ?? new();
             }
         }
         catch (Exception) when (!ct.IsCancellationRequested)
         {
-            // API chưa sẵn sàng: giữ dữ liệu mẫu để landing page vẫn hoạt động.
+            // API chưa sẵn sàng: dùng dữ liệu mẫu và báo rõ trên giao diện.
+            model = MockLibraryData.Build();
+            model.IsFallback = true;
         }
 
         return View(model);

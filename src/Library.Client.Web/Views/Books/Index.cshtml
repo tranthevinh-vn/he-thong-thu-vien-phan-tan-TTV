@@ -68,19 +68,23 @@
     </div>
 </section>
 
-<main class="container py-4">
+<div class="container py-4">
     @if (result.Items.Count == 0)
     {
         <div class="alert alert-warning">
             Không tìm thấy sách phù hợp. Hãy thử từ khoá khác hoặc bỏ bớt bộ lọc.
+            <div class="mt-2">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Index">Xoá bộ lọc</a>
+            </div>
         </div>
     }
     else
     {
+        <h2 class="visually-hidden">Danh sách sách</h2>
         <div class="catalog-grid mb-4">
             @foreach (var book in result.Items)
             {
-                <partial name="_BookCard" model="Library.Client.Web.Models.BookCardViewModel.FromDto(book)" />
+                <partial name="~/Views/Home/_BookCard.cshtml" model="Library.Client.Web.Models.BookCardViewModel.FromDto(book)" />
             }
         </div>
 
@@ -110,4 +114,4 @@
             </ul>
         </nav>
     }
-</main>
+</div>

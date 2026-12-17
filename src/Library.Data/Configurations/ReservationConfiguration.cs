@@ -32,5 +32,9 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
 
         builder.HasIndex(x => x.UserId);
         builder.HasIndex(x => x.Status);
+        builder.HasIndex(x => new { x.UserId, x.BookId })
+            .HasDatabaseName("UX_Reservations_UserId_BookId_Active")
+            .HasFilter("\"Status\" IN ('Pending', 'Reserved', 'Borrowed')")
+            .IsUnique();
     }
 }

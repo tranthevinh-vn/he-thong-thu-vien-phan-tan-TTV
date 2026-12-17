@@ -72,6 +72,10 @@ namespace Library.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<string>("CoverImageUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<string>("CoverTheme")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -91,6 +95,15 @@ namespace Library.Data.Migrations
 
                     b.Property<int?>("PageCount")
                         .HasColumnType("integer");
+
+                    b.Property<int>("PreviewPageCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(5);
+
+                    b.Property<string>("PreviewPdfUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
 
                     b.Property<int?>("PublishYear")
                         .HasColumnType("integer");
@@ -122,142 +135,511 @@ namespace Library.Data.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222201"),
-                            Author = "Phạm Hữu Khang",
-                            Category = "Công nghệ thông tin",
-                            CoverTheme = "tech",
-                            Description = "Giáo trình nhập môn lập trình C#: cú pháp, kiểu dữ liệu, hướng đối tượng và bài tập thực hành trên .NET.",
-                            Isbn = "9786040000001",
-                            PageCount = 420,
-                            PublishYear = 2022,
-                            Publisher = "NXB Bách khoa Hà Nội",
-                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
-                            Title = "Lập trình C# căn bản"
+                            Author = "Nam Cao",
+                            Category = "Văn học",
+                            CoverImageUrl = "/images/covers/chi-pheo.jpg",
+                            CoverTheme = "architecture",
+                            Description = "Tập truyện ngắn tiêu biểu của Nam Cao về người nông dân bị tha hóa trong xã hội cũ, nổi bật với bi kịch Chí Phèo và khát vọng làm người lương thiện.",
+                            Isbn = "9786049761249",
+                            PageCount = 326,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/chi-pheo.pdf",
+                            PublishYear = 2019,
+                            Publisher = "NXB Văn học",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Chí Phèo"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222202"),
-                            Author = "Nguyễn Văn An",
-                            Category = "Công nghệ thông tin",
-                            CoverTheme = "architecture",
-                            Description = "Các mô hình kiến trúc phân tán, giao tiếp bất đồng bộ, nhất quán dữ liệu và thiết kế hệ thống chịu lỗi.",
-                            Isbn = "9786040000002",
-                            PageCount = 380,
-                            PublishYear = 2023,
-                            Publisher = "NXB Khoa học và Kỹ thuật",
-                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
-                            Title = "Kiến trúc phần mềm phân tán"
+                            Author = "Tô Hoài",
+                            Category = "Văn học",
+                            CoverImageUrl = "/images/covers/de-men-phieu-luu-ky.jpg",
+                            CoverTheme = "economy",
+                            Description = "Truyện đồng thoại kinh điển của Tô Hoài kể về hành trình phiêu lưu của Dế Mèn qua thế giới loài vật, gửi gắm bài học về lòng nhân ái và lý tưởng sống.",
+                            Isbn = "9786042030540",
+                            PageCount = 192,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/de-men-phieu-luu-ky.pdf",
+                            PublishYear = 2019,
+                            Publisher = "NXB Kim Đồng",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Dế Mèn phiêu lưu ký"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222203"),
-                            Author = "Trần Thị Bình",
-                            Category = "Công nghệ thông tin",
-                            CoverTheme = "data",
-                            Description = "Mô hình quan hệ, chuẩn hóa, ngôn ngữ SQL và thiết kế cơ sở dữ liệu cho ứng dụng thực tế.",
-                            Isbn = "9786040000003",
-                            PageCount = 350,
-                            PublishYear = 2021,
-                            Publisher = "NXB Giáo dục",
-                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
-                            Title = "Cơ sở dữ liệu"
+                            Author = "Nguyễn Du",
+                            Category = "Văn học",
+                            CoverImageUrl = "/images/covers/truyen-kieu.jpg",
+                            CoverTheme = "architecture",
+                            Description = "Kiệt tác thơ Nôm của Nguyễn Du xoay quanh cuộc đời Thúy Kiều, phản ánh thân phận con người và khát vọng công lý, tình yêu, tự do.",
+                            Isbn = "9780394483993",
+                            PageCount = 166,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/truyen-kieu.pdf",
+                            PublishYear = 1973,
+                            Publisher = "Vintage Books",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Truyện Kiều (The Tale of Kiều)"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222204"),
-                            Author = "Lê Văn Cường",
-                            Category = "Công nghệ thông tin",
-                            CoverTheme = "network",
-                            Description = "Nguyên lý mạng, mô hình TCP/IP, định tuyến, bảo mật và các giao thức phổ biến.",
-                            Isbn = "9786040000004",
-                            PageCount = 400,
-                            PublishYear = 2020,
-                            Publisher = "NXB Thông tin và Truyền thông",
-                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
-                            Title = "Mạng máy tính"
+                            Author = "Nguyễn Nhật Ánh",
+                            Category = "Văn học",
+                            CoverImageUrl = "/images/covers/toi-thay-hoa-vang-tren-co-xanh.jpg",
+                            CoverTheme = "economy",
+                            Description = "Tiểu thuyết tuổi thơ của Nguyễn Nhật Ánh về làng quê nghèo, tình anh em và những rung động đầu đời trong trẻo.",
+                            Isbn = "9786041158023",
+                            PageCount = 376,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/toi-thay-hoa-vang-tren-co-xanh.pdf",
+                            PublishYear = 2018,
+                            Publisher = "NXB Trẻ",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Tôi thấy hoa vàng trên cỏ xanh"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222205"),
-                            Author = "Đỗ Minh Dũng",
-                            Category = "Công nghệ thông tin",
-                            CoverTheme = "ai",
-                            Description = "Tổng quan trí tuệ nhân tạo, học máy, mạng nơ-ron và ứng dụng trong thực tiễn.",
-                            Isbn = "9786040000005",
-                            PageCount = 460,
-                            PublishYear = 2024,
-                            Publisher = "NXB Khoa học và Kỹ thuật",
-                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
-                            Title = "Trí tuệ nhân tạo"
+                            Author = "Nguyễn Nhật Ánh",
+                            Category = "Văn học",
+                            CoverImageUrl = "/images/covers/mat-biec.jpg",
+                            CoverTheme = "architecture",
+                            Description = "Tiểu thuyết Nguyễn Nhật Ánh về mối tình đơn phương của Ngạn dành cho Hà Lan, gắn với một làng quê và tuổi trẻ nhiều tiếc nuối.",
+                            Isbn = "9786041005143",
+                            PageCount = 234,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/mat-biec.pdf",
+                            PublishYear = 2013,
+                            Publisher = "NXB Trẻ",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Mắt biếc"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222206"),
-                            Author = "Vũ Thị Em",
-                            Category = "Toán học",
-                            CoverTheme = "math",
-                            Description = "Logic, tập hợp, quan hệ, đồ thị và tổ hợp – nền tảng toán học cho khoa học máy tính.",
-                            Isbn = "9786040000006",
-                            PageCount = 300,
-                            PublishYear = 2019,
-                            Publisher = "NXB Giáo dục",
-                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
-                            Title = "Toán rời rạc"
+                            Author = "Nguyễn Nhật Ánh",
+                            Category = "Văn học",
+                            CoverImageUrl = "/images/covers/cho-toi-xin-mot-ve-di-tuoi-tho.jpg",
+                            CoverTheme = "economy",
+                            Description = "Tác phẩm Nguyễn Nhật Ánh kể về nhóm bạn nhỏ mong lớn lên, rồi khi lớn lại muốn trở về tuổi thơ hồn nhiên.",
+                            Isbn = "9780715649824",
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/cho-toi-xin-mot-ve-di-tuoi-tho.pdf",
+                            PublishYear = 2001,
+                            Publisher = "Gerald Duckworth & Co Ltd",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Cho tôi xin một vé đi tuổi thơ (Ticket to Childhood)"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222207"),
-                            Author = "Hoàng Văn Phúc",
-                            Category = "Khoa học tự nhiên",
-                            CoverTheme = "science",
-                            Description = "Cơ học, nhiệt học, điện từ và quang học với ví dụ minh họa sinh động.",
-                            Isbn = "9786040000007",
-                            PageCount = 320,
-                            PublishYear = 2018,
-                            Publisher = "NXB Giáo dục",
-                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
-                            Title = "Vật lý đại cương"
+                            Author = "William J. Duiker",
+                            Category = "Lịch sử",
+                            CoverImageUrl = "/images/covers/ho-chi-minh-a-life.jpg",
+                            CoverTheme = "architecture",
+                            Description = "Tiểu sử của William J. Duiker về Chủ tịch Hồ Chí Minh, dựa trên nhiều nguồn tư liệu quốc tế, từ tuổi thơ đến vai trò lãnh đạo cách mạng Việt Nam.",
+                            Isbn = "9780786887019",
+                            PageCount = 695,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/ho-chi-minh-a-life.pdf",
+                            PublishYear = 2000,
+                            Publisher = "Hyperion",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Ho Chi Minh: A Life"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222208"),
-                            Author = "Ngô Thị Giang",
-                            Category = "Kinh tế",
+                            Author = "Pierre Brocheux",
+                            Category = "Lịch sử",
+                            CoverImageUrl = "/images/covers/ho-chi-minh-a-biography.jpg",
                             CoverTheme = "economy",
-                            Description = "Các khái niệm kinh tế vĩ mô, chính sách tài khóa, tiền tệ và mô hình tăng trưởng.",
-                            Isbn = "9786040000008",
-                            PageCount = 280,
-                            PublishYear = 2022,
-                            Publisher = "NXB Lao động",
-                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
-                            Title = "Kinh tế vĩ mô"
+                            Description = "Nghiên cứu tiểu sử của Pierre Brocheux, khắc họa Hồ Chí Minh trong bối cảnh lịch sử Việt Nam và phong trào cộng sản quốc tế thế kỷ XX.",
+                            Isbn = "9780521850629",
+                            PageCount = 288,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/ho-chi-minh-a-biography.pdf",
+                            PublishYear = 2007,
+                            Publisher = "Cambridge University Press",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Ho Chi Minh: A Biography"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222209"),
-                            Author = "Bùi Văn Hải",
-                            Category = "Khoa học xã hội",
+                            Author = "Hồ Chí Minh",
+                            Category = "Lịch sử",
+                            CoverImageUrl = "/images/covers/prison-diary.jpg",
                             CoverTheme = "architecture",
-                            Description = "Tiến trình lịch sử Việt Nam từ thời dựng nước đến hiện đại, gắn với truyền thống yêu nước.",
-                            Isbn = "9786040000009",
-                            PageCount = 520,
-                            PublishYear = 2017,
-                            Publisher = "NXB Chính trị quốc gia",
+                            Description = "Tập thơ Nhật ký trong tù của Hồ Chí Minh, được sáng tác trong thời gian bị giam giữ tại Trung Quốc, thể hiện tinh thần kiên cường và tình yêu thiên nhiên.",
+                            Isbn = "9780552671651",
+                            PageCount = 103,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/prison-diary.pdf",
+                            PublishYear = 1971,
+                            Publisher = "Bantam",
                             ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
-                            Title = "Lịch sử Việt Nam"
+                            Title = "Nhật ký trong tù (Prison Diary)"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222210"),
-                            Author = "Phan Thị Lan",
-                            Category = "Ngoại ngữ",
-                            CoverTheme = "network",
-                            Description = "Mẫu câu giao tiếp theo tình huống, luyện nghe – nói và từ vựng thông dụng.",
-                            Isbn = "9786040000010",
-                            PageCount = 240,
-                            PublishYear = 2023,
-                            Publisher = "NXB Đại học Quốc gia",
+                            Author = "Sophie Quinn-Judge",
+                            Category = "Lịch sử",
+                            CoverImageUrl = "/images/covers/ho-chi-minh-missing-years.jpg",
+                            CoverTheme = "economy",
+                            Description = "Công trình của Sophie Quinn-Judge tập trung vào giai đoạn 1919–1941, góp phần làm rõ những năm ít được biết đến trong cuộc đời Hồ Chí Minh.",
+                            Isbn = "9781850656586",
+                            PageCount = 356,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/ho-chi-minh-missing-years.pdf",
+                            PublishYear = 2003,
+                            Publisher = "C. Hurst & Co.",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Ho Chi Minh: The Missing Years"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222211"),
+                            Author = "Stephen Hawking",
+                            Category = "Khoa học tự nhiên",
+                            CoverImageUrl = "/images/covers/a-brief-history-of-time.jpg",
+                            CoverTheme = "science",
+                            Description = "Tác phẩm phổ biến khoa học của Stephen Hawking về vũ trụ học, hố đen, thời gian và nguồn gốc vũ trụ.",
+                            Isbn = "9780553173253",
+                            PageCount = 198,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/a-brief-history-of-time.pdf",
+                            PublishYear = 1988,
+                            Publisher = "Bantam Books",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Lược sử thời gian (A Brief History of Time)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222212"),
+                            Author = "Charles Darwin",
+                            Category = "Khoa học tự nhiên",
+                            CoverImageUrl = "/images/covers/on-the-origin-of-species.jpg",
+                            CoverTheme = "science",
+                            Description = "Tác phẩm nền tảng của Charles Darwin trình bày thuyết chọn lọc tự nhiên và cách các loài tiến hóa qua thời gian.",
+                            Isbn = "9780486450063",
+                            PageCount = 384,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/on-the-origin-of-species.pdf",
+                            PublishYear = 2006,
+                            Publisher = "Dover Publications",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Nguồn gốc các loài (On the Origin of Species)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222213"),
+                            Author = "Bill Bryson",
+                            Category = "Khoa học tự nhiên",
+                            CoverImageUrl = "/images/covers/a-short-history-of-nearly-everything.jpg",
+                            CoverTheme = "science",
+                            Description = "Bill Bryson dẫn người đọc qua những câu hỏi lớn của khoa học, từ Vụ nổ lớn đến sự sống, bằng lối kể chuyện dí dỏm, dễ hiểu.",
+                            Isbn = "9780767908184",
+                            PageCount = 544,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/a-short-history-of-nearly-everything.pdf",
+                            PublishYear = 2003,
+                            Publisher = "Broadway Books",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Lược sử vạn vật (A Short History of Nearly Everything)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222214"),
+                            Author = "Carl Sagan",
+                            Category = "Khoa học tự nhiên",
+                            CoverImageUrl = "/images/covers/cosmos.jpg",
+                            CoverTheme = "science",
+                            Description = "Cuốn sách của Carl Sagan đưa độc giả khám phá vũ trụ, sự sống và vị trí của con người trong dòng chảy tiến hóa tri thức.",
+                            Isbn = "9780394502946",
+                            PageCount = 365,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/cosmos.pdf",
+                            PublishYear = 1980,
+                            Publisher = "Random House",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Vũ trụ (Cosmos)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222215"),
+                            Author = "Dale Carnegie",
+                            Category = "Kỹ năng sống",
+                            CoverImageUrl = "/images/covers/how-to-win-friends.jpg",
+                            CoverTheme = "economy",
+                            Description = "Sách kỹ năng kinh điển của Dale Carnegie về giao tiếp, ứng xử, xây dựng quan hệ và ảnh hưởng tích cực đến người khác.",
+                            Isbn = "9780762462018",
+                            PageCount = 288,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/how-to-win-friends.pdf",
+                            PublishYear = 1936,
+                            Publisher = "Simon & Schuster",
                             ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
-                            Title = "Tiếng Anh giao tiếp"
+                            Title = "Đắc nhân tâm (How to Win Friends and Influence People)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222216"),
+                            Author = "Sean Covey",
+                            Category = "Kỹ năng sống",
+                            CoverImageUrl = "/images/covers/7-habits-teens.jpg",
+                            CoverTheme = "economy",
+                            Description = "Sean Covey chuyển hóa 7 thói quen thành đạt thành lời khuyên gần gũi cho tuổi teen về học tập, quan hệ và định hướng tương lai.",
+                            Isbn = "9780684856094",
+                            PageCount = 268,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/7-habits-teens.pdf",
+                            PublishYear = 1998,
+                            Publisher = "Simon & Schuster",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "7 thói quen của bạn trẻ thành đạt (The 7 Habits of Highly Effective Teens)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222217"),
+                            Author = "Robert T. Kiyosaki",
+                            Category = "Kỹ năng sống",
+                            CoverImageUrl = "/images/covers/rich-dad-poor-dad.jpg",
+                            CoverTheme = "economy",
+                            Description = "Robert Kiyosaki kể câu chuyện hai người cha với hai cách nhìn về tiền bạc, nhấn mạnh giáo dục tài chính và tư duy đầu tư.",
+                            Isbn = "9781612680194",
+                            PageCount = 336,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/rich-dad-poor-dad.pdf",
+                            PublishYear = 2017,
+                            Publisher = "Plata Publishing",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Cha giàu cha nghèo (Rich Dad Poor Dad)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222218"),
+                            Author = "James Clear",
+                            Category = "Kỹ năng sống",
+                            CoverImageUrl = "/images/covers/atomic-habits.jpg",
+                            CoverTheme = "economy",
+                            Description = "James Clear trình bày phương pháp xây dựng thói quen tốt và loại bỏ thói quen xấu bằng những thay đổi nhỏ, có hệ thống.",
+                            Isbn = "9780735211292",
+                            PageCount = 320,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/atomic-habits.pdf",
+                            PublishYear = 2018,
+                            Publisher = "Avery",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Thay đổi tí hon, hiệu quả bất ngờ (Atomic Habits)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222219"),
+                            Author = "Robert C. Martin",
+                            Category = "Công nghệ thông tin",
+                            CoverImageUrl = "/images/covers/clean-code.jpg",
+                            CoverTheme = "tech",
+                            Description = "Robert C. Martin chia sẻ nguyên tắc viết mã nguồn dễ đọc, dễ bảo trì, kèm nhiều ví dụ refactoring thực tế.",
+                            Isbn = "9780132350884",
+                            PageCount = 464,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/clean-code.pdf",
+                            PublishYear = 2008,
+                            Publisher = "Prentice Hall",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Clean Code – Mã sạch và nghệ thuật phát triển phần mềm"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222220"),
+                            Author = "Andrew Hunt; David Thomas",
+                            Category = "Công nghệ thông tin",
+                            CoverImageUrl = "/images/covers/the-pragmatic-programmer.jpg",
+                            CoverTheme = "architecture",
+                            Description = "Andrew Hunt và David Thomas đúc kết thói quen, nguyên lý và công cụ giúp lập trình viên làm việc chuyên nghiệp, thích ứng nhanh.",
+                            Isbn = "9780135957059",
+                            PageCount = 352,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/the-pragmatic-programmer.pdf",
+                            PublishYear = 2019,
+                            Publisher = "Addison-Wesley",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Lập trình viên chuyên nghiệp (The Pragmatic Programmer)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222221"),
+                            Author = "Erich Gamma; Richard Helm; Ralph Johnson; John Vlissides",
+                            Category = "Công nghệ thông tin",
+                            CoverImageUrl = "/images/covers/design-patterns.jpg",
+                            CoverTheme = "data",
+                            Description = "Nhóm GoF giới thiệu 23 mẫu thiết kế hướng đối tượng kinh điển, cách áp dụng và đánh đổi khi xây dựng phần mềm.",
+                            Isbn = "9780201633610",
+                            PageCount = 395,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/design-patterns.pdf",
+                            PublishYear = 1994,
+                            Publisher = "Addison-Wesley",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Design Patterns – Những mẫu thiết kế hướng đối tượng"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222222"),
+                            Author = "Thomas H. Cormen; Charles E. Leiserson; Ronald L. Rivest; Clifford Stein",
+                            Category = "Công nghệ thông tin",
+                            CoverImageUrl = "/images/covers/introduction-to-algorithms.jpg",
+                            CoverTheme = "ai",
+                            Description = "Giáo trình thuật toán toàn diện của CLRS, trình bày nền tảng lý thuyết và nhiều thuật toán quan trọng kèm phân tích độ phức tạp.",
+                            Isbn = "9780262033848",
+                            PageCount = 1312,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/introduction-to-algorithms.pdf",
+                            PublishYear = 2009,
+                            Publisher = "MIT Press",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Cấu trúc dữ liệu và giải thuật (Introduction to Algorithms)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222223"),
+                            Author = "Gene Kim; Kevin Behr; George Spafford",
+                            Category = "Công nghệ thông tin",
+                            CoverImageUrl = "/images/covers/the-phoenix-project.jpg",
+                            CoverTheme = "network",
+                            Description = "Gene Kim và cộng sự kể câu chuyện về một doanh nghiệp đang gặp khủng hoảng IT, qua đó minh họa DevOps, Lean và quản trị luồng công việc.",
+                            Isbn = "9781942788300",
+                            PageCount = 432,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/the-phoenix-project.pdf",
+                            PublishYear = 2018,
+                            Publisher = "IT Revolution Press",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Dự án Phượng Hoàng (The Phoenix Project)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222224"),
+                            Author = "E. H. Gombrich",
+                            Category = "Nghệ thuật",
+                            CoverImageUrl = "/images/covers/the-story-of-art.jpg",
+                            CoverTheme = "architecture",
+                            Description = "Tác phẩm kinh điển của E. H. Gombrich về lịch sử nghệ thuật thế giới, từ tranh hang động đến nghệ thuật hiện đại.",
+                            Isbn = "9780714832470",
+                            PageCount = 688,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/the-story-of-art.pdf",
+                            PublishYear = 1995,
+                            Publisher = "Phaidon Press",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Câu chuyện nghệ thuật (The Story of Art)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222225"),
+                            Author = "James Gurney",
+                            Category = "Nghệ thuật",
+                            CoverImageUrl = "/images/covers/color-and-light.jpg",
+                            CoverTheme = "ai",
+                            Description = "James Gurney hướng dẫn họa sĩ quan sát và sử dụng màu sắc, ánh sáng trong vẽ tranh thực tế và minh họa.",
+                            Isbn = "9780740797712",
+                            PageCount = 224,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/color-and-light.pdf",
+                            PublishYear = 2010,
+                            Publisher = "Andrews McMeel Publishing",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Màu sắc và ánh sáng (Color and Light)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222226"),
+                            Author = "John Berger",
+                            Category = "Nghệ thuật",
+                            CoverImageUrl = "/images/covers/ways-of-seeing.jpg",
+                            CoverTheme = "architecture",
+                            Description = "John Berger phân tích cách con người nhìn và cảm nhận hình ảnh, mối quan hệ giữa nghệ thuật, quảng cáo và quyền lực.",
+                            Isbn = "9780140135152",
+                            PageCount = 176,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/ways-of-seeing.pdf",
+                            PublishYear = 1990,
+                            Publisher = "Penguin Books",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Cách nhìn sự vật (Ways of Seeing)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222227"),
+                            Author = "Walter Isaacson",
+                            Category = "Danh nhân",
+                            CoverImageUrl = "/images/covers/steve-jobs.jpg",
+                            CoverTheme = "tech",
+                            Description = "Tiểu sử Steve Jobs của Walter Isaacson dựa trên nhiều cuộc phỏng vấn, tái hiện con người và di sản của nhà đồng sáng lập Apple.",
+                            Isbn = "9781451648539",
+                            PageCount = 656,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/steve-jobs.pdf",
+                            PublishYear = 2011,
+                            Publisher = "Simon & Schuster",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Steve Jobs"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222228"),
+                            Author = "Walter Isaacson",
+                            Category = "Danh nhân",
+                            CoverImageUrl = "/images/covers/einstein.jpg",
+                            CoverTheme = "science",
+                            Description = "Walter Isaacson kể về cuộc đời Albert Einstein, từ những năm thiên tài vật lý đến vai trò công dân và nhà hoạt động hòa bình.",
+                            Isbn = "9780743264730",
+                            PageCount = 675,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/einstein.pdf",
+                            PublishYear = 2007,
+                            Publisher = "Simon & Schuster",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Einstein: Cuộc đời và vũ trụ (Einstein: His Life and Universe)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222229"),
+                            Author = "Walter Isaacson",
+                            Category = "Danh nhân",
+                            CoverImageUrl = "/images/covers/leonardo-da-vinci.jpg",
+                            CoverTheme = "architecture",
+                            Description = "Tiểu sử của Walter Isaacson về Leonardo da Vinci, người nghệ sĩ – nhà phát minh – nhà khoa học với trí tò mò bất tận.",
+                            Isbn = "9781501139154",
+                            PageCount = 599,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/leonardo-da-vinci.pdf",
+                            PublishYear = 2017,
+                            Publisher = "Simon & Schuster",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Leonardo da Vinci"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222230"),
+                            Author = "Susan Quinn",
+                            Category = "Danh nhân",
+                            CoverImageUrl = "/images/covers/marie-curie.jpg",
+                            CoverTheme = "science",
+                            Description = "Tiểu sử của Susan Quinn về Marie Curie, nhà khoa học tiên phong với hai giải Nobel và cuộc đời nghiên cứu phóng xạ đầy thử thách.",
+                            Isbn = "9780201887945",
+                            PageCount = 509,
+                            PreviewPageCount = 5,
+                            PreviewPdfUrl = "/previews/marie-curie.pdf",
+                            PublishYear = 1995,
+                            Publisher = "Addison-Wesley",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Marie Curie: Một cuộc đời (Marie Curie: A Life)"
                         });
                 });
 
@@ -290,122 +672,542 @@ namespace Library.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333301"),
+                            Id = new Guid("33333333-3333-3333-3333-000100000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222201"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333302"),
+                            Id = new Guid("33333333-3333-3333-3333-000100000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222201"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333303"),
+                            Id = new Guid("33333333-3333-3333-3333-000100000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222201"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333304"),
+                            Id = new Guid("33333333-3333-3333-3333-000200000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222202"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333305"),
+                            Id = new Guid("33333333-3333-3333-3333-000200000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222202"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333306"),
+                            Id = new Guid("33333333-3333-3333-3333-000200000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222202"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-000300000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222203"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333307"),
+                            Id = new Guid("33333333-3333-3333-3333-000300000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222203"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333308"),
+                            Id = new Guid("33333333-3333-3333-3333-000300000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222203"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333309"),
+                            Id = new Guid("33333333-3333-3333-3333-000400000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222204"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333310"),
+                            Id = new Guid("33333333-3333-3333-3333-000400000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222204"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-000400000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222204"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-000500000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222205"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333311"),
+                            Id = new Guid("33333333-3333-3333-3333-000500000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222205"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333312"),
+                            Id = new Guid("33333333-3333-3333-3333-000500000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222205"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-000600000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222206"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333313"),
+                            Id = new Guid("33333333-3333-3333-3333-000600000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222206"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333314"),
+                            Id = new Guid("33333333-3333-3333-3333-000600000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222206"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-000700000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222207"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333315"),
+                            Id = new Guid("33333333-3333-3333-3333-000700000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222207"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-000700000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222207"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-000800000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222208"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333316"),
+                            Id = new Guid("33333333-3333-3333-3333-000800000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222208"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333317"),
+                            Id = new Guid("33333333-3333-3333-3333-000800000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222208"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-000900000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222209"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333318"),
+                            Id = new Guid("33333333-3333-3333-3333-000900000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222209"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-000900000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222209"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001000000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222210"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333319"),
+                            Id = new Guid("33333333-3333-3333-3333-001000000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222210"),
                             Status = "Available"
                         },
                         new
                         {
-                            Id = new Guid("33333333-3333-3333-3333-333333333320"),
+                            Id = new Guid("33333333-3333-3333-3333-001000000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222210"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001100000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222211"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001100000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222211"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001100000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222211"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001200000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222212"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001200000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222212"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001200000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222212"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001300000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222213"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001300000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222213"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001300000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222213"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001400000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222214"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001400000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222214"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001400000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222214"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001500000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222215"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001500000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222215"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001500000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222215"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001600000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222216"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001600000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222216"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001600000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222216"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001700000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222217"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001700000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222217"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001700000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222217"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001800000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222218"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001800000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222218"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001800000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222218"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001900000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222219"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001900000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222219"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-001900000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222219"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002000000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222220"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002000000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222220"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002000000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222220"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002100000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222221"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002100000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222221"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002100000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222221"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002200000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222222"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002200000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222222"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002200000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222222"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002300000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222223"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002300000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222223"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002300000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222223"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002400000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222224"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002400000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222224"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002400000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222224"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002500000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222225"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002500000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222225"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002500000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222225"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002600000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222226"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002600000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222226"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002600000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222226"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002700000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222227"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002700000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222227"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002700000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222227"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002800000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222228"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002800000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222228"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002800000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222228"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002900000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222229"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002900000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222229"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-002900000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222229"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003000000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222230"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003000000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222230"),
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003000000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-222222222230"),
                             Status = "Available"
                         });
                 });
@@ -475,6 +1277,9 @@ namespace Library.Data.Migrations
                     b.Property<Guid>("BookId")
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime?>("BorrowedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("CorrelationId")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -483,12 +1288,18 @@ namespace Library.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("DueDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime?>("ProcessedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("RejectReason")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
+
+                    b.Property<DateTime?>("ReturnedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -513,6 +1324,11 @@ namespace Library.Data.Migrations
                     b.HasIndex("Status");
 
                     b.HasIndex("UserId");
+
+                    b.HasIndex("UserId", "BookId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Reservations_UserId_BookId_Active")
+                        .HasFilter("\"Status\" IN ('Pending', 'Reserved', 'Borrowed')");
 
                     b.ToTable("Reservations", (string)null);
                 });

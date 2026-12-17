@@ -1,4 +1,4 @@
-﻿// Client-side helpers: carousel điều khiển cuộn ngang cho các danh sách thẻ.
+﻿// Client-side helpers: carousel, xác nhận và trạng thái form.
 (function () {
   "use strict";
 
@@ -43,5 +43,95 @@
     update();
   }
 
-  document.querySelectorAll("[data-carousel]").forEach(setupCarousel);
+  function setupConfirmForms() {
+    document.querySelectorAll("form[data-confirm]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        var message = form.getAttribute("data-confirm");
+        if (message && !window.confirm(message)) {
+          event.preventDefault();
+        }
+      });
+    });
+  }
+
+  function setupSubmitOnce() {
+    document.querySelectorAll("form[data-submit-once]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        if (event.defaultPrevented) return;
+
+        var button = event.submitter || form.querySelector("button[type='submit']");
+        if (!button) return;
+
+        if (button.getAttribute("data-submitting") === "true") {
+          event.preventDefault();
+          return;
+        }
+
+        button.setAttribute("data-submitting", "true");
+        button.disabled = true;
+
+        if (button.tagName === "BUTTON") {
+          if (button.getAttribute("data-original-text") === null) {
+            button.setAttribute("data-original-text", button.textContent);
+          }
+          button.textContent = button.getAttribute("data-loading-text") || "Đang xử lý...";
+        }
+      });
+    });
+  }
+
+  function setupAutoSubmit() {
+    document.querySelectorAll("select[data-auto-submit]").forEach(function (select) {
+      select.addEventListener("change", function () {
+        var form = select.form;
+        if (!form) return;
+
+        if (typeof form.requestSubmit === "function") {
+          form.requestSubmit();
+        } else {
+          form.submit();
+        }
+      });
+    });
+  }
+
+  function setupReloadButtons() {
+    document.querySelectorAll("[data-reload-page]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        window.location.reload();
+      });
+    });
+  }
+
+  function setupCoverFallbacks() {
+    document.querySelectorAll("img[data-cover-image]").forEach(function (img) {
+      function showFallback() {
+        var cover = img.closest(".book-cover");
+        img.remove();
+        if (cover) cover.classList.remove("book-cover--has-image");
+      }
+
+      if (img.complete && img.naturalWidth === 0) {
+        showFallback();
+        return;
+      }
+
+      img.addEventListener("error", showFallback, { once: true });
+    });
+  }
+
+  function init() {
+    document.querySelectorAll("[data-carousel]").forEach(setupCarousel);
+    setupCoverFallbacks();
+    setupConfirmForms();
+    setupSubmitOnce();
+    setupAutoSubmit();
+    setupReloadButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

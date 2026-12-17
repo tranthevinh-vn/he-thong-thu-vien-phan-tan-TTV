@@ -1,6 +1,7 @@
 @model Library.Client.Web.Models.AdminDashboardViewModel
 @{
     ViewData["Title"] = "Quản trị thư viện";
+    var now = DateTime.UtcNow;
     var statuses = new[]
     {
         ("", "Tất cả"),
@@ -29,7 +30,7 @@
 
     <div id="admin-live-banner" class="alert alert-info d-flex align-items-center justify-content-between gap-2" role="status" hidden>
         <span>Có đơn đặt mượn vừa được cập nhật trạng thái.</span>
-        <button type="button" class="btn btn-sm btn-outline-primary" onclick="window.location.reload()">Tải lại</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-reload-page>Tải lại</button>
     </div>
 
     <div class="admin-stats mb-4">
@@ -87,7 +88,7 @@
         <form method="get" asp-action="Index" class="d-flex gap-2 align-items-end">
             <div>
                 <label class="form-label mb-1" for="status">Trạng thái</label>
-                <select id="status" name="status" class="form-select" onchange="this.form.submit()">
+                <select id="status" name="status" class="form-select" data-auto-submit>
                     @foreach (var (value, label) in statuses)
                     {
                         if (value == Model.Status)
@@ -107,21 +108,23 @@
 
     <div class="table-responsive">
         <table class="table table-striped align-middle">
+            <caption class="visually-hidden">Danh sách đơn đặt mượn gần đây</caption>
             <thead>
                 <tr>
-                    <th>Bạn đọc</th>
-                    <th>Sách</th>
-                    <th>Trạng thái</th>
-                    <th>Ngày tạo</th>
-                    <th>Xử lý lúc</th>
-                    <th></th>
+                    <th scope="col">Bạn đọc</th>
+                    <th scope="col">Sách</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Ngày tạo</th>
+                    <th scope="col">Xử lý lúc</th>
+                    <th scope="col">Hạn trả</th>
+                    <th scope="col"><span class="visually-hidden">Thao tác</span></th>
                 </tr>
             </thead>
             <tbody>
             @if (Model.Reservations.Count == 0)
             {
                 <tr>
-                    <td colspan="6" class="text-center text-muted">Chưa có đơn đặt mượn.</td>
+                    <td colspan="7" class="text-center text-muted">Chưa có đơn đặt mượn.</td>
                 </tr>
             }
             else
@@ -137,6 +140,20 @@
                         <td><span class="badge @item.Status.ToBadgeClass()" data-status-badge>@item.Status.ToLabel()</span></td>
                         <td>@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
                         <td>@(item.ProcessedAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
+                        <td>
+                            @if (item.DueDate is null)
+                            {
+                                <span>-</span>
+                            }
+                            else
+                            {
+                                @item.DueDate.Value.ToLocalTime().ToString("dd/MM/yyyy")
+                                @if (item.Status == Library.Contracts.Enums.ReservationStatus.Borrowed && item.DueDate.Value < now)
+                                {
+                                    <span class="badge text-bg-danger ms-1">Quá hạn</span>
+                                }
+                            }
+                        </td>
                         <td>
                             <a class="btn btn-sm btn-outline-primary" asp-controller="Reservations" asp-action="Details" asp-route-id="@item.Id">Chi tiết</a>
                         </td>

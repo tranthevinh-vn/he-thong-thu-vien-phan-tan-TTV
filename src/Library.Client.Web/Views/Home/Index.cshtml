@@ -18,7 +18,7 @@
                 <button type="submit" class="hero__submit">Tìm sách</button>
             </form>
             <div class="hero__stats">
-                <div class="hero__stat"><strong>@(Model.TotalTitles)+</strong><span>đầu sách nổi bật</span></div>
+                <div class="hero__stat"><strong>@Model.TotalTitles</strong><span>đầu sách nổi bật</span></div>
                 <div class="hero__stat"><strong>@Model.TotalShelves</strong><span>tủ sách chuyên đề</span></div>
                 <div class="hero__stat"><strong>07:30–17:30</strong><span>Thứ 2 – Thứ 7</span></div>
             </div>
@@ -40,8 +40,14 @@
     </div>
 </section>
 
-<main class="landing container">
+<div class="landing container">
+    @if (Model.IsFallback)
+    {
+        <div class="alert alert-warning mt-3 mb-0" role="status">
+            Đang hiển thị dữ liệu minh họa vì chưa tải được dữ liệu từ Library API. Vui lòng thử lại sau.
+        </div>
+    }
     <partial name="_BookCarousel" model="Model" />
     <partial name="_ThematicShelves" model="Model" />
-    <partial name="_GuidesEvents" model="Model" />
-</main>
+    <partial name="_GuidesEvents" />
+</div>
