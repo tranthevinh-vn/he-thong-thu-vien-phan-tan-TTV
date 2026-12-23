@@ -1,4 +1,4 @@
-using Library.Contracts.Dtos;
+﻿using Library.Contracts.Dtos;
 using Library.Contracts.Enums;
 using Library.Data;
 using Microsoft.EntityFrameworkCore;
@@ -36,6 +36,7 @@ public static class StatisticsEndpoints
                 Borrowed = CountOf(ReservationStatus.Borrowed),
                 Returned = CountOf(ReservationStatus.Returned),
                 Cancelled = CountOf(ReservationStatus.Cancelled),
+                Waitlisted = CountOf(ReservationStatus.Waitlisted),
                 TodayCreated = todayCreated
             };
 

@@ -1,4 +1,4 @@
-using Library.Data.Entities;
+﻿using Library.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -18,7 +18,13 @@ public class BookCopyConfiguration : IEntityTypeConfiguration<BookCopy>
             .HasForeignKey(x => x.BookId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        builder.HasOne(x => x.Branch)
+            .WithMany(x => x.BookCopies)
+            .HasForeignKey(x => x.BranchId)
+            .OnDelete(DeleteBehavior.SetNull);
+
         builder.HasIndex(x => new { x.BookId, x.Status });
+        builder.HasIndex(x => new { x.BranchId, x.Status });
 
         builder.HasData(SeedData.BookCopies);
     }

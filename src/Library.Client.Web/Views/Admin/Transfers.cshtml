@@ -1,0 +1,83 @@
+@model Library.Client.Web.Models.AdminTransfersViewModel
+@using Library.Client.Web.Helpers
+@{
+    ViewData["Title"] = "Luân chuyển sách";
+}
+
+<partial name="_AdminNav" />
+
+<h1 class="mb-3">Luân chuyển giữa các chi nhánh</h1>
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="alert alert-warning">@Model.Error</div>
+}
+
+<div class="card card-body mb-4">
+    <h2 class="h5">Tạo yêu cầu luân chuyển</h2>
+    <form method="post" asp-action="CreateTransfer" class="row g-2 align-items-end" data-submit-once>
+        <div class="col-md-5">
+            <label class="form-label" for="transfer-copy">Bản sách đang sẵn sàng</label>
+            <select id="transfer-copy" name="BookCopyId" class="form-select" required>
+                @foreach (var copy in Model.AvailableCopies)
+                {
+                    <option value="@copy.Id">@copy.BookTitle — @copy.BranchName</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="transfer-branch">Chi nhánh đích</label>
+            <select id="transfer-branch" name="ToBranchId" class="form-select" required>
+                @foreach (var branch in Model.Branches)
+                {
+                    <option value="@branch.Id">@branch.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="transfer-note">Ghi chú</label>
+            <input id="transfer-note" name="Note" class="form-control" />
+        </div>
+        <div class="col-md-1"><button type="submit" class="btn btn-primary w-100">Tạo</button></div>
+    </form>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Sách</th><th scope="col">Từ</th><th scope="col">Đến</th><th scope="col">Người yêu cầu</th>
+                <th scope="col">Trạng thái</th><th scope="col">Ngày tạo</th><th scope="col">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Transfers)
+            {
+                <tr>
+                    <td>@item.BookTitle</td>
+                    <td>@item.FromBranchName</td>
+                    <td>@item.ToBranchName</td>
+                    <td>@(item.RequestedByName ?? "-")</td>
+                    <td><span class="badge @item.Status.ToBadgeClass()">@item.Status.ToLabel()</span></td>
+                    <td>@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        @if (item.Status == Library.Contracts.Enums.TransferStatus.Pending)
+                        {
+                            <form method="post" asp-action="ApproveTransfer" asp-route-id="@item.Id" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Duyệt</button>
+                            </form>
+                            <form method="post" asp-action="RejectTransfer" asp-route-id="@item.Id" class="d-inline" onsubmit="return confirm('Từ chối yêu cầu này?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Từ chối</button>
+                            </form>
+                        }
+                        else if (item.Status == Library.Contracts.Enums.TransferStatus.Approved)
+                        {
+                            <form method="post" asp-action="CompleteTransfer" asp-route-id="@item.Id" class="d-inline" onsubmit="return confirm('Xác nhận đã nhận sách tại chi nhánh đích?');">
+                                <button type="submit" class="btn btn-sm btn-outline-success">Hoàn tất</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

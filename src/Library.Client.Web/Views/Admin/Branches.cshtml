@@ -1,0 +1,59 @@
+@model Library.Client.Web.Models.AdminBranchesViewModel
+@{
+    ViewData["Title"] = "Quản lý chi nhánh";
+}
+
+<partial name="_AdminNav" />
+
+<h1 class="mb-3">Chi nhánh thư viện</h1>
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="alert alert-warning">@Model.Error</div>
+}
+
+<div class="card card-body mb-4">
+    <h2 class="h5">Thêm chi nhánh</h2>
+    <form method="post" asp-action="SaveBranch" class="row g-2 align-items-end" data-submit-once>
+        <div class="col-md-2"><label class="form-label" for="branch-code">Mã</label><input id="branch-code" name="Code" class="form-control" required /></div>
+        <div class="col-md-3"><label class="form-label" for="branch-name">Tên chi nhánh</label><input id="branch-name" name="Name" class="form-control" required /></div>
+        <div class="col-md-3"><label class="form-label" for="branch-address">Địa chỉ</label><input id="branch-address" name="Address" class="form-control" /></div>
+        <div class="col-md-2"><label class="form-label" for="branch-phone">Điện thoại</label><input id="branch-phone" name="Phone" class="form-control" /></div>
+        <div class="col-md-1"><div class="form-check mt-4"><input id="branch-active" name="IsActive" value="true" type="checkbox" class="form-check-input" checked /><label class="form-check-label" for="branch-active">Hoạt động</label></div></div>
+        <div class="col-md-1"><button type="submit" class="btn btn-primary w-100">Thêm</button></div>
+    </form>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr><th scope="col">Mã</th><th scope="col">Tên</th><th scope="col">Địa chỉ</th><th scope="col">Điện thoại</th><th scope="col">Bản sách</th><th scope="col">Trạng thái</th><th scope="col">Sửa</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var branch in Model.Branches)
+            {
+                var collapseId = "edit-branch-" + branch.Id.ToString("N");
+                <tr>
+                    <td>@branch.Code</td>
+                    <td>@branch.Name</td>
+                    <td>@branch.Address</td>
+                    <td>@branch.Phone</td>
+                    <td>@branch.CopyCount (@branch.AvailableCopyCount sẵn sàng)</td>
+                    <td><span class="badge @(branch.IsActive ? "text-bg-success" : "text-bg-secondary")">@(branch.IsActive ? "Hoạt động" : "Ngừng")</span></td>
+                    <td><button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#@collapseId">Sửa</button></td>
+                </tr>
+                <tr class="collapse" id="@collapseId">
+                    <td colspan="7">
+                        <form method="post" asp-action="SaveBranch" asp-route-id="@branch.Id" class="row g-2 align-items-end">
+                            <div class="col-md-2"><label class="form-label">Mã</label><input name="Code" value="@branch.Code" class="form-control" required /></div>
+                            <div class="col-md-3"><label class="form-label">Tên</label><input name="Name" value="@branch.Name" class="form-control" required /></div>
+                            <div class="col-md-3"><label class="form-label">Địa chỉ</label><input name="Address" value="@branch.Address" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Điện thoại</label><input name="Phone" value="@branch.Phone" class="form-control" /></div>
+                            <div class="col-md-1"><div class="form-check mt-4"><input name="IsActive" value="true" type="checkbox" class="form-check-input" checked="@branch.IsActive" /><label class="form-check-label">Hoạt động</label></div></div>
+                            <div class="col-md-1"><button type="submit" class="btn btn-primary w-100">Lưu</button></div>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

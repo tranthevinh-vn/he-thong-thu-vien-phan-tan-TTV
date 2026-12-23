@@ -29,7 +29,7 @@ public class BookCardViewModelTests
         Assert.Equal("/images/covers/test.jpg", card.CoverImageUrl);
         Assert.Equal("Kệ STEM", card.ShelfLocation);
         Assert.True(card.IsAvailable);
-        Assert.False(card.IsHot);
+        Assert.True(card.HasCoverImage);
     }
 
     [Fact]
@@ -47,5 +47,6 @@ public class BookCardViewModelTests
         Assert.Null(card.CoverImageUrl);
         Assert.Equal("Chưa xếp kệ", card.ShelfLocation);
         Assert.False(card.IsAvailable);
+        Assert.False(card.HasCoverImage);
     }
 }

@@ -1,9 +1,11 @@
 @model Library.Client.Web.Models.BookDetailsViewModel
+@using Library.Contracts.Enums
 @{
     ViewData["Title"] = Model.Book.Title;
     var book = Model.Book;
     var isSignedIn = User.Identity?.IsAuthenticated == true;
     var hasCoverImage = !string.IsNullOrWhiteSpace(book.CoverImageUrl);
+    var branches = Model.Branches;
 }
 
 @section Styles {
@@ -19,169 +21,129 @@
 </nav>
 
 <div class="row g-4 align-items-start">
-    <div class="col-md-3">
-        <div class="book-cover book-cover--detail book-cover--@book.CoverTheme @(hasCoverImage ? "book-cover--has-image" : null)">
-            @if (hasCoverImage)
-            {
-                <img class="book-cover__image" src="@book.CoverImageUrl" alt="Bìa sách @book.Title" data-cover-image />
-            }
-            <span class="book-cover__spine" aria-hidden="true"></span>
-            <span class="book-cover__title">@book.Title</span>
+    <div class="col-md-4 col-lg-3">
+        <div class="book-detail-cover">
+            <div class="book-cover book-cover--detail book-cover--@book.CoverTheme @(hasCoverImage ? "book-cover--has-image" : null)">
+                @if (hasCoverImage)
+                {
+                    <img class="book-cover__image" src="@book.CoverImageUrl" alt="Bìa sách @book.Title"
+                         width="400" height="533" decoding="async" data-cover-image />
+                }
+                <span class="book-cover__spine" aria-hidden="true"></span>
+                <span class="book-cover__title" aria-hidden="true">@book.Title</span>
+            </div>
         </div>
     </div>
-    <div class="col-md-9">
-        <h1 class="h2 mb-1">@book.Title</h1>
+    <div class="col-md-8 col-lg-6">
+        <h1 class="h2 mb-2">@book.Title</h1>
         <p class="text-muted mb-3">@book.Author</p>
-
-        @if (!string.IsNullOrWhiteSpace(book.PreviewPdfUrl))
-        {
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                <a class="btn btn-primary" href="@book.PreviewPdfUrl" target="_blank" rel="noopener">
-                    Đọc thử (@book.PreviewPageCount trang)
-                </a>
-                <span class="small text-muted">PDF công khai · bản đọc thử minh họa, không phải toàn văn</span>
-            </div>
-        }
-
-        <dl class="row mb-0">
-            <dt class="col-sm-3">ISBN</dt>
-            <dd class="col-sm-9">@book.Isbn</dd>
-
-            <dt class="col-sm-3">Thể loại</dt>
-            <dd class="col-sm-9">@book.Category</dd>
-
-            <dt class="col-sm-3">Nhà xuất bản</dt>
-            <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(book.Publisher) ? "-" : book.Publisher)</dd>
-
-            <dt class="col-sm-3">Năm / số trang</dt>
-            <dd class="col-sm-9">
-                @(book.PublishYear?.ToString() ?? "-") / @(book.PageCount?.ToString() ?? "-")
-            </dd>
-
-            <dt class="col-sm-3">Kệ sách</dt>
-            <dd class="col-sm-9">
-                @if (!string.IsNullOrWhiteSpace(book.ShelfName))
-                {
-                    @if (book.ShelfId is not null)
-                    {
-                        <a asp-controller="Shelves" asp-action="Details" asp-route-id="@book.ShelfId">@book.ShelfName</a>
-                    }
-                    else
-                    {
-                        <span>@book.ShelfName</span>
-                    }
-                    <span class="text-muted">(@book.ShelfAreaCode)</span>
-                }
-                else
-                {
-                    <span class="text-muted">Chưa xếp kệ</span>
-                }
-            </dd>
-
-            <dt class="col-sm-3">Tình trạng</dt>
-            <dd class="col-sm-9">
-                <span class="badge @(book.AvailableCopies > 0 ? "text-bg-success" : "text-bg-secondary")">
-                    @book.AvailableCopies / @book.TotalCopies bản còn trống
+        <p>@book.Description</p>
+        <dl class="row">
+            <dt class="col-sm-4">Thể loại</dt>
+            <dd class="col-sm-8">@book.Category</dd>
+            <dt class="col-sm-4">Nhà xuất bản</dt>
+            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(book.Publisher) ? "Đang cập nhật" : book.Publisher)</dd>
+            <dt class="col-sm-4">Năm phát hành</dt>
+            <dd class="col-sm-8">@(book.PublishYear?.ToString() ?? "Đang cập nhật")</dd>
+            <dt class="col-sm-4">Kệ sách</dt>
+            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(book.ShelfName) ? "Chưa xếp kệ" : book.ShelfName) @book.ShelfAreaCode</dd>
+            <dt class="col-sm-4">ISBN</dt>
+            <dd class="col-sm-8">@book.Isbn</dd>
+            <dt class="col-sm-4">Tình trạng</dt>
+            <dd class="col-sm-8">
+                <span class="badge @(book.AvailableCopies > 0 ? "text-bg-success" : "text-bg-warning")">
+                    @(book.AvailableCopies > 0 ? $"Còn {book.AvailableCopies}/{book.TotalCopies} bản" : "Hết bản sẵn có")
                 </span>
+                @if (book.WaitlistCount > 0)
+                {
+                    <span class="badge text-bg-dark ms-1">@book.WaitlistCount đang chờ</span>
+                }
             </dd>
         </dl>
-
-        @if (!string.IsNullOrWhiteSpace(book.Description))
-        {
-            <p class="mt-3">@book.Description</p>
-        }
-
-        @if (Model.ActiveReservation is not null)
-        {
-            var active = Model.ActiveReservation;
-            <div class="card mt-4">
-                <div class="card-body">
-                    <h2 class="h5 card-title">Đơn đặt mượn của bạn</h2>
-                    <p class="mb-2">
-                        Bạn đã có đơn
-                        <span class="badge @active.Status.ToBadgeClass()">@active.Status.ToLabel()</span>
-                        cho cuốn sách này.
-                    </p>
-                    @if (active.Status == Library.Contracts.Enums.ReservationStatus.Reserved)
-                    {
-                        <p class="text-muted mb-2">Sách đang được giữ cho bạn. Hãy đến quầy thủ thư để nhận sách.</p>
-                    }
-                    else if (active.Status == Library.Contracts.Enums.ReservationStatus.Borrowed)
-                    {
-                        <p class="text-muted mb-2">
-                            Bạn đang mượn cuốn sách này.
-                            @if (active.DueDate is not null)
+    </div>
+    <div class="col-lg-3">
+        <div class="card card-body">
+            <h2 class="h5">Đặt mượn</h2>
+            @if (Model.ActiveReservation is not null)
+            {
+                <p class="mb-2">Bạn đang có đơn cho sách này:</p>
+                <p><span class="badge @Model.ActiveReservation.Status.ToBadgeClass()">@Model.ActiveReservation.Status.ToLabel()</span></p>
+                @if (Model.ActiveReservation.WaitlistPosition is not null)
+                {
+                    <p class="text-muted">Vị trí hàng chờ: #@Model.ActiveReservation.WaitlistPosition</p>
+                }
+                <a class="btn btn-primary w-100" asp-controller="Reservations" asp-action="Details" asp-route-id="@Model.ActiveReservation.Id">Xem đơn của tôi</a>
+            }
+            else if (!isSignedIn)
+            {
+                <p class="text-muted">Đăng nhập để đặt mượn hoặc vào danh sách chờ.</p>
+                <a class="btn btn-primary w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Đăng nhập</a>
+            }
+            else
+            {
+                <form method="post" asp-controller="Reservations" asp-action="Create" data-submit-once>
+                    <input type="hidden" name="bookId" value="@book.Id" />
+                    <div class="mb-3">
+                        <label class="form-label" for="branchId">Chi nhánh mong muốn</label>
+                        <select id="branchId" name="branchId" class="form-select">
+                            <option value="">Bất kỳ chi nhánh</option>
+                            @foreach (var branch in branches)
                             {
-                                <span>Hạn trả: @active.DueDate.Value.ToLocalTime().ToString("dd/MM/yyyy").</span>
+                                var available = book.BranchAvailability.FirstOrDefault(b => b.BranchId == branch.Id)?.AvailableCopies ?? 0;
+                                <option value="@branch.Id">@branch.Name (@available bản sẵn có)</option>
                             }
-                        </p>
-                    }
-                    <a class="btn btn-outline-primary"
-                       asp-controller="Reservations" asp-action="Details" asp-route-id="@active.Id">Xem đơn đặt mượn</a>
-                </div>
-            </div>
-        }
-        else if (book.AvailableCopies > 0)
-        {
-            <div class="card mt-4">
-                <div class="card-body">
-                    <h2 class="h5 card-title">Đặt mượn sách</h2>
-                    @if (isSignedIn)
-                    {
-                        <form method="post" asp-controller="Reservations" asp-action="Create" data-submit-once>
-                            <input type="hidden" name="bookId" value="@book.Id" />
-                            <button type="submit" class="btn btn-primary">Đặt mượn</button>
-                        </form>
-                    }
-                    else
-                    {
-                        <p class="mb-2">Bạn cần đăng nhập để đặt mượn sách.</p>
-                        <a class="btn btn-primary"
-                           asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Đăng nhập</a>
-                    }
-                </div>
-            </div>
-        }
-        else
-        {
-            <div class="alert alert-warning mt-4">Hiện không còn bản sách nào khả dụng để đặt mượn.</div>
-        }
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">@(book.AvailableCopies > 0 ? "Đặt mượn" : "Tham gia hàng chờ")</button>
+                </form>
+            }
+            @if (book.PreviewPdfUrl is not null)
+            {
+                <a class="btn btn-outline-secondary w-100 mt-2" href="@book.PreviewPdfUrl" target="_blank" rel="noopener">Đọc thử @book.PreviewPageCount trang</a>
+            }
+        </div>
     </div>
 </div>
 
-<h2 class="h5 mt-5">Các bản sách</h2>
-@if (book.Copies.Count == 0)
-{
-    <p class="text-muted">Chưa có thông tin bản sách.</p>
-}
-else
-{
-    <div class="table-responsive">
-        <table class="table table-sm table-bordered align-middle">
-            <caption class="visually-hidden">Danh sách bản sách của @book.Title</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Bản</th>
-                    <th scope="col">Trạng thái</th>
-                </tr>
-            </thead>
-            <tbody>
-            @for (var i = 0; i < book.Copies.Count; i++)
-            {
-                var copy = book.Copies[i];
-                var isAvailable = copy.Status == Library.Contracts.Enums.BookCopyStatus.Available;
-                <tr>
-                    <td>Bản #@(i + 1)</td>
-                    <td>
-                        <span class="badge @(isAvailable ? "text-bg-success" : "text-bg-secondary")">
-                            @(isAvailable ? "Sẵn sàng" : "Đang được mượn")
-                        </span>
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
-}
+<section class="mt-5">
+    <h2 class="h4">Có sách tại các chi nhánh</h2>
+    @if (book.BranchAvailability.Count == 0)
+    {
+        <p class="text-muted">Chưa có thông tin tồn kho theo chi nhánh.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr><th scope="col">Chi nhánh</th><th scope="col">Sẵn sàng</th><th scope="col">Đang giữ / mượn</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in book.BranchAvailability)
+                    {
+                        <tr>
+                            <td>@item.BranchName</td>
+                            <td><span class="badge @(item.AvailableCopies > 0 ? "text-bg-success" : "text-bg-secondary")">@item.AvailableCopies</span></td>
+                            <td>@item.TotalCopies - @item.AvailableCopies</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
 
-<a class="btn btn-outline-secondary" asp-action="Index">Quay lại danh sách</a>
+@if (Model.Recommendations.Count > 0)
+{
+    <section class="mt-5">
+        <h2 class="h4">Có thể bạn cũng thích</h2>
+        <div class="row g-4">
+            @foreach (var item in Model.Recommendations)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <partial name="~/Views/Home/_BookCard.cshtml" model="BookCardViewModel.FromDto(item)" />
+                </div>
+            }
+        </div>
+    </section>
+}

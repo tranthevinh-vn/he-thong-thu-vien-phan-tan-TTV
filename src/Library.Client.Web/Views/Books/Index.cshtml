@@ -2,116 +2,131 @@
 @{
     ViewData["Title"] = "Danh mục sách";
     var result = Model.Result;
-    var totalPages = result.PageSize > 0 ? (int)Math.Ceiling(result.Total / (double)result.PageSize) : 0;
-    var hasFilters = !string.IsNullOrWhiteSpace(Model.Query)
-        || !string.IsNullOrWhiteSpace(Model.Category)
-        || Model.ShelfId is not null
-        || Model.AvailableOnly;
+    var categories = Model.Categories;
+    var shelves = Model.Shelves;
+    var branches = Model.Branches;
+    var pageCount = result.Total == 0 ? 1 : (int)Math.Ceiling(result.Total / (double)result.PageSize);
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
 }
 
-<section class="catalog-hero">
-    <div class="container">
-        <span class="hero__eyebrow">Kho sách thư viện</span>
-        <h1 class="catalog-hero__title">Tra cứu &amp; đặt mượn sách</h1>
-        <p class="catalog-hero__desc">
-            Tìm theo tên sách, tác giả, ISBN hoặc lọc theo thể loại và kệ sách.
-            Hiện có <strong>@result.Total</strong> đầu sách phù hợp.
-        </p>
-
-        <form method="get" asp-action="Index" class="catalog-filters" role="search">
-            <div class="catalog-filters__search">
-                <label class="form-label" for="q">Từ khoá</label>
-                <input id="q" type="search" name="q" value="@Model.Query" class="form-control"
-                       placeholder="Tên sách, tác giả, ISBN, nhà xuất bản..." />
-            </div>
-
-            <div>
-                <label class="form-label" for="category">Thể loại</label>
-                <select id="category" name="category" class="form-select">
-                    <option value="">Tất cả thể loại</option>
-                    @foreach (var item in Model.Categories)
-                    {
-                        <option value="@item" selected="@(item == Model.Category)">@item</option>
-                    }
-                </select>
-            </div>
-
-            <div>
-                <label class="form-label" for="shelfId">Kệ sách</label>
-                <select id="shelfId" name="shelfId" class="form-select">
-                    <option value="">Tất cả kệ sách</option>
-                    @foreach (var shelf in Model.Shelves)
-                    {
-                        <option value="@shelf.Id" selected="@(shelf.Id == Model.ShelfId)">@shelf.Name</option>
-                    }
-                </select>
-            </div>
-
-            <div class="catalog-filters__check">
-                <input id="availableOnly" type="checkbox" name="availableOnly" value="true"
-                       class="form-check-input" checked="@Model.AvailableOnly" />
-                <label for="availableOnly" class="form-check-label">Chỉ sách còn trống</label>
-            </div>
-
-            <div class="catalog-filters__actions">
-                <button type="submit" class="btn btn-primary">Lọc sách</button>
-                @if (hasFilters)
-                {
-                    <a class="btn btn-outline-secondary" asp-action="Index">Xoá lọc</a>
-                }
-            </div>
-        </form>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="mb-1">Danh mục sách</h1>
+        <p class="text-muted mb-0">Tìm sách theo tên, tác giả, nhà xuất bản, năm phát hành và chi nhánh còn sách.</p>
     </div>
-</section>
-
-<div class="container py-4">
-    @if (result.Items.Count == 0)
+    @if (User.IsLibrarian())
     {
-        <div class="alert alert-warning">
-            Không tìm thấy sách phù hợp. Hãy thử từ khoá khác hoặc bỏ bớt bộ lọc.
-            <div class="mt-2">
-                <a class="btn btn-sm btn-outline-secondary" asp-action="Index">Xoá bộ lọc</a>
+        <a class="btn btn-outline-primary" asp-controller="Admin" asp-action="Books">Quản lý đầu sách</a>
+    }
+</div>
+
+<form method="get" asp-action="Index" class="card card-body mb-4 filter-bar">
+    <div class="row g-3 align-items-end">
+        <div class="col-12 col-lg-4">
+            <label class="form-label" for="q">Từ khóa</label>
+            <input id="q" name="q" value="@Model.Query" class="form-control" placeholder="Tên sách, ISBN, mô tả..." />
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <label class="form-label" for="author">Tác giả</label>
+            <input id="author" name="author" value="@Model.Author" class="form-control" />
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <label class="form-label" for="publisher">Nhà xuất bản</label>
+            <input id="publisher" name="publisher" value="@Model.Publisher" class="form-control" />
+        </div>
+        <div class="col-6 col-md-4 col-lg-1">
+            <label class="form-label" for="yearFrom">Từ năm</label>
+            <input id="yearFrom" name="yearFrom" value="@Model.YearFrom" type="number" min="1000" max="2100" class="form-control" />
+        </div>
+        <div class="col-6 col-md-4 col-lg-1">
+            <label class="form-label" for="yearTo">Đến năm</label>
+            <input id="yearTo" name="yearTo" value="@Model.YearTo" type="number" min="1000" max="2100" class="form-control" />
+        </div>
+        <div class="col-12 col-md-4 col-lg-2">
+            <label class="form-label" for="category">Thể loại</label>
+            <select id="category" name="category" class="form-select">
+                <option value="">Tất cả</option>
+                @foreach (var item in categories)
+                {
+                    <option value="@item" selected="@(item == Model.Category)">@item</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-md-4 col-lg-3">
+            <label class="form-label" for="shelfId">Kệ sách</label>
+            <select id="shelfId" name="shelfId" class="form-select">
+                <option value="">Tất cả</option>
+                @foreach (var shelf in shelves)
+                {
+                    <option value="@shelf.Id" selected="@(shelf.Id == Model.ShelfId)">@shelf.Name (@shelf.AreaCode)</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-md-4 col-lg-3">
+            <label class="form-label" for="branchId">Chi nhánh</label>
+            <select id="branchId" name="branchId" class="form-select">
+                <option value="">Tất cả chi nhánh</option>
+                @foreach (var branch in branches)
+                {
+                    <option value="@branch.Id" selected="@(branch.Id == Model.BranchId)">@branch.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-md-4 col-lg-2">
+            <label class="form-label" for="sort">Sắp xếp</label>
+            <select id="sort" name="sort" class="form-select">
+                <option value="">Mặc định</option>
+                <option value="title" selected="@(Model.Sort == "title")">Tên A-Z</option>
+                <option value="newest" selected="@(Model.Sort == "newest")">Mới nhất</option>
+                <option value="year" selected="@(Model.Sort == "year")">Năm phát hành</option>
+            </select>
+        </div>
+        <div class="col-12 col-md-4 col-lg-2 d-flex flex-column gap-1">
+            <div class="form-check">
+                <input id="availableOnly" name="availableOnly" value="true" type="checkbox" class="form-check-input" checked="@Model.AvailableOnly" />
+                <label class="form-check-label" for="availableOnly">Chỉ còn sách</label>
             </div>
         </div>
-    }
-    else
-    {
-        <h2 class="visually-hidden">Danh sách sách</h2>
-        <div class="catalog-grid mb-4">
-            @foreach (var book in result.Items)
-            {
-                <partial name="~/Views/Home/_BookCard.cshtml" model="Library.Client.Web.Models.BookCardViewModel.FromDto(book)" />
-            }
+        <div class="col-12 col-md-4 col-lg-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">Tìm kiếm</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
         </div>
+    </div>
+</form>
 
-        <nav aria-label="Phân trang sách">
-            <ul class="pagination">
-                <li class="page-item @(result.Page <= 1 ? "disabled" : "")">
-                    <a class="page-link"
-                       asp-action="Index"
-                       asp-route-q="@Model.Query"
-                       asp-route-category="@Model.Category"
-                       asp-route-shelfId="@Model.ShelfId"
-                       asp-route-availableOnly="@Model.AvailableOnly"
-                       asp-route-page="@(result.Page - 1)">Trước</a>
-                </li>
-                <li class="page-item disabled">
-                    <span class="page-link">Trang @result.Page / @(totalPages == 0 ? 1 : totalPages)</span>
-                </li>
-                <li class="page-item @(result.Page >= totalPages ? "disabled" : "")">
-                    <a class="page-link"
-                       asp-action="Index"
-                       asp-route-q="@Model.Query"
-                       asp-route-category="@Model.Category"
-                       asp-route-shelfId="@Model.ShelfId"
-                       asp-route-availableOnly="@Model.AvailableOnly"
-                       asp-route-page="@(result.Page + 1)">Sau</a>
-                </li>
+@if (result.Items.Count == 0)
+{
+    <div class="alert alert-info">Không tìm thấy sách phù hợp.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var book in result.Items)
+        {
+            <div class="col-6 col-md-4 col-lg-3">
+                <partial name="~/Views/Home/_BookCard.cshtml" model="BookCardViewModel.FromDto(book)" />
+            </div>
+        }
+    </div>
+
+    @if (pageCount > 1)
+    {
+        <nav class="mt-4" aria-label="Phân trang">
+            <ul class="pagination justify-content-center">
+                @for (var i = 1; i <= pageCount; i++)
+                {
+                    <li class="page-item @(i == result.Page ? "active" : null)">
+                        <a class="page-link" asp-action="Index"
+                           asp-route-q="@Model.Query" asp-route-category="@Model.Category" asp-route-shelfId="@Model.ShelfId"
+                           asp-route-availableOnly="@Model.AvailableOnly" asp-route-author="@Model.Author"
+                           asp-route-publisher="@Model.Publisher" asp-route-yearFrom="@Model.YearFrom" asp-route-yearTo="@Model.YearTo"
+                           asp-route-branchId="@Model.BranchId" asp-route-sort="@Model.Sort" asp-route-page="@i">@i</a>
+                    </li>
+                }
             </ul>
         </nav>
     }
-</div>
+}

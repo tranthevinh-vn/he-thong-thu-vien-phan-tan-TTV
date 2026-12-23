@@ -1,3 +1,5 @@
+﻿using Library.Contracts.Enums;
+
 namespace Library.Data.Entities;
 
 public class Book
@@ -17,7 +19,9 @@ public class Book
     public int? PageCount { get; set; }
     public Guid? ShelfId { get; set; }
     public Shelf? Shelf { get; set; }
+    public bool IsArchived { get; set; }
 
     public ICollection<BookCopy> Copies { get; set; } = new List<BookCopy>();
     public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
+    public ICollection<WaitlistEntry> WaitlistEntries { get; set; } = new List<WaitlistEntry>();
 }

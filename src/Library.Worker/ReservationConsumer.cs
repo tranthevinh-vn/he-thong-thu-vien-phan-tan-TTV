@@ -168,23 +168,55 @@ public sealed class ReservationConsumer : BackgroundService
             return;
         }
 
-        var copyId = await FindAvailableCopyForUpdateAsync(db, evt.BookId, ct);
+        var copyId = await FindAvailableCopyForUpdateAsync(db, evt.BookId, evt.BranchId, ct);
 
         if (copyId is null)
         {
-            reservation.Status = ReservationStatus.Rejected;
-            reservation.RejectReason = "Hết bản sách khả dụng";
+            reservation.Status = ReservationStatus.Waitlisted;
+            reservation.BranchId = evt.BranchId;
+            reservation.RejectReason = null;
             reservation.ProcessedAt = now;
-            AddProcessedEvent(db, evt, ReservationStatus.Rejected, now);
+            db.WaitlistEntries.Add(new WaitlistEntry
+            {
+                Id = Guid.NewGuid(),
+                ReservationId = reservation.Id,
+                UserId = reservation.UserId,
+                BookId = reservation.BookId,
+                BranchId = evt.BranchId,
+                Status = WaitlistStatus.Waiting,
+                CreatedAt = now
+            });
+            db.Notifications.Add(new Notification
+            {
+                Id = Guid.NewGuid(),
+                UserId = reservation.UserId,
+                Title = "Đã vào danh sách chờ",
+                Message = "Hiện chưa có bản sách khả dụng. Bạn đã được xếp vào danh sách chờ và sẽ được thông báo khi có sách.",
+                Type = NotificationType.WaitlistOffered,
+                ReservationId = reservation.Id,
+                CreatedAt = now
+            });
+            AddProcessedEvent(db, evt, ReservationStatus.Waitlisted, now);
         }
         else
         {
-            var copy = await db.BookCopies.FirstAsync(c => c.Id == copyId.Value, ct);
+            var copy = await db.BookCopies.Include(c => c.Branch).FirstAsync(c => c.Id == copyId.Value, ct);
             copy.Status = BookCopyStatus.Reserved;
 
             reservation.Status = ReservationStatus.Reserved;
             reservation.BookCopyId = copy.Id;
+            reservation.BranchId = copy.BranchId;
             reservation.ProcessedAt = now;
+            db.Notifications.Add(new Notification
+            {
+                Id = Guid.NewGuid(),
+                UserId = reservation.UserId,
+                Title = "Đã giữ sách cho bạn",
+                Message = $"Bản sách tại {copy.Branch?.Name ?? "chi nhánh"} đã được giữ cho bạn. Vui lòng đến nhận trong thời gian quy định.",
+                Type = NotificationType.HoldAvailable,
+                ReservationId = reservation.Id,
+                CreatedAt = now
+            });
             AddProcessedEvent(db, evt, ReservationStatus.Reserved, now);
         }
 
@@ -195,7 +227,7 @@ public sealed class ReservationConsumer : BackgroundService
         _logger.LogInformation("Đã xử lý reservation {ReservationId} -> {Status}", reservation.Id, reservation.Status);
     }
 
-    private static async Task<Guid?> FindAvailableCopyForUpdateAsync(LibraryDbContext db, Guid bookId, CancellationToken ct)
+    private static async Task<Guid?> FindAvailableCopyForUpdateAsync(LibraryDbContext db, Guid bookId, Guid? branchId, CancellationToken ct)
     {
         var connection = db.Database.GetDbConnection();
         if (connection.State != System.Data.ConnectionState.Open)
@@ -205,19 +237,36 @@ public sealed class ReservationConsumer : BackgroundService
 
         await using var cmd = connection.CreateCommand();
         cmd.Transaction = db.Database.CurrentTransaction?.GetDbTransaction();
-        cmd.CommandText = """
-            SELECT "Id"
-            FROM "BookCopies"
-            WHERE "BookId" = @bookId AND "Status" = 'Available'
-            ORDER BY "Id"
-            LIMIT 1
-            FOR UPDATE SKIP LOCKED
-            """;
+        cmd.CommandText = branchId is null
+            ? """
+              SELECT "Id"
+              FROM "BookCopies"
+              WHERE "BookId" = @bookId AND "Status" = 'Available' AND NOT "IsArchived"
+              ORDER BY "Id"
+              LIMIT 1
+              FOR UPDATE SKIP LOCKED
+              """
+            : """
+              SELECT "Id"
+              FROM "BookCopies"
+              WHERE "BookId" = @bookId AND "BranchId" = @branchId AND "Status" = 'Available' AND NOT "IsArchived"
+              ORDER BY "Id"
+              LIMIT 1
+              FOR UPDATE SKIP LOCKED
+              """;
 
         var parameter = cmd.CreateParameter();
         parameter.ParameterName = "@bookId";
         parameter.Value = bookId;
         cmd.Parameters.Add(parameter);
+
+        if (branchId is not null)
+        {
+            var branchParameter = cmd.CreateParameter();
+            branchParameter.ParameterName = "@branchId";
+            branchParameter.Value = branchId.Value;
+            cmd.Parameters.Add(branchParameter);
+        }
 
         var result = await cmd.ExecuteScalarAsync(ct);
         return result is Guid id ? id : null;

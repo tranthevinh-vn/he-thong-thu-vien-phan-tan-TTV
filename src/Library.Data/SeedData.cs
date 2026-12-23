@@ -6,13 +6,22 @@ namespace Library.Data;
 public static class SeedData
 {
     public static readonly DateTime SeedTimestamp = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+    public const string DemoPassword = "ThuVien@123";
+    public const string DemoPasswordHash = "AQAAAAIAAYagAAAAEIn8yBMrnqmhz2545bz6WaEFfxRUtwi0+zIxGRE8Pl/ThndN5owNe21KuzXqkARNgw==";
+
+    public static readonly Guid CenterBranchId = new("55555555-5555-5555-5555-555555555501");
+
+    public static readonly Branch[] Branches =
+    {
+        new() { Id = CenterBranchId, Code = "TT", Name = "Chi nhánh Trung tâm", Address = "Số 1 Đại Cồ Việt, Hà Nội", Phone = "024 3869 1234", IsActive = true, CreatedAt = SeedTimestamp }
+    };
 
     public static readonly User[] Users =
     {
-        new() { Id = new Guid("11111111-1111-1111-1111-111111111101"), Name = "Nguyễn Văn An", Email = "an@example.com", Role = "Reader", IsActive = true, CreatedAt = SeedTimestamp },
-        new() { Id = new Guid("11111111-1111-1111-1111-111111111102"), Name = "Trần Thị Bình", Email = "binh@example.com", Role = "Reader", IsActive = true, CreatedAt = SeedTimestamp },
-        new() { Id = new Guid("11111111-1111-1111-1111-111111111103"), Name = "Lê Văn Cường", Email = "cuong@example.com", Role = "Reader", IsActive = true, CreatedAt = SeedTimestamp },
-        new() { Id = new Guid("11111111-1111-1111-1111-111111111104"), Name = "Quản trị viên", Email = "admin@example.com", Role = "Librarian", IsActive = true, CreatedAt = SeedTimestamp }
+        new() { Id = new Guid("11111111-1111-1111-1111-111111111101"), Name = "Nguyễn Văn An", Email = "an@example.com", Role = "Reader", IsActive = true, PasswordHash = DemoPasswordHash, CreatedAt = SeedTimestamp },
+        new() { Id = new Guid("11111111-1111-1111-1111-111111111102"), Name = "Trần Thị Bình", Email = "binh@example.com", Role = "Reader", IsActive = true, PasswordHash = DemoPasswordHash, CreatedAt = SeedTimestamp },
+        new() { Id = new Guid("11111111-1111-1111-1111-111111111103"), Name = "Lê Văn Cường", Email = "cuong@example.com", Role = "Reader", IsActive = true, PasswordHash = DemoPasswordHash, CreatedAt = SeedTimestamp },
+        new() { Id = new Guid("11111111-1111-1111-1111-111111111104"), Name = "Quản trị viên", Email = "admin@example.com", Role = "Librarian", IsActive = true, PasswordHash = DemoPasswordHash, CreatedAt = SeedTimestamp }
     };
 
     public static readonly Shelf[] Shelves =
@@ -554,6 +563,7 @@ public static class SeedData
                 {
                     Id = new Guid($"33333333-3333-3333-3333-{bookIndex + 1:0000}{copyIndex:00000000}"),
                     BookId = Books[bookIndex].Id,
+                    BranchId = CenterBranchId,
                     Status = BookCopyStatus.Available
                 });
             }

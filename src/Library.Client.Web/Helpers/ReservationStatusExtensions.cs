@@ -12,6 +12,7 @@ public static class ReservationStatusExtensions
         ReservationStatus.Borrowed => "Đang mượn",
         ReservationStatus.Returned => "Đã trả",
         ReservationStatus.Cancelled => "Đã hủy",
+        ReservationStatus.Waitlisted => "Chờ sách",
         _ => status.ToString()
     };
 
@@ -23,6 +24,7 @@ public static class ReservationStatusExtensions
         ReservationStatus.Borrowed => "text-bg-primary",
         ReservationStatus.Returned => "text-bg-success",
         ReservationStatus.Cancelled => "text-bg-secondary",
+        ReservationStatus.Waitlisted => "text-bg-dark",
         _ => "text-bg-secondary"
     };
 }

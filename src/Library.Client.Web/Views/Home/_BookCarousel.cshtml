@@ -1,4 +1,5 @@
 @model Library.Client.Web.Models.HomeLandingViewModel
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
 <section class="section" id="sach-noi-bat">
     <div class="section-head">
         <span class="section-head__icon" aria-hidden="true">
@@ -17,14 +18,19 @@
     else
     {
         <div class="carousel" data-carousel>
-            <button class="carousel__btn carousel__btn--prev" type="button" data-carousel-prev aria-label="Cuộn sang trái">&lsaquo;</button>
-            <div class="scroll-row" data-carousel-track>
-                @foreach (var book in Model.FeaturedBooks)
+            <button class="carousel__btn carousel__btn--prev" type="button" data-carousel-prev
+                    aria-label="Cuộn sang trái" aria-controls="featured-books-track">&lsaquo;</button>
+            <div class="scroll-row" id="featured-books-track" data-carousel-track tabindex="0"
+                 aria-label="Danh sách sách được mượn nhiều">
+                @for (var i = 0; i < Model.FeaturedBooks.Count; i++)
                 {
-                    <partial name="_BookCard" model="book" />
+                    var book = Model.FeaturedBooks[i];
+                    var cardViewData = new ViewDataDictionary(ViewData) { ["EagerCover"] = i < 4 };
+                    @await Html.PartialAsync("_BookCard", book, cardViewData)
                 }
             </div>
-            <button class="carousel__btn carousel__btn--next" type="button" data-carousel-next aria-label="Cuộn sang phải">&rsaquo;</button>
+            <button class="carousel__btn carousel__btn--next" type="button" data-carousel-next
+                    aria-label="Cuộn sang phải" aria-controls="featured-books-track">&rsaquo;</button>
         </div>
     }
 </section>

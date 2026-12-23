@@ -6,10 +6,11 @@ Bài tập lớn học phần **Phát triển ứng dụng phân tán** — Đ�
 
 ```
 Client (ASP.NET Core MVC) -> Library API (Minimal API) -> RabbitMQ -> Reservation Worker -> PostgreSQL
-                                  |                                        |
-                                  +--------------> PostgreSQL <------------+
-                                  |
-                            Audit/Statistics
+        |                         |  \                                     |
+        |                         |   +--> Redis (cache, lock, rate limit) |
+        |                         +--------------> PostgreSQL <------------+
+        |                                      |
+        +--> Mailpit (email demo)       Audit/Statistics
 ```
 
 ## Công nghệ
@@ -21,7 +22,10 @@ Client (ASP.NET Core MVC) -> Library API (Minimal API) -> RabbitMQ -> Reservatio
 - Outbox pattern, idempotent consumer, correlation ID, health check, Serilog, retry/DLQ
 - Optimistic concurrency (PostgreSQL `xmin`), tự động giải phóng đơn giữ sách hết hạn
 - SignalR (thông báo trạng thái realtime), Testcontainers (test tích hợp)
-- Cookie authentication (demo) + API key nội bộ giữa MVC client và API
+- Cookie authentication + mật khẩu băm PBKDF2 (`PasswordHasher`), đăng ký tài khoản, hồ sơ cá nhân
+- Redis 7: cache danh mục, distributed lock, rate limit đăng nhập/đăng ký (fail-open khi Redis lỗi)
+- Mailpit: hộp thư demo SMTP, sẵn sàng cho email nhắc hạn ở phase sau
+- API key nội bộ giữa MVC client và API
 - HttpClient resilience (timeout, không retry POST để tránh tạo đơn trùng)
 - Docker + Docker Compose
 
@@ -63,12 +67,12 @@ cp .env.example .env
 
 ### Đăng nhập demo
 
-Client dùng cookie authentication với danh sách tài khoản seed sẵn (chưa có mật khẩu):
+Client dùng cookie authentication; người dùng đăng nhập bằng email + mật khẩu, có thể tự đăng ký tài khoản bạn đọc mới và cập nhật hồ sơ/đổi mật khẩu tại **Hồ sơ**.
 
-| Vai trò | Email |
-|---------|-------|
-| Bạn đọc | `an@example.com`, `binh@example.com`, `chi@example.com` |
-| Thủ thư | `admin@example.com` |
+| Vai trò | Email | Mật khẩu |
+|---------|-------|----------|
+| Bạn đọc | `an@example.com`, `binh@example.com`, `cuong@example.com` | `ThuVien@123` |
+| Thủ thư | `admin@example.com` | `ThuVien@123` |
 
 Chỉ thủ thư được **Xác nhận mượn** / **Trả sách**. Các thao tác ghi vào API yêu cầu header
 `X-Api-Key`; client tự gửi kèm `X-User-Id` của người đang đăng nhập.
@@ -110,11 +114,36 @@ $env:RUN_INTEGRATION_TESTS = "1"
 dotnet test tests/Library.IntegrationTests
 ```
 
-Bộ unit test hiện có 78 test, bao phủ state machine, seed data, messaging, API key filter,
-claims/role, nhãn trạng thái, view model sách, `LibraryApiClient` và các HTTP handler.
+Bộ unit test hiện có 89 test, bao phủ state machine, seed data, messaging, API key filter,
+claims/role, nhãn trạng thái, view model sách, `LibraryApiClient`, các HTTP handler,
+chính sách mật khẩu và cơ chế fail-open của rate limiter.
 
-Bộ test tích hợp hiện có 19 test, kiểm tra API sách, đặt mượn, hủy đơn, mượn/trả, audit,
-thống kê và metadata bìa/đọc thử trên PostgreSQL thật qua Testcontainers.
+Bộ test tích hợp hiện có 31 test, kiểm tra API sách, đặt mượn, hủy đơn, mượn/trả, gia hạn,
+thông báo, chi nhánh, luân chuyển, audit, thống kê, metadata bìa/đọc thử và luồng
+đăng nhập/đăng ký/đổi mật khẩu/cập nhật hồ sơ trên PostgreSQL thật qua Testcontainers.
+
+## Tính năng mới (đa chi nhánh, hàng chờ, thông báo, quản trị)
+
+- **Đa chi nhánh & luân chuyển**: bản sách thuộc một chi nhánh (seed sẵn “Chi nhánh Trung tâm”);
+  mỗi sách có `/books/{id}` kèm `WaitlistCount` và tồn kho theo chi nhánh. Yêu cầu đặt mượn có thể
+  chọn `BranchId`; Worker ưu tiên bản sách đúng chi nhánh rồi mới đến chi nhánh khác.
+  Thủ thư tạo/duyệt/từ chối/hoàn tất luân chuyển tại `/Admin/Transfers`.
+- **Danh sách chờ giữ chỗ**: nếu không còn bản sách `Available`, Worker chuyển đơn sang
+  `Waitlisted` và tạo `WaitlistEntry`; khi sách được trả/hủy/hết hạn giữ chỗ, `WaitlistAllocator`
+  tự cấp bản sách cho người đầu hàng chờ và tạo thông báo “đến lượt nhận sách”.
+  Người đọc thấy `WaitlistPosition` trong danh sách/chi tiết đơn và có thể hủy đơn đang chờ.
+- **Gia hạn online**: chủ đơn tự gia hạn đơn `Borrowed` còn hạn, tối đa 1 lần (cấu hình
+  `Reminders:MaxRenewals`), cộng thêm 14 ngày; không cho gia hạn nếu sách đang có người chờ.
+- **Thông báo & email**: `/Notifications` liệt kê thông báo, đánh dấu đã đọc/tất cả đã đọc.
+  `ReminderService` gửi thông báo + email nhắc sắp đến hạn (48 giờ) hoặc quá hạn qua SMTP;
+  môi trường Docker dùng Mailpit (`http://localhost:8025`) để xem email demo.
+- **Quản trị đầy đủ**: thêm/sửa/lưu trữ/khôi phục sách, upload ảnh bìa (JPG/PNG/WEBP ≤ 5MB,
+  lưu volume `library_uploads`), quản lý bản sách theo chi nhánh, kệ sách và chi nhánh,
+  nhập/xuất CSV đầu sách tại `/Admin/Books`, `/Admin/Inventory`, `/Admin/Branches`.
+- **Tìm kiếm nâng cao & gợi ý**: lọc theo `author`, `publisher`, `yearFrom`, `yearTo`, `branchId`,
+  `sort`, `includeArchived`; `/books/{id}/recommendations` gợi ý sách cùng thể loại/kệ.
+- **Trạng thái mới**: `ReservationStatus.Waitlisted`, `BookCopyStatus.InTransit`;
+  thông báo realtime/toast/badge đã hỗ trợ các trạng thái này.
 
 ## Chạy toàn hệ thống bằng Docker (demo)
 
@@ -126,18 +155,28 @@ docker compose up -d --build
 - API: `http://<VM_IP>:8080`
 - Health check: `http://<VM_IP>:8080/health` (live: `/health/live`, ready: `/health/ready`)
 - RabbitMQ management: `http://<VM_IP>:15672`
+- Mailpit UI (email demo): `http://<VM_IP>:8025` — SMTP `:1025`
+- Redis: `:6379` (cache/lock/rate limit; API và client fail-open nếu Redis không sẵn sàng)
 - Khi chạy Docker, API tự động chạy migration (`Database__AutoMigrate=true`).
 
 ## API tối thiểu
 
 | Method | Endpoint |
 |--------|----------|
-| GET | `/books` (lọc `q`, `category`, `shelfId`, `availableOnly`) |
-| GET | `/books/{id}` |
+| POST | `/auth/login` (yêu cầu `X-Api-Key`) |
+| POST | `/auth/register` (yêu cầu `X-Api-Key`) |
+| POST | `/auth/change-password` (yêu cầu `X-Api-Key`, `X-User-Id`) |
+| GET | `/users/{userId}` |
+| PUT | `/users/{userId}/profile` (yêu cầu `X-Api-Key`, `X-User-Id`) |
+| GET | `/books` (lọc `q`, `category`, `shelfId`, `availableOnly`, `author`, `publisher`, `yearFrom`, `yearTo`, `branchId`, `sort`, `includeArchived`) |
+| GET | `/books/{id}` (kèm tồn kho theo chi nhánh, số người chờ) |
+| GET | `/books/{id}/recommendations` |
 | GET | `/books/categories` |
 | GET | `/shelves` |
+| GET | `/branches` |
+| POST/PUT | `/branches`, `/branches/{id}` (thủ thư) |
 | GET | `/users` |
-| POST | `/reservations` |
+| POST | `/reservations` (có thể kèm `branchId`) |
 | GET | `/reservations?status=&take=100` |
 | GET | `/reservations/{id}` |
 | GET | `/reservations/recent?take=20` |
@@ -146,6 +185,12 @@ docker compose up -d --build
 | POST | `/reservations/{id}/cancel` |
 | POST | `/reservations/{id}/borrow` |
 | POST | `/reservations/{id}/return` |
+| POST | `/reservations/{id}/renew` (`X-User-Id` là chủ đơn) |
+| GET | `/notifications`, `/notifications/unread-count`, `/notifications/recent` |
+| POST | `/notifications/{id}/read`, `/notifications/read-all` |
+| GET/POST | `/transfers`, `/transfers/{id}/approve|reject|complete` |
+| CRUD | `/admin/books`, `/admin/books/{id}/archive|restore`, `/admin/copies`, `/admin/copies/{id}/archive|restore`, `/admin/shelves` |
+| GET/POST | `/admin/books/export`, `/admin/books/import` (CSV) |
 | GET | `/statistics/reservations` |
 | GET | `/health` |
 
@@ -235,6 +280,10 @@ hoặc `Cancelled` khi người đọc tự hủy lúc còn `Pending` hoặc `Re
 - Trang chi tiết đơn của thủ thư hiển thị thêm bạn đọc và bảng **Lịch sử xử lý** từ `AuditLogs`
   (sự kiện, trạng thái, correlation id).
 - Khi có đơn đổi trạng thái, dashboard hiện banner nhắc tải lại thay vì tự động reload.
+- Tab **Đầu sách** cho phép thêm/sửa/lưu trữ/khôi phục sách, upload ảnh bìa, xuất/nhập CSV.
+- Tab **Kho & kệ sách** quản lý bản sách theo chi nhánh và kệ sách.
+- Tab **Luân chuyển** tạo/duyệt/từ chối/hoàn tất yêu cầu chuyển bản sách giữa chi nhánh.
+- Tab **Chi nhánh** thêm/sửa chi nhánh, bật/tắt hoạt động và xem tồn kho.
 
 ## Kịch bản demo
 
@@ -244,14 +293,16 @@ hoặc `Cancelled` khi người đọc tự hủy lúc còn `Pending` hoặc `Re
 4. Ở trang **Đặt mượn**, mở chi tiết đơn `Pending` và thử **Hủy đơn**; badge đổi sang `Cancelled`.
    Có thể thử hủy đơn `Reserved` để thấy bản sách được trả về `Available`; đặt lại cùng sách khi đơn cũ đã hủy.
 5. API lưu đơn `Pending` + outbox trong cùng transaction; OutboxPublisher phát `reservation.requested`.
-6. Worker khoá bản sách bằng `FOR UPDATE SKIP LOCKED`, cập nhật `Reserved`/`Rejected` và ghi outbox `reservation.processed`.
-7. Audit nhận cả hai event và ghi `AuditLogs`; theo dõi đơn ở mục **Đặt mượn**.
+6. Worker khoá bản sách bằng `FOR UPDATE SKIP LOCKED`, cập nhật `Reserved` (hoặc `Waitlisted` + hàng chờ nếu hết bản) và ghi outbox `reservation.processed`.
+7. Audit nhận cả hai event và ghi `AuditLogs`; theo dõi đơn ở mục **Đặt mượn**. Đặt một cuốn đã hết bản để thấy trạng thái **Chờ sách** và vị trí hàng chờ; trả sách để hệ thống tự cấp cho người chờ đầu tiên và gửi thông báo.
 8. Đăng nhập bằng tài khoản thủ thư, mở **Quản trị** để xem thống kê, lọc đơn toàn hệ thống,
-   xem lịch sử audit và **Xác nhận mượn** / **Trả sách**. Sau khi mượn, đơn hiển thị ngày mượn và hạn trả
-   14 ngày; sau khi trả, đơn chuyển `Returned`, hiển thị ngày trả và bản sách về `Available`.
-9. Quan sát toast thông báo trạng thái realtime chỉ trên tài khoản sở hữu đơn; dashboard quản trị
-   hiện banner tải lại; kiểm tra `GET /statistics/reservations` và `/reservations/{id}/audit`.
-10. Kiểm tra `http://<VM_IP>:8080/health`, RabbitMQ management `http://<VM_IP>:15672`, log Serilog của 4 tiến trình.
+   xem lịch sử audit và **Xác nhận mượn** / **Trả sách**. Sau khi mượn, bạn đọc mở chi tiết đơn để **Gia hạn**;
+   sau khi trả, đơn chuyển `Returned`, hiển thị ngày trả và bản sách về `Available`.
+9. Thử tab **Đầu sách** (thêm sách, upload ảnh bìa, xuất/nhập CSV), **Kho & kệ sách**, **Luân chuyển**
+   (tạo → duyệt → hoàn tất) và **Chi nhánh**; kiểm tra `/Notifications`.
+10. Quan sát toast thông báo trạng thái realtime chỉ trên tài khoản sở hữu đơn; dashboard quản trị
+    hiện banner tải lại; kiểm tra `GET /statistics/reservations`, `/reservations/{id}/audit` và Mailpit `http://<VM_IP>:8025`.
+11. Kiểm tra `http://<VM_IP>:8080/health`, RabbitMQ management `http://<VM_IP>:15672`, log Serilog của 4 tiến trình.
 
 ## Lộ trình
 
@@ -270,3 +321,6 @@ hoặc `Cancelled` khi người đọc tự hủy lúc còn `Pending` hoặc `Re
 - [x] Tuần 13: Dashboard quản trị, thống kê, danh sách đơn toàn hệ thống, lịch sử audit cho thủ thư
 - [x] Tuần 14: Gia cố ổn định, correlation ID toàn API, ProblemDetails, API key constant-time, mở rộng unit test
 - [x] Tuần 15: Danh mục 30 sách thật (90 bản), ảnh bìa thật cục bộ, PDF đọc thử 5 trang công khai
+- [x] Tuần 16: Đăng nhập mật khẩu + hồ sơ, Redis cache/lock/rate limit, Mailpit/resilience
+- [x] Tuần 17: Đa chi nhánh, hàng chờ giữ chỗ, luân chuyển, gia hạn online, thông báo/email nhắc hạn,
+  quản trị CRUD + upload bìa + CSV, tìm kiếm nâng cao và gợi ý sách

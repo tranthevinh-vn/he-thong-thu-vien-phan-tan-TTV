@@ -1,0 +1,58 @@
+@model Library.Client.Web.Models.NotificationsViewModel
+@using Library.Client.Web.Helpers
+@{
+    ViewData["Title"] = "Thông báo";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="mb-1">Thông báo</h1>
+        <p class="text-muted mb-0">Cập nhật về giữ sách, hàng chờ, hạn trả và luân chuyển.</p>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+        <a class="btn btn-sm @(Model.UnreadOnly ? "btn-primary" : "btn-outline-secondary")" asp-action="Index" asp-route-unreadOnly="true">Chưa đọc</a>
+        <a class="btn btn-sm @(!Model.UnreadOnly ? "btn-primary" : "btn-outline-secondary")" asp-action="Index">Tất cả</a>
+        <form method="post" asp-action="MarkAllRead" class="mb-0">
+            <button type="submit" class="btn btn-sm btn-outline-primary">Đánh dấu tất cả đã đọc</button>
+        </form>
+    </div>
+</div>
+
+@if (Model.Notifications.Count == 0)
+{
+    <div class="alert alert-info">Chưa có thông báo nào.</div>
+}
+else
+{
+    <div class="list-group">
+        @foreach (var item in Model.Notifications)
+        {
+            <div class="list-group-item @(item.IsRead ? "" : "list-group-item-light border-primary")">
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                    <div>
+                        <span class="badge text-bg-secondary me-2">@item.Type.ToLabel()</span>
+                        <strong>@item.Title</strong>
+                        @if (!item.IsRead)
+                        {
+                            <span class="badge text-bg-primary ms-1">Mới</span>
+                        }
+                        <p class="mb-1 mt-2">@item.Message</p>
+                        <small class="text-muted">@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</small>
+                    </div>
+                    <div class="d-flex flex-column gap-2 align-items-end">
+                        @if (item.ReservationId is not null)
+                        {
+                            <a class="btn btn-sm btn-outline-primary" asp-controller="Reservations" asp-action="Details" asp-route-id="@item.ReservationId">Xem đơn</a>
+                        }
+                        @if (!item.IsRead)
+                        {
+                            <form method="post" asp-action="MarkRead" asp-route-id="@item.Id">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Đã đọc</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

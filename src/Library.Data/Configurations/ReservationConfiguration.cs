@@ -1,4 +1,4 @@
-using Library.Data.Entities;
+﻿using Library.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -14,6 +14,7 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
         builder.Property(x => x.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
         builder.Property(x => x.CorrelationId).HasMaxLength(100);
         builder.Property(x => x.RejectReason).HasMaxLength(500);
+        builder.Property(x => x.RenewCount).HasDefaultValue(0).IsRequired();
 
         builder.HasOne(x => x.User)
             .WithMany(x => x.Reservations)
@@ -25,6 +26,11 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
             .HasForeignKey(x => x.BookId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        builder.HasOne(x => x.Branch)
+            .WithMany(x => x.Reservations)
+            .HasForeignKey(x => x.BranchId)
+            .OnDelete(DeleteBehavior.SetNull);
+
         builder.HasOne(x => x.BookCopy)
             .WithMany(x => x.Reservations)
             .HasForeignKey(x => x.BookCopyId)
@@ -34,7 +40,7 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
         builder.HasIndex(x => x.Status);
         builder.HasIndex(x => new { x.UserId, x.BookId })
             .HasDatabaseName("UX_Reservations_UserId_BookId_Active")
-            .HasFilter("\"Status\" IN ('Pending', 'Reserved', 'Borrowed')")
+            .HasFilter("\"Status\" IN ('Pending', 'Reserved', 'Borrowed', 'Waitlisted')")
             .IsUnique();
     }
 }

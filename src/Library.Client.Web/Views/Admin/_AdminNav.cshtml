@@ -1,0 +1,10 @@
+@{
+    var current = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<ul class="nav nav-tabs admin-tabs mb-4">
+    <li class="nav-item"><a class="nav-link @(current == "Index" ? "active" : null)" asp-action="Index">Tổng quan</a></li>
+    <li class="nav-item"><a class="nav-link @(current == "Books" ? "active" : null)" asp-action="Books">Đầu sách</a></li>
+    <li class="nav-item"><a class="nav-link @(current == "Inventory" ? "active" : null)" asp-action="Inventory">Kho &amp; kệ sách</a></li>
+    <li class="nav-item"><a class="nav-link @(current == "Transfers" ? "active" : null)" asp-action="Transfers">Luân chuyển</a></li>
+    <li class="nav-item"><a class="nav-link @(current == "Branches" ? "active" : null)" asp-action="Branches">Chi nhánh</a></li>
+</ul>

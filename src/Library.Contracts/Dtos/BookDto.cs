@@ -1,4 +1,4 @@
-namespace Library.Contracts.Dtos;
+﻿namespace Library.Contracts.Dtos;
 
 public class BookDto
 {
@@ -12,6 +12,9 @@ public class BookDto
     public string? PreviewPdfUrl { get; set; }
     public int PreviewPageCount { get; set; }
     public string? ShelfName { get; set; }
+    public string? Publisher { get; set; }
+    public int? PublishYear { get; set; }
     public int TotalCopies { get; set; }
     public int AvailableCopies { get; set; }
+    public bool IsArchived { get; set; }
 }

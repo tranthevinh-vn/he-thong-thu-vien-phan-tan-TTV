@@ -1,16 +1,16 @@
 @model Library.Client.Web.Models.ReservationDetailsViewModel
+@using Library.Contracts.Enums
 @{
     ViewData["Title"] = "Chi tiết đơn đặt mượn";
     var reservation = Model.Reservation;
     var canManage = User.IsLibrarian();
     var isOwner = reservation.UserId == User.GetUserId();
     var now = DateTime.UtcNow;
-    var isOverdue = reservation.Status == Library.Contracts.Enums.ReservationStatus.Borrowed
+    var isOverdue = reservation.Status == ReservationStatus.Borrowed
         && reservation.DueDate is not null
         && reservation.DueDate.Value < now;
-    var canCancel = isOwner && reservation.Status is Library.Contracts.Enums.ReservationStatus.Pending
-        or Library.Contracts.Enums.ReservationStatus.Reserved;
-    var cancelConfirm = reservation.Status == Library.Contracts.Enums.ReservationStatus.Reserved
+    var canCancel = isOwner && reservation.Status is ReservationStatus.Pending or ReservationStatus.Reserved or ReservationStatus.Waitlisted;
+    var cancelConfirm = reservation.Status == ReservationStatus.Reserved
         ? "Bạn có chắc muốn hủy đơn giữ sách này? Bản sách sẽ được giải phóng cho bạn đọc khác."
         : "Bạn có chắc muốn hủy đơn đặt mượn này?";
     var auditLabels = new Dictionary<string, string>
@@ -21,7 +21,10 @@
         ["reservation.borrowed"] = "Xác nhận mượn",
         ["reservation.returned"] = "Trả sách",
         ["reservation.cancelled"] = "Hủy đơn",
-        ["reservation.expired"] = "Hết hạn giữ sách"
+        ["reservation.expired"] = "Hết hạn giữ sách",
+        ["reservation.waitlisted"] = "Vào hàng chờ",
+        ["reservation.waitlist-offered"] = "Đến lượt nhận sách",
+        ["reservation.renewed"] = "Gia hạn"
     };
 }
 
@@ -58,8 +61,17 @@
             </dd>
         }
 
+        <dt class="col-sm-3">Chi nhánh</dt>
+        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(reservation.BranchName) ? "Bất kỳ" : reservation.BranchName)</dd>
+
         <dt class="col-sm-3">Trạng thái</dt>
         <dd class="col-sm-9"><span class="badge @reservation.Status.ToBadgeClass()" data-status-badge>@reservation.Status.ToLabel()</span></dd>
+
+        @if (reservation.WaitlistPosition is not null)
+        {
+            <dt class="col-sm-3">Vị trí hàng chờ</dt>
+            <dd class="col-sm-9">#@reservation.WaitlistPosition</dd>
+        }
 
         <dt class="col-sm-3">Ngày tạo</dt>
         <dd class="col-sm-9">@reservation.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</dd>
@@ -80,7 +92,7 @@
                 @reservation.DueDate.Value.ToLocalTime().ToString("dd/MM/yyyy")
                 @if (isOverdue)
                 {
-                    <span class="badge text-bg-danger ms-2">Quá hạn</span>
+                    <span class="badge text-bg-danger ms-1">Quá hạn</span>
                 }
             </dd>
         }
@@ -91,79 +103,72 @@
             <dd class="col-sm-9">@reservation.ReturnedAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</dd>
         }
 
-        <dt class="col-sm-3">Lý do từ chối</dt>
-        <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(reservation.RejectReason) ? "-" : reservation.RejectReason)</dd>
+        @if (!string.IsNullOrWhiteSpace(reservation.RejectReason))
+        {
+            <dt class="col-sm-3">Lý do</dt>
+            <dd class="col-sm-9">@reservation.RejectReason</dd>
+        }
+
+        @if (reservation.RenewCount > 0)
+        {
+            <dt class="col-sm-3">Gia hạn</dt>
+            <dd class="col-sm-9">@reservation.RenewCount lần @(reservation.RenewedAt is null ? "" : $"· {reservation.RenewedAt.Value.ToLocalTime():dd/MM/yyyy}")</dd>
+        }
     </dl>
 
-    @if (canCancel)
-    {
-        <form method="post" asp-action="Cancel" asp-route-id="@reservation.Id" class="d-inline"
-              data-confirm="@cancelConfirm" data-submit-once>
-            <button type="submit" class="btn btn-outline-danger">Hủy đơn</button>
-        </form>
-    }
-
-    @if (isOverdue)
-    {
-        <div class="alert alert-warning mt-3 mb-0">Sách đã quá hạn trả. Vui lòng liên hệ thủ thư để trả sách.</div>
-    }
-
-    @if (canManage && reservation.Status == Library.Contracts.Enums.ReservationStatus.Reserved)
-    {
-        <form method="post" asp-action="Borrow" asp-route-id="@reservation.Id" class="d-inline"
-              data-confirm="Xác nhận bạn đọc đã nhận sách và chuyển đơn sang trạng thái đang mượn?" data-submit-once>
-            <button type="submit" class="btn btn-success">Xác nhận mượn</button>
-        </form>
-    }
-    else if (canManage && reservation.Status == Library.Contracts.Enums.ReservationStatus.Borrowed)
-    {
-        <form method="post" asp-action="Return" asp-route-id="@reservation.Id" class="d-inline"
-              data-confirm="Xác nhận bạn đọc đã trả sách?" data-submit-once>
-            <button type="submit" class="btn btn-warning">Trả sách</button>
-        </form>
-    }
-    else if (reservation.Status == Library.Contracts.Enums.ReservationStatus.Pending && !isOwner)
-    {
-        <div class="alert alert-info">Đơn đang chờ worker xử lý.</div>
-    }
-
-    <a class="btn btn-outline-secondary ms-2" asp-action="Index">Quay lại danh sách</a>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        @if (canCancel)
+        {
+            <form method="post" asp-action="Cancel" asp-route-id="@reservation.Id" onsubmit="return confirm('@cancelConfirm');">
+                <button type="submit" class="btn btn-outline-danger">Hủy đơn</button>
+            </form>
+        }
+        @if (isOwner && Model.CanRenew)
+        {
+            <form method="post" asp-action="Renew" asp-route-id="@reservation.Id" data-submit-once>
+                <button type="submit" class="btn btn-outline-primary">Gia hạn thêm 14 ngày</button>
+            </form>
+        }
+        @if (canManage && reservation.Status == ReservationStatus.Reserved)
+        {
+            <form method="post" asp-action="Borrow" asp-route-id="@reservation.Id" data-submit-once>
+                <button type="submit" class="btn btn-primary">Xác nhận mượn</button>
+            </form>
+        }
+        @if (canManage && reservation.Status == ReservationStatus.Borrowed)
+        {
+            <form method="post" asp-action="Return" asp-route-id="@reservation.Id" data-submit-once>
+                <button type="submit" class="btn btn-success">Ghi nhận trả sách</button>
+            </form>
+        }
+    </div>
 
     @if (canManage)
     {
-        <section class="mt-4">
-            <h2 class="h5">Lịch sử xử lý</h2>
-            @if (Model.AuditLogs.Count == 0)
-            {
-                <p class="text-muted mb-0">Chưa có bản ghi audit cho đơn này.</p>
-            }
-            else
-            {
-                <div class="table-responsive">
-                    <table class="table table-sm align-middle">
-                        <caption class="visually-hidden">Lịch sử xử lý đơn đặt mượn</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Thời điểm</th>
-                                <th scope="col">Sự kiện</th>
-                                <th scope="col">Trạng thái</th>
-                                <th scope="col">Correlation</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+        <h2 class="h5">Lịch sử xử lý</h2>
+        @if (Model.AuditLogs.Count == 0)
+        {
+            <p class="text-muted">Chưa có lịch sử xử lý.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                    <thead>
+                        <tr><th scope="col">Thời gian</th><th scope="col">Hành động</th><th scope="col">Diễn giải</th></tr>
+                    </thead>
+                    <tbody>
                         @foreach (var log in Model.AuditLogs)
                         {
                             <tr>
                                 <td>@log.Timestamp.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</td>
-                                <td>@(auditLabels.ContainsKey(log.Event) ? auditLabels[log.Event] : log.Event)</td>
+                                <td>@(auditLabels.TryGetValue(log.Event, out var label) ? label : log.Event)</td>
                                 <td>@log.Status</td>
-                                <td><code>@log.CorrelationId</code></td>
                             </tr>
                         }
-                        </tbody>
-                    </table>
-                </div>
-            }
-        </section>
+                    </tbody>
+                </table>
+            </div>
+        }
     }
 </div>

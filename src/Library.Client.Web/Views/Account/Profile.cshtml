@@ -1,0 +1,83 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+            <div>
+                <h1 class="mb-1">Hồ sơ cá nhân</h1>
+                <p class="text-muted mb-0">Quản lý thông tin liên hệ và mật khẩu đăng nhập.</p>
+            </div>
+            <a class="btn btn-outline-secondary" asp-controller="Reservations" asp-action="Index">Đơn đặt mượn của tôi</a>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 mb-3">Thông tin tài khoản</h2>
+                        <dl class="row small mb-4">
+                            <dt class="col-sm-4">Email</dt>
+                            <dd class="col-sm-8">@Model.User.Email</dd>
+                            <dt class="col-sm-4">Vai trò</dt>
+                            <dd class="col-sm-8">@(string.Equals(Model.User.Role, "Librarian", StringComparison.OrdinalIgnoreCase) ? "Thủ thư" : "Bạn đọc")</dd>
+                            <dt class="col-sm-4">Ngày tham gia</dt>
+                            <dd class="col-sm-8">@Model.User.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</dd>
+                        </dl>
+
+                        <form method="post" asp-action="UpdateProfile" data-submit-once novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" asp-for="Name">Họ và tên</label>
+                                <input class="form-control" asp-for="Name" autocomplete="name" required />
+                                <span class="text-danger small" asp-validation-for="Name"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" asp-for="Phone">Số điện thoại</label>
+                                <input class="form-control" asp-for="Phone" type="tel" autocomplete="tel" />
+                                <span class="text-danger small" asp-validation-for="Phone"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" asp-for="Address">Địa chỉ</label>
+                                <input class="form-control" asp-for="Address" autocomplete="street-address" />
+                                <span class="text-danger small" asp-validation-for="Address"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 mb-3">Đổi mật khẩu</h2>
+                        <form method="post" asp-action="ChangePassword" data-submit-once novalidate>
+                            <div class="mb-3">
+                                <label class="form-label" for="CurrentPassword">Mật khẩu hiện tại</label>
+                                <input class="form-control" id="CurrentPassword" name="CurrentPassword" type="password" autocomplete="current-password" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="NewPassword">Mật khẩu mới</label>
+                                <input class="form-control" id="NewPassword" name="NewPassword" type="password" autocomplete="new-password" required />
+                                <div class="form-text">Tối thiểu 8 ký tự, gồm cả chữ và số.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="ConfirmPassword">Nhập lại mật khẩu mới</label>
+                                <input class="form-control" id="ConfirmPassword" name="ConfirmPassword" type="password" autocomplete="new-password" required />
+                            </div>
+                            <button type="submit" class="btn btn-outline-primary">Đổi mật khẩu</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

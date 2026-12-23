@@ -22,8 +22,7 @@ public static class MockLibraryData
                 Category = "Văn học",
                 ShelfLocation = "Văn học Việt Nam",
                 TotalCopies = 3,
-                AvailableCopies = 3,
-                BorrowCount = 0
+                AvailableCopies = 3
             },
             new()
             {
@@ -35,8 +34,7 @@ public static class MockLibraryData
                 Category = "Văn học",
                 ShelfLocation = "Văn học Việt Nam",
                 TotalCopies = 3,
-                AvailableCopies = 3,
-                BorrowCount = 0
+                AvailableCopies = 3
             },
             new()
             {
@@ -48,8 +46,7 @@ public static class MockLibraryData
                 Category = "Văn học",
                 ShelfLocation = "Văn học Việt Nam",
                 TotalCopies = 3,
-                AvailableCopies = 3,
-                BorrowCount = 0
+                AvailableCopies = 3
             },
             new()
             {
@@ -61,8 +58,7 @@ public static class MockLibraryData
                 Category = "Lịch sử",
                 ShelfLocation = "Tủ sách Bác Hồ",
                 TotalCopies = 3,
-                AvailableCopies = 3,
-                BorrowCount = 0
+                AvailableCopies = 3
             },
             new()
             {
@@ -74,8 +70,7 @@ public static class MockLibraryData
                 Category = "Khoa học tự nhiên",
                 ShelfLocation = "Khoa học tự nhiên",
                 TotalCopies = 3,
-                AvailableCopies = 3,
-                BorrowCount = 0
+                AvailableCopies = 3
             },
             new()
             {
@@ -87,8 +82,7 @@ public static class MockLibraryData
                 Category = "Kỹ năng sống",
                 ShelfLocation = "Kỹ năng sống",
                 TotalCopies = 3,
-                AvailableCopies = 3,
-                BorrowCount = 0
+                AvailableCopies = 3
             },
             new()
             {
@@ -100,8 +94,7 @@ public static class MockLibraryData
                 Category = "Công nghệ thông tin",
                 ShelfLocation = "STEM & Sáng tạo",
                 TotalCopies = 3,
-                AvailableCopies = 3,
-                BorrowCount = 0
+                AvailableCopies = 3
             },
             new()
             {
@@ -113,8 +106,7 @@ public static class MockLibraryData
                 Category = "Danh nhân",
                 ShelfLocation = "Danh nhân thế giới",
                 TotalCopies = 3,
-                AvailableCopies = 3,
-                BorrowCount = 0
+                AvailableCopies = 3
             }
         };
 

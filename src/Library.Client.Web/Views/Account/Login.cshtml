@@ -1,71 +1,69 @@
-@model List<Library.Contracts.Dtos.UserDto>
+@model LoginViewModel
 @{
     ViewData["Title"] = "Đăng nhập";
-    var returnUrl = ViewData["ReturnUrl"] as string;
-    var readers = Model.Where(u => !string.Equals(u.Role, "Librarian", StringComparison.OrdinalIgnoreCase)).ToList();
-    var librarians = Model.Where(u => string.Equals(u.Role, "Librarian", StringComparison.OrdinalIgnoreCase)).ToList();
 }
 
 <div class="row justify-content-center">
-    <div class="col-lg-8">
-        <h1 class="h3 mb-2">Đăng nhập thư viện</h1>
-        <p class="text-muted">Chọn tài khoản demo để tiếp tục. Hệ thống chưa dùng mật khẩu ở giai đoạn này.</p>
+    <div class="col-lg-9 col-xl-8">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-md-7">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h1 class="h3 mb-2">Đăng nhập thư viện</h1>
+                        <p class="text-muted mb-4">Dùng email và mật khẩu để truy cập tài khoản của bạn.</p>
 
-        @if (Model.Count == 0)
-        {
-            <div class="alert alert-warning">Chưa tải được danh sách tài khoản từ API. Kiểm tra kết nối dịch vụ.</div>
-        }
-        else
-        {
-            <form method="post" asp-action="Login" data-submit-once>
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                        <form method="post" asp-action="Login" data-submit-once novalidate>
+                            <input type="hidden" asp-for="ReturnUrl" />
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
 
-                <fieldset class="border-0 p-0 m-0 mt-4">
-                    <legend class="h6 text-uppercase text-muted">Bạn đọc</legend>
-                    <div class="row g-2">
-                        @foreach (var user in readers)
-                        {
-                            <div class="col-md-6">
-                                <label class="card h-100 border-0 shadow-sm account-option">
-                                    <span class="card-body d-flex gap-3 align-items-center">
-                                        <input class="form-check-input mt-0" type="radio" name="userId" value="@user.Id" required />
-                                        <span>
-                                            <strong class="d-block">@user.Name</strong>
-                                            <small class="text-muted">@user.Email</small>
-                                        </span>
-                                    </span>
-                                </label>
+                            <div class="mb-3">
+                                <label class="form-label" asp-for="Email">Email</label>
+                                <input class="form-control" asp-for="Email" type="email" autocomplete="username" placeholder="ban@example.com" required autofocus />
+                                <span class="text-danger small" asp-validation-for="Email"></span>
                             </div>
-                        }
+
+                            <div class="mb-3">
+                                <label class="form-label" asp-for="Password">Mật khẩu</label>
+                                <input class="form-control" asp-for="Password" type="password" autocomplete="current-password" required />
+                                <span class="text-danger small" asp-validation-for="Password"></span>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" asp-for="RememberMe" />
+                                <label class="form-check-label" asp-for="RememberMe">Ghi nhớ đăng nhập</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+                        </form>
+
+                        <p class="text-center text-muted mt-3 mb-0">
+                            Chưa có tài khoản?
+                            <a asp-action="Register">Đăng ký ngay</a>
+                        </p>
                     </div>
-                </fieldset>
+                </div>
+            </div>
 
-                @if (librarians.Count > 0)
-                {
-                    <fieldset class="border-0 p-0 m-0 mt-4">
-                        <legend class="h6 text-uppercase text-muted">Thủ thư</legend>
-                        <div class="row g-2">
-                            @foreach (var user in librarians)
-                            {
-                                <div class="col-md-6">
-                                    <label class="card h-100 border-0 shadow-sm account-option">
-                                        <span class="card-body d-flex gap-3 align-items-center">
-                                            <input class="form-check-input mt-0" type="radio" name="userId" value="@user.Id" required />
-                                            <span>
-                                                <strong class="d-block">@user.Name</strong>
-                                                <small class="text-muted">@user.Email</small>
-                                            </span>
-                                        </span>
-                                    </label>
-                                </div>
-                            }
+            <div class="col-md-5">
+                <div class="card border-0 bg-light h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h6 text-uppercase text-muted mb-3">Tài khoản demo</h2>
+                        <p class="small text-muted">Dùng một trong các tài khoản sau để đăng nhập thử:</p>
+                        <ul class="list-unstyled small mb-3">
+                            <li class="mb-2"><strong>Bạn đọc:</strong><br /><code>an@example.com</code></li>
+                            <li class="mb-2"><strong>Bạn đọc:</strong><br /><code>binh@example.com</code></li>
+                            <li class="mb-2"><strong>Thủ thư:</strong><br /><code>admin@example.com</code></li>
+                        </ul>
+                        <div class="alert alert-info small mb-0" role="note">
+                            Mật khẩu demo cho tất cả tài khoản: <code>ThuVien@123</code>
                         </div>
-                    </fieldset>
-                }
-
-                <button type="submit" class="btn btn-primary mt-4">Đăng nhập</button>
-            </form>
-        }
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

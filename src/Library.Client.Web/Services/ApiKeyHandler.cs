@@ -24,10 +24,17 @@ public sealed class ApiKeyHandler : DelegatingHandler
             request.Headers.TryAddWithoutValidation(ApiKeyHeader, apiKey);
         }
 
-        var userId = _httpContextAccessor.HttpContext?.User.GetUserId();
+        var httpContext = _httpContextAccessor.HttpContext;
+        var userId = httpContext?.User.GetUserId();
         if (userId is not null)
         {
             request.Headers.TryAddWithoutValidation(UserHeader, userId.Value.ToString());
+        }
+
+        var clientIp = httpContext?.Connection.RemoteIpAddress?.ToString();
+        if (!string.IsNullOrWhiteSpace(clientIp) && !request.Headers.Contains("X-Forwarded-For"))
+        {
+            request.Headers.TryAddWithoutValidation("X-Forwarded-For", clientIp);
         }
 
         return base.SendAsync(request, cancellationToken);

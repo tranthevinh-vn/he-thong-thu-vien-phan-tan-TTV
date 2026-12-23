@@ -88,6 +88,9 @@ namespace Library.Data.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Isbn")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -140,6 +143,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/chi-pheo.jpg",
                             CoverTheme = "architecture",
                             Description = "Tập truyện ngắn tiêu biểu của Nam Cao về người nông dân bị tha hóa trong xã hội cũ, nổi bật với bi kịch Chí Phèo và khát vọng làm người lương thiện.",
+                            IsArchived = false,
                             Isbn = "9786049761249",
                             PageCount = 326,
                             PreviewPageCount = 5,
@@ -157,6 +161,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/de-men-phieu-luu-ky.jpg",
                             CoverTheme = "economy",
                             Description = "Truyện đồng thoại kinh điển của Tô Hoài kể về hành trình phiêu lưu của Dế Mèn qua thế giới loài vật, gửi gắm bài học về lòng nhân ái và lý tưởng sống.",
+                            IsArchived = false,
                             Isbn = "9786042030540",
                             PageCount = 192,
                             PreviewPageCount = 5,
@@ -174,6 +179,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/truyen-kieu.jpg",
                             CoverTheme = "architecture",
                             Description = "Kiệt tác thơ Nôm của Nguyễn Du xoay quanh cuộc đời Thúy Kiều, phản ánh thân phận con người và khát vọng công lý, tình yêu, tự do.",
+                            IsArchived = false,
                             Isbn = "9780394483993",
                             PageCount = 166,
                             PreviewPageCount = 5,
@@ -191,6 +197,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/toi-thay-hoa-vang-tren-co-xanh.jpg",
                             CoverTheme = "economy",
                             Description = "Tiểu thuyết tuổi thơ của Nguyễn Nhật Ánh về làng quê nghèo, tình anh em và những rung động đầu đời trong trẻo.",
+                            IsArchived = false,
                             Isbn = "9786041158023",
                             PageCount = 376,
                             PreviewPageCount = 5,
@@ -208,6 +215,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/mat-biec.jpg",
                             CoverTheme = "architecture",
                             Description = "Tiểu thuyết Nguyễn Nhật Ánh về mối tình đơn phương của Ngạn dành cho Hà Lan, gắn với một làng quê và tuổi trẻ nhiều tiếc nuối.",
+                            IsArchived = false,
                             Isbn = "9786041005143",
                             PageCount = 234,
                             PreviewPageCount = 5,
@@ -225,6 +233,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/cho-toi-xin-mot-ve-di-tuoi-tho.jpg",
                             CoverTheme = "economy",
                             Description = "Tác phẩm Nguyễn Nhật Ánh kể về nhóm bạn nhỏ mong lớn lên, rồi khi lớn lại muốn trở về tuổi thơ hồn nhiên.",
+                            IsArchived = false,
                             Isbn = "9780715649824",
                             PreviewPageCount = 5,
                             PreviewPdfUrl = "/previews/cho-toi-xin-mot-ve-di-tuoi-tho.pdf",
@@ -241,6 +250,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/ho-chi-minh-a-life.jpg",
                             CoverTheme = "architecture",
                             Description = "Tiểu sử của William J. Duiker về Chủ tịch Hồ Chí Minh, dựa trên nhiều nguồn tư liệu quốc tế, từ tuổi thơ đến vai trò lãnh đạo cách mạng Việt Nam.",
+                            IsArchived = false,
                             Isbn = "9780786887019",
                             PageCount = 695,
                             PreviewPageCount = 5,
@@ -258,6 +268,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/ho-chi-minh-a-biography.jpg",
                             CoverTheme = "economy",
                             Description = "Nghiên cứu tiểu sử của Pierre Brocheux, khắc họa Hồ Chí Minh trong bối cảnh lịch sử Việt Nam và phong trào cộng sản quốc tế thế kỷ XX.",
+                            IsArchived = false,
                             Isbn = "9780521850629",
                             PageCount = 288,
                             PreviewPageCount = 5,
@@ -275,6 +286,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/prison-diary.jpg",
                             CoverTheme = "architecture",
                             Description = "Tập thơ Nhật ký trong tù của Hồ Chí Minh, được sáng tác trong thời gian bị giam giữ tại Trung Quốc, thể hiện tinh thần kiên cường và tình yêu thiên nhiên.",
+                            IsArchived = false,
                             Isbn = "9780552671651",
                             PageCount = 103,
                             PreviewPageCount = 5,
@@ -292,6 +304,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/ho-chi-minh-missing-years.jpg",
                             CoverTheme = "economy",
                             Description = "Công trình của Sophie Quinn-Judge tập trung vào giai đoạn 1919–1941, góp phần làm rõ những năm ít được biết đến trong cuộc đời Hồ Chí Minh.",
+                            IsArchived = false,
                             Isbn = "9781850656586",
                             PageCount = 356,
                             PreviewPageCount = 5,
@@ -309,6 +322,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/a-brief-history-of-time.jpg",
                             CoverTheme = "science",
                             Description = "Tác phẩm phổ biến khoa học của Stephen Hawking về vũ trụ học, hố đen, thời gian và nguồn gốc vũ trụ.",
+                            IsArchived = false,
                             Isbn = "9780553173253",
                             PageCount = 198,
                             PreviewPageCount = 5,
@@ -326,6 +340,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/on-the-origin-of-species.jpg",
                             CoverTheme = "science",
                             Description = "Tác phẩm nền tảng của Charles Darwin trình bày thuyết chọn lọc tự nhiên và cách các loài tiến hóa qua thời gian.",
+                            IsArchived = false,
                             Isbn = "9780486450063",
                             PageCount = 384,
                             PreviewPageCount = 5,
@@ -343,6 +358,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/a-short-history-of-nearly-everything.jpg",
                             CoverTheme = "science",
                             Description = "Bill Bryson dẫn người đọc qua những câu hỏi lớn của khoa học, từ Vụ nổ lớn đến sự sống, bằng lối kể chuyện dí dỏm, dễ hiểu.",
+                            IsArchived = false,
                             Isbn = "9780767908184",
                             PageCount = 544,
                             PreviewPageCount = 5,
@@ -360,6 +376,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/cosmos.jpg",
                             CoverTheme = "science",
                             Description = "Cuốn sách của Carl Sagan đưa độc giả khám phá vũ trụ, sự sống và vị trí của con người trong dòng chảy tiến hóa tri thức.",
+                            IsArchived = false,
                             Isbn = "9780394502946",
                             PageCount = 365,
                             PreviewPageCount = 5,
@@ -377,6 +394,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/how-to-win-friends.jpg",
                             CoverTheme = "economy",
                             Description = "Sách kỹ năng kinh điển của Dale Carnegie về giao tiếp, ứng xử, xây dựng quan hệ và ảnh hưởng tích cực đến người khác.",
+                            IsArchived = false,
                             Isbn = "9780762462018",
                             PageCount = 288,
                             PreviewPageCount = 5,
@@ -394,6 +412,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/7-habits-teens.jpg",
                             CoverTheme = "economy",
                             Description = "Sean Covey chuyển hóa 7 thói quen thành đạt thành lời khuyên gần gũi cho tuổi teen về học tập, quan hệ và định hướng tương lai.",
+                            IsArchived = false,
                             Isbn = "9780684856094",
                             PageCount = 268,
                             PreviewPageCount = 5,
@@ -411,6 +430,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/rich-dad-poor-dad.jpg",
                             CoverTheme = "economy",
                             Description = "Robert Kiyosaki kể câu chuyện hai người cha với hai cách nhìn về tiền bạc, nhấn mạnh giáo dục tài chính và tư duy đầu tư.",
+                            IsArchived = false,
                             Isbn = "9781612680194",
                             PageCount = 336,
                             PreviewPageCount = 5,
@@ -428,6 +448,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/atomic-habits.jpg",
                             CoverTheme = "economy",
                             Description = "James Clear trình bày phương pháp xây dựng thói quen tốt và loại bỏ thói quen xấu bằng những thay đổi nhỏ, có hệ thống.",
+                            IsArchived = false,
                             Isbn = "9780735211292",
                             PageCount = 320,
                             PreviewPageCount = 5,
@@ -445,6 +466,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/clean-code.jpg",
                             CoverTheme = "tech",
                             Description = "Robert C. Martin chia sẻ nguyên tắc viết mã nguồn dễ đọc, dễ bảo trì, kèm nhiều ví dụ refactoring thực tế.",
+                            IsArchived = false,
                             Isbn = "9780132350884",
                             PageCount = 464,
                             PreviewPageCount = 5,
@@ -462,6 +484,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/the-pragmatic-programmer.jpg",
                             CoverTheme = "architecture",
                             Description = "Andrew Hunt và David Thomas đúc kết thói quen, nguyên lý và công cụ giúp lập trình viên làm việc chuyên nghiệp, thích ứng nhanh.",
+                            IsArchived = false,
                             Isbn = "9780135957059",
                             PageCount = 352,
                             PreviewPageCount = 5,
@@ -479,6 +502,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/design-patterns.jpg",
                             CoverTheme = "data",
                             Description = "Nhóm GoF giới thiệu 23 mẫu thiết kế hướng đối tượng kinh điển, cách áp dụng và đánh đổi khi xây dựng phần mềm.",
+                            IsArchived = false,
                             Isbn = "9780201633610",
                             PageCount = 395,
                             PreviewPageCount = 5,
@@ -496,6 +520,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/introduction-to-algorithms.jpg",
                             CoverTheme = "ai",
                             Description = "Giáo trình thuật toán toàn diện của CLRS, trình bày nền tảng lý thuyết và nhiều thuật toán quan trọng kèm phân tích độ phức tạp.",
+                            IsArchived = false,
                             Isbn = "9780262033848",
                             PageCount = 1312,
                             PreviewPageCount = 5,
@@ -513,6 +538,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/the-phoenix-project.jpg",
                             CoverTheme = "network",
                             Description = "Gene Kim và cộng sự kể câu chuyện về một doanh nghiệp đang gặp khủng hoảng IT, qua đó minh họa DevOps, Lean và quản trị luồng công việc.",
+                            IsArchived = false,
                             Isbn = "9781942788300",
                             PageCount = 432,
                             PreviewPageCount = 5,
@@ -530,6 +556,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/the-story-of-art.jpg",
                             CoverTheme = "architecture",
                             Description = "Tác phẩm kinh điển của E. H. Gombrich về lịch sử nghệ thuật thế giới, từ tranh hang động đến nghệ thuật hiện đại.",
+                            IsArchived = false,
                             Isbn = "9780714832470",
                             PageCount = 688,
                             PreviewPageCount = 5,
@@ -547,6 +574,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/color-and-light.jpg",
                             CoverTheme = "ai",
                             Description = "James Gurney hướng dẫn họa sĩ quan sát và sử dụng màu sắc, ánh sáng trong vẽ tranh thực tế và minh họa.",
+                            IsArchived = false,
                             Isbn = "9780740797712",
                             PageCount = 224,
                             PreviewPageCount = 5,
@@ -564,6 +592,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/ways-of-seeing.jpg",
                             CoverTheme = "architecture",
                             Description = "John Berger phân tích cách con người nhìn và cảm nhận hình ảnh, mối quan hệ giữa nghệ thuật, quảng cáo và quyền lực.",
+                            IsArchived = false,
                             Isbn = "9780140135152",
                             PageCount = 176,
                             PreviewPageCount = 5,
@@ -581,6 +610,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/steve-jobs.jpg",
                             CoverTheme = "tech",
                             Description = "Tiểu sử Steve Jobs của Walter Isaacson dựa trên nhiều cuộc phỏng vấn, tái hiện con người và di sản của nhà đồng sáng lập Apple.",
+                            IsArchived = false,
                             Isbn = "9781451648539",
                             PageCount = 656,
                             PreviewPageCount = 5,
@@ -598,6 +628,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/einstein.jpg",
                             CoverTheme = "science",
                             Description = "Walter Isaacson kể về cuộc đời Albert Einstein, từ những năm thiên tài vật lý đến vai trò công dân và nhà hoạt động hòa bình.",
+                            IsArchived = false,
                             Isbn = "9780743264730",
                             PageCount = 675,
                             PreviewPageCount = 5,
@@ -615,6 +646,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/leonardo-da-vinci.jpg",
                             CoverTheme = "architecture",
                             Description = "Tiểu sử của Walter Isaacson về Leonardo da Vinci, người nghệ sĩ – nhà phát minh – nhà khoa học với trí tò mò bất tận.",
+                            IsArchived = false,
                             Isbn = "9781501139154",
                             PageCount = 599,
                             PreviewPageCount = 5,
@@ -632,6 +664,7 @@ namespace Library.Data.Migrations
                             CoverImageUrl = "/images/covers/marie-curie.jpg",
                             CoverTheme = "science",
                             Description = "Tiểu sử của Susan Quinn về Marie Curie, nhà khoa học tiên phong với hai giải Nobel và cuộc đời nghiên cứu phóng xạ đầy thử thách.",
+                            IsArchived = false,
                             Isbn = "9780201887945",
                             PageCount = 509,
                             PreviewPageCount = 5,
@@ -652,6 +685,12 @@ namespace Library.Data.Migrations
                     b.Property<Guid>("BookId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("BranchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -667,6 +706,8 @@ namespace Library.Data.Migrations
 
                     b.HasIndex("BookId", "Status");
 
+                    b.HasIndex("BranchId", "Status");
+
                     b.ToTable("BookCopies", (string)null);
 
                     b.HasData(
@@ -674,542 +715,819 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000100000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222201"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000100000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222201"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000100000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222201"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000200000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222202"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000200000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222202"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000200000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222202"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000300000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222203"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000300000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222203"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000300000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222203"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000400000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222204"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000400000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222204"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000400000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222204"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000500000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222205"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000500000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222205"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000500000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222205"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000600000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222206"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000600000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222206"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000600000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222206"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000700000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222207"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000700000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222207"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000700000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222207"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000800000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222208"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000800000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222208"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000800000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222208"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000900000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222209"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000900000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222209"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000900000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222209"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001000000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222210"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001000000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222210"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001000000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222210"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001100000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222211"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001100000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222211"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001100000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222211"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001200000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222212"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001200000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222212"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001200000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222212"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001300000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222213"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001300000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222213"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001300000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222213"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001400000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222214"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001400000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222214"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001400000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222214"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001500000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222215"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001500000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222215"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001500000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222215"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001600000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222216"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001600000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222216"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001600000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222216"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001700000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222217"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001700000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222217"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001700000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222217"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001800000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222218"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001800000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222218"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001800000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222218"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001900000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222219"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001900000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222219"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001900000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222219"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002000000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222220"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002000000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222220"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002000000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222220"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002100000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222221"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002100000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222221"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002100000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222221"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002200000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222222"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002200000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222222"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002200000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222222"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002300000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222223"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002300000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222223"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002300000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222223"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002400000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222224"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002400000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222224"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002400000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222224"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002500000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222225"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002500000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222225"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002500000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222225"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002600000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222226"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002600000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222226"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002600000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222226"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002700000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222227"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002700000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222227"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002700000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222227"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002800000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222228"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002800000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222228"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002800000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222228"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002900000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222229"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002900000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222229"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002900000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222229"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-003000000001"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222230"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-003000000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222230"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-003000000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222230"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
                             Status = "Available"
                         });
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.Branch", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("Branches", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("55555555-5555-5555-5555-555555555501"),
+                            Address = "Số 1 Đại Cồ Việt, Hà Nội",
+                            Code = "TT",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Name = "Chi nhánh Trung tâm",
+                            Phone = "024 3869 1234"
+                        });
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.Notification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTime?>("ReadAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("ReservationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReservationId", "Type");
+
+                    b.HasIndex("UserId", "IsRead", "CreatedAt");
+
+                    b.ToTable("Notifications", (string)null);
                 });
 
             modelBuilder.Entity("Library.Data.Entities.OutboxMessage", b =>
@@ -1280,6 +1598,9 @@ namespace Library.Data.Migrations
                     b.Property<DateTime?>("BorrowedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid?>("BranchId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("CorrelationId")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -1297,6 +1618,14 @@ namespace Library.Data.Migrations
                     b.Property<string>("RejectReason")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
+
+                    b.Property<int>("RenewCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
+                    b.Property<DateTime?>("RenewedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime?>("ReturnedAt")
                         .HasColumnType("timestamp with time zone");
@@ -1321,6 +1650,8 @@ namespace Library.Data.Migrations
 
                     b.HasIndex("BookId");
 
+                    b.HasIndex("BranchId");
+
                     b.HasIndex("Status");
 
                     b.HasIndex("UserId");
@@ -1328,7 +1659,7 @@ namespace Library.Data.Migrations
                     b.HasIndex("UserId", "BookId")
                         .IsUnique()
                         .HasDatabaseName("UX_Reservations_UserId_BookId_Active")
-                        .HasFilter("\"Status\" IN ('Pending', 'Reserved', 'Borrowed')");
+                        .HasFilter("\"Status\" IN ('Pending', 'Reserved', 'Borrowed', 'Waitlisted')");
 
                     b.ToTable("Reservations", (string)null);
                 });
@@ -1434,11 +1765,74 @@ namespace Library.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Library.Data.Entities.TransferRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BookCopyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("FromBranchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTime?>("ProcessedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("ProcessedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("RequestedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<Guid>("ToBranchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<uint>("xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookCopyId");
+
+                    b.HasIndex("FromBranchId");
+
+                    b.HasIndex("ProcessedByUserId");
+
+                    b.HasIndex("RequestedByUserId");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("ToBranchId");
+
+                    b.ToTable("TransferRequests", (string)null);
+                });
+
             modelBuilder.Entity("Library.Data.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -1458,12 +1852,23 @@ namespace Library.Data.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("PasswordHash")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Phone")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
                     b.Property<string>("Role")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasDefaultValue("Reader");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
@@ -1480,6 +1885,7 @@ namespace Library.Data.Migrations
                             Email = "an@example.com",
                             IsActive = true,
                             Name = "Nguyễn Văn An",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIn8yBMrnqmhz2545bz6WaEFfxRUtwi0+zIxGRE8Pl/ThndN5owNe21KuzXqkARNgw==",
                             Role = "Reader"
                         },
                         new
@@ -1489,6 +1895,7 @@ namespace Library.Data.Migrations
                             Email = "binh@example.com",
                             IsActive = true,
                             Name = "Trần Thị Bình",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIn8yBMrnqmhz2545bz6WaEFfxRUtwi0+zIxGRE8Pl/ThndN5owNe21KuzXqkARNgw==",
                             Role = "Reader"
                         },
                         new
@@ -1498,6 +1905,7 @@ namespace Library.Data.Migrations
                             Email = "cuong@example.com",
                             IsActive = true,
                             Name = "Lê Văn Cường",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIn8yBMrnqmhz2545bz6WaEFfxRUtwi0+zIxGRE8Pl/ThndN5owNe21KuzXqkARNgw==",
                             Role = "Reader"
                         },
                         new
@@ -1507,8 +1915,64 @@ namespace Library.Data.Migrations
                             Email = "admin@example.com",
                             IsActive = true,
                             Name = "Quản trị viên",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIn8yBMrnqmhz2545bz6WaEFfxRUtwi0+zIxGRE8Pl/ThndN5owNe21KuzXqkARNgw==",
                             Role = "Librarian"
                         });
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.WaitlistEntry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BookId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("BranchId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("OfferedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ReservationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<uint>("xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchId");
+
+                    b.HasIndex("ReservationId")
+                        .IsUnique();
+
+                    b.HasIndex("BookId", "Status", "CreatedAt");
+
+                    b.HasIndex("UserId", "BookId", "Status");
+
+                    b.ToTable("WaitlistEntries", (string)null);
                 });
 
             modelBuilder.Entity("Library.Data.Entities.Book", b =>
@@ -1529,7 +1993,25 @@ namespace Library.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Library.Data.Entities.Branch", "Branch")
+                        .WithMany("BookCopies")
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Book");
+
+                    b.Navigation("Branch");
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.Notification", b =>
+                {
+                    b.HasOne("Library.Data.Entities.User", "User")
+                        .WithMany("Notifications")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Library.Data.Entities.Reservation", b =>
@@ -1545,6 +2027,11 @@ namespace Library.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Library.Data.Entities.Branch", "Branch")
+                        .WithMany("Reservations")
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Library.Data.Entities.User", "User")
                         .WithMany("Reservations")
                         .HasForeignKey("UserId")
@@ -1555,6 +2042,84 @@ namespace Library.Data.Migrations
 
                     b.Navigation("BookCopy");
 
+                    b.Navigation("Branch");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.TransferRequest", b =>
+                {
+                    b.HasOne("Library.Data.Entities.BookCopy", "BookCopy")
+                        .WithMany("Transfers")
+                        .HasForeignKey("BookCopyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Library.Data.Entities.Branch", "FromBranch")
+                        .WithMany("TransfersFrom")
+                        .HasForeignKey("FromBranchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Library.Data.Entities.User", "ProcessedByUser")
+                        .WithMany()
+                        .HasForeignKey("ProcessedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Library.Data.Entities.User", "RequestedByUser")
+                        .WithMany()
+                        .HasForeignKey("RequestedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Library.Data.Entities.Branch", "ToBranch")
+                        .WithMany("TransfersTo")
+                        .HasForeignKey("ToBranchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("BookCopy");
+
+                    b.Navigation("FromBranch");
+
+                    b.Navigation("ProcessedByUser");
+
+                    b.Navigation("RequestedByUser");
+
+                    b.Navigation("ToBranch");
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.WaitlistEntry", b =>
+                {
+                    b.HasOne("Library.Data.Entities.Book", "Book")
+                        .WithMany("WaitlistEntries")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Library.Data.Entities.Branch", "Branch")
+                        .WithMany("WaitlistEntries")
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Library.Data.Entities.Reservation", "Reservation")
+                        .WithOne("WaitlistEntry")
+                        .HasForeignKey("Library.Data.Entities.WaitlistEntry", "ReservationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Library.Data.Entities.User", "User")
+                        .WithMany("WaitlistEntries")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Branch");
+
+                    b.Navigation("Reservation");
+
                     b.Navigation("User");
                 });
 
@@ -1563,11 +2128,33 @@ namespace Library.Data.Migrations
                     b.Navigation("Copies");
 
                     b.Navigation("Reservations");
+
+                    b.Navigation("WaitlistEntries");
                 });
 
             modelBuilder.Entity("Library.Data.Entities.BookCopy", b =>
                 {
                     b.Navigation("Reservations");
+
+                    b.Navigation("Transfers");
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.Branch", b =>
+                {
+                    b.Navigation("BookCopies");
+
+                    b.Navigation("Reservations");
+
+                    b.Navigation("TransfersFrom");
+
+                    b.Navigation("TransfersTo");
+
+                    b.Navigation("WaitlistEntries");
+                });
+
+            modelBuilder.Entity("Library.Data.Entities.Reservation", b =>
+                {
+                    b.Navigation("WaitlistEntry");
                 });
 
             modelBuilder.Entity("Library.Data.Entities.Shelf", b =>
@@ -1577,7 +2164,11 @@ namespace Library.Data.Migrations
 
             modelBuilder.Entity("Library.Data.Entities.User", b =>
                 {
+                    b.Navigation("Notifications");
+
                     b.Navigation("Reservations");
+
+                    b.Navigation("WaitlistEntries");
                 });
 #pragma warning restore 612, 618
         }

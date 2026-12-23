@@ -34,7 +34,10 @@ public sealed class LibraryApiFactory : WebApplicationFactory<Program>, IAsyncLi
             {
                 ["ConnectionStrings:Postgres"] = _postgres.GetConnectionString(),
                 ["Database:AutoMigrate"] = "true",
-                ["ApiKey:Value"] = "test-api-key"
+                ["ApiKey:Value"] = "test-api-key",
+                ["Redis:Enabled"] = "false",
+                ["RateLimit:Enabled"] = "false",
+                ["Reminders:Enabled"] = "false"
             });
         });
 
@@ -45,6 +48,7 @@ public sealed class LibraryApiFactory : WebApplicationFactory<Program>, IAsyncLi
                     && d.ImplementationType is { } type
                     && (type == typeof(OutboxPublisher)
                         || type == typeof(ReservationExpiryService)
+                        || type == typeof(ReminderService)
                         || type == typeof(MaintenanceService)))
                 .ToList();
 

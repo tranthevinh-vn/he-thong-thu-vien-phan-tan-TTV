@@ -1,4 +1,4 @@
-namespace Library.Contracts.Enums;
+﻿namespace Library.Contracts.Enums;
 
 public enum ReservationStatus
 {
@@ -7,5 +7,6 @@ public enum ReservationStatus
     Rejected = 2,
     Borrowed = 3,
     Returned = 4,
-    Cancelled = 5
+    Cancelled = 5,
+    Waitlisted = 6
 }

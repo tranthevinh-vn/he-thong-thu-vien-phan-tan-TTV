@@ -1,0 +1,114 @@
+@model Library.Client.Web.Models.AdminInventoryViewModel
+@using Library.Contracts.Enums
+@using Library.Client.Web.Helpers
+@{
+    ViewData["Title"] = "Kho sách & kệ sách";
+}
+
+<partial name="_AdminNav" />
+
+<h1 class="mb-3">Kho bản sách &amp; kệ sách</h1>
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="alert alert-warning">@Model.Error</div>
+}
+
+<form method="get" asp-action="Inventory" class="mb-3">
+    <div class="form-check">
+        <input id="includeArchivedCopies" name="includeArchivedCopies" value="true" type="checkbox" class="form-check-input" checked="@Model.ShowArchivedCopies" data-auto-submit />
+        <label class="form-check-label" for="includeArchivedCopies">Hiện cả bản sách đã lưu trữ</label>
+    </div>
+</form>
+
+<div class="card card-body mb-4">
+    <h2 class="h5">Thêm bản sách</h2>
+    <form method="post" asp-action="SaveCopy" class="row g-2 align-items-end" data-submit-once>
+        <div class="col-md-5">
+            <label class="form-label" for="copy-book">Sách</label>
+            <select id="copy-book" name="BookId" class="form-select" required>
+                @foreach (var book in Model.Books.Items)
+                {
+                    <option value="@book.Id">@book.Title</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="copy-branch">Chi nhánh</label>
+            <select id="copy-branch" name="BranchId" class="form-select" required>
+                @foreach (var branch in Model.Branches)
+                {
+                    <option value="@branch.Id">@branch.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Thêm bản sách</button>
+        </div>
+    </form>
+</div>
+
+<h2 class="h5">Bản sách (@Model.Copies.Count)</h2>
+<div class="table-responsive mb-5">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr><th scope="col">Sách</th><th scope="col">Chi nhánh</th><th scope="col">Trạng thái</th><th scope="col">Lưu trữ</th><th scope="col">Thao tác</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var copy in Model.Copies)
+            {
+                <tr>
+                    <td>@copy.BookTitle</td>
+                    <td>@(copy.BranchName ?? "-")</td>
+                    <td><span class="badge @copy.Status.ToBadgeClass()">@copy.Status.ToLabel()</span></td>
+                    <td>@(copy.IsArchived ? "Có" : "Không")</td>
+                    <td>
+                        @if (copy.IsArchived)
+                        {
+                            <form method="post" asp-action="RestoreCopy" asp-route-id="@copy.Id" asp-route-includeArchivedCopies="@Model.ShowArchivedCopies" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-success">Khôi phục</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form method="post" asp-action="ArchiveCopy" asp-route-id="@copy.Id" asp-route-includeArchivedCopies="@Model.ShowArchivedCopies" class="d-inline" onsubmit="return confirm('Lưu trữ bản sách này?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Lưu trữ</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2 class="h5">Kệ sách</h2>
+<div class="table-responsive mb-4">
+    <table class="table table-sm align-middle">
+        <thead><tr><th scope="col">Tên kệ</th><th scope="col">Mã khu vực</th><th scope="col">Mô tả</th><th scope="col">Thao tác</th></tr></thead>
+        <tbody>
+            @foreach (var shelf in Model.Shelves)
+            {
+                <tr>
+                    <td>@shelf.Name</td>
+                    <td>@shelf.AreaCode</td>
+                    <td>@shelf.Description</td>
+                    <td>
+                        <form method="post" asp-action="DeleteShelf" asp-route-id="@shelf.Id" class="d-inline" onsubmit="return confirm('Xóa kệ sách này?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="card card-body">
+    <h2 class="h5">Thêm kệ sách</h2>
+    <form method="post" asp-action="SaveShelf" class="row g-2 align-items-end" data-submit-once>
+        <div class="col-md-4"><label class="form-label" for="shelf-name">Tên kệ</label><input id="shelf-name" name="Name" class="form-control" required /></div>
+        <div class="col-md-3"><label class="form-label" for="shelf-area">Mã khu vực</label><input id="shelf-area" name="AreaCode" class="form-control" required /></div>
+        <div class="col-md-3"><label class="form-label" for="shelf-desc">Mô tả</label><input id="shelf-desc" name="Description" class="form-control" /></div>
+        <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Thêm kệ</button></div>
+    </form>
+</div>

@@ -16,11 +16,9 @@ public class BookCardViewModel
     public string ShelfLocation { get; set; } = string.Empty;
     public int TotalCopies { get; set; }
     public int AvailableCopies { get; set; }
-    public int BorrowCount { get; set; }
-    public DateTime? ExpectedReturnDate { get; set; }
 
     public bool IsAvailable => AvailableCopies > 0;
-    public bool IsHot => BorrowCount >= 100;
+    public bool HasCoverImage => !string.IsNullOrWhiteSpace(CoverImageUrl);
 
     public static BookCardViewModel FromDto(BookDto book) => new()
     {

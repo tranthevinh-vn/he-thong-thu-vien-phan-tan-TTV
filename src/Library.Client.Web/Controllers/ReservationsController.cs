@@ -2,6 +2,7 @@ using Library.Client.Web.Extensions;
 using Library.Client.Web.Models;
 using Library.Client.Web.Services;
 using Library.Contracts.Dtos;
+using Library.Contracts.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -42,7 +43,7 @@ public class ReservationsController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Guid bookId, CancellationToken ct = default)
+    public async Task<IActionResult> Create(Guid bookId, Guid? branchId, CancellationToken ct = default)
     {
         var userId = User.GetUserId();
         if (userId is null)
@@ -50,14 +51,17 @@ public class ReservationsController : Controller
             return Challenge();
         }
 
-        var created = await _api.CreateReservationAsync(userId.Value, bookId, ct);
+        var created = await _api.CreateReservationAsync(userId.Value, bookId, branchId, ct);
         if (!created.Success)
         {
             TempData["Error"] = created.Error ?? "Không tạo được đơn đặt mượn.";
             return RedirectToAction("Details", "Books", new { id = bookId });
         }
 
-        TempData["Message"] = "Đã gửi yêu cầu đặt mượn. Đơn đang chờ worker xử lý.";
+        var waitlisted = created.Reservation?.Status == ReservationStatus.Waitlisted;
+        TempData["Message"] = waitlisted
+            ? "Sách hiện đang hết bản sẵn có. Yêu cầu của bạn đã được xếp vào danh sách chờ."
+            : "Đã gửi yêu cầu đặt mượn. Đơn đang chờ worker xử lý.";
         return RedirectToAction(nameof(Details), new { id = created.Reservation!.Id });
     }
 
@@ -85,7 +89,14 @@ public class ReservationsController : Controller
             return Forbid();
         }
 
-        var model = new ReservationDetailsViewModel { Reservation = reservation };
+        var model = new ReservationDetailsViewModel
+        {
+            Reservation = reservation,
+            CanRenew = reservation.Status == ReservationStatus.Borrowed
+                && reservation.RenewCount < 1
+                && reservation.DueDate >= DateTime.UtcNow
+                && reservation.WaitlistPosition is null
+        };
         if (User.IsLibrarian())
         {
             try
@@ -109,6 +120,18 @@ public class ReservationsController : Controller
         TempData[result.Success ? "Message" : "Error"] = result.Success
             ? "Đã hủy đơn đặt mượn."
             : result.Error ?? "Không thể hủy đơn.";
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Renew(Guid id, CancellationToken ct = default)
+    {
+        var result = await _api.RenewAsync(id, ct);
+        TempData[result.Success ? "Message" : "Error"] = result.Success
+            ? "Đã gia hạn sách thành công."
+            : result.Error ?? "Không thể gia hạn sách.";
 
         return RedirectToAction(nameof(Details), new { id });
     }

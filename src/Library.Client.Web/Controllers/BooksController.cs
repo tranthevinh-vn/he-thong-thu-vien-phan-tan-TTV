@@ -19,6 +19,12 @@ public class BooksController : Controller
         string? category,
         Guid? shelfId,
         bool availableOnly,
+        string? author,
+        string? publisher,
+        int? yearFrom,
+        int? yearTo,
+        Guid? branchId,
+        string? sort,
         int page = 1,
         CancellationToken ct = default)
     {
@@ -30,20 +36,29 @@ public class BooksController : Controller
             Category = category,
             ShelfId = shelfId,
             AvailableOnly = availableOnly,
+            Author = author,
+            Publisher = publisher,
+            YearFrom = yearFrom,
+            YearTo = yearTo,
+            BranchId = branchId,
+            Sort = sort,
             Result = new PagedResult<BookDto> { Page = page, PageSize = PageSize }
         };
 
         try
         {
-            var booksTask = _api.GetBooksAsync(q, page, PageSize, category, shelfId, availableOnly, ct);
+            var booksTask = _api.GetBooksAsync(q, page, PageSize, category, shelfId, availableOnly,
+                author, publisher, yearFrom, yearTo, branchId, sort, ct: ct);
             var categoriesTask = _api.GetCategoriesAsync(ct);
             var shelvesTask = _api.GetShelvesAsync(ct);
+            var branchesTask = _api.GetBranchesAsync(ct: ct);
 
-            await Task.WhenAll(booksTask, categoriesTask, shelvesTask);
+            await Task.WhenAll(booksTask, categoriesTask, shelvesTask, branchesTask);
 
             model.Result = booksTask.Result ?? model.Result;
             model.Categories = categoriesTask.Result ?? new List<string>();
             model.Shelves = shelvesTask.Result ?? new List<ShelfDto>();
+            model.Branches = branchesTask.Result ?? new List<BranchDto>();
         }
         catch (Exception) when (!ct.IsCancellationRequested)
         {
@@ -72,6 +87,18 @@ public class BooksController : Controller
         }
 
         var model = new BookDetailsViewModel { Book = book };
+        try
+        {
+            var branchesTask = _api.GetBranchesAsync(ct: ct);
+            var recommendationsTask = _api.GetBookRecommendationsAsync(id, 4, ct);
+            await Task.WhenAll(branchesTask, recommendationsTask);
+            model.Branches = branchesTask.Result ?? new List<BranchDto>();
+            model.Recommendations = recommendationsTask.Result ?? new List<BookDto>();
+        }
+        catch (Exception) when (!ct.IsCancellationRequested)
+        {
+        }
+
         var userId = User.GetUserId();
         if (userId is not null)
         {
@@ -80,11 +107,10 @@ public class BooksController : Controller
                 var reservations = await _api.GetUserReservationsAsync(userId.Value, null, ct);
                 model.ActiveReservation = reservations?.FirstOrDefault(r =>
                     r.BookId == book.Id
-                    && r.Status is ReservationStatus.Pending or ReservationStatus.Reserved or ReservationStatus.Borrowed);
+                    && r.Status is ReservationStatus.Pending or ReservationStatus.Reserved or ReservationStatus.Borrowed or ReservationStatus.Waitlisted);
             }
             catch (Exception) when (!ct.IsCancellationRequested)
             {
-                // Không chặn trang chi tiết sách nếu chưa tải được đơn hiện tại.
             }
         }
 

@@ -1,38 +1,33 @@
 @model Library.Client.Web.Models.ReservationsIndexViewModel
+@using Library.Contracts.Enums
+@using Library.Client.Web.Helpers
 @{
     ViewData["Title"] = "Đơn đặt mượn";
-    var now = DateTime.UtcNow;
     var statuses = new[]
     {
         ("", "Tất cả"),
         ("Pending", "Chờ xử lý"),
         ("Reserved", "Đã giữ sách"),
-        ("Rejected", "Từ chối"),
+        ("Waitlisted", "Chờ sách"),
         ("Borrowed", "Đang mượn"),
         ("Returned", "Đã trả"),
+        ("Rejected", "Từ chối"),
         ("Cancelled", "Đã hủy")
     };
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
     <div>
-        <h1 class="mb-1">Đơn đặt mượn</h1>
-        <p class="text-muted mb-0">Đơn của @User.GetDisplayName()</p>
+        <h1 class="mb-1">Đơn đặt mượn của tôi</h1>
+        <p class="text-muted mb-0">Theo dõi trạng thái đặt mượn, gia hạn và vị trí trong hàng chờ.</p>
     </div>
-    <form method="get" asp-action="Index" class="d-flex gap-2 align-items-end">
+    <form method="get" asp-action="Index" class="d-flex gap-2 align-items-end filter-bar">
         <div>
             <label class="form-label mb-1" for="status">Trạng thái</label>
             <select id="status" name="status" class="form-select" data-auto-submit>
                 @foreach (var (value, label) in statuses)
                 {
-                    if (value == Model.Status)
-                    {
-                        <option value="@value" selected>@label</option>
-                    }
-                    else
-                    {
-                        <option value="@value">@label</option>
-                    }
+                    <option value="@value" selected="@(value == Model.Status)">@label</option>
                 }
             </select>
         </div>
@@ -40,59 +35,39 @@
     </form>
 </div>
 
-<div class="table-responsive">
-    <table class="table table-striped align-middle">
-        <caption class="visually-hidden">Danh sách đơn đặt mượn của bạn</caption>
-        <thead>
-            <tr>
-                <th scope="col">Sách</th>
-                <th scope="col">Trạng thái</th>
-                <th scope="col">Ngày tạo</th>
-                <th scope="col">Xử lý lúc</th>
-                <th scope="col">Hạn trả</th>
-                <th scope="col">Lý do từ chối</th>
-                <th scope="col"><span class="visually-hidden">Thao tác</span></th>
-            </tr>
-        </thead>
-        <tbody>
-        @if (Model.Reservations.Count == 0)
-        {
-            <tr>
-                <td colspan="7" class="text-center text-muted">
-                    Chưa có đơn đặt mượn. <a asp-controller="Books" asp-action="Index">Tìm sách để đặt mượn</a>.
-                </td>
-            </tr>
-        }
-        else
-        {
-            foreach (var item in Model.Reservations)
-            {
-                <tr data-reservation-id="@item.Id">
-                    <td>@item.BookTitle</td>
-                    <td><span class="badge @item.Status.ToBadgeClass()" data-status-badge>@item.Status.ToLabel()</span></td>
-                    <td>@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
-                    <td>@(item.ProcessedAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
-                    <td>
-                        @if (item.DueDate is null)
-                        {
-                            <span>-</span>
-                        }
-                        else
-                        {
-                            @item.DueDate.Value.ToLocalTime().ToString("dd/MM/yyyy")
-                            @if (item.Status == Library.Contracts.Enums.ReservationStatus.Borrowed && item.DueDate.Value < now)
-                            {
-                                <span class="badge text-bg-danger ms-1">Quá hạn</span>
-                            }
-                        }
-                    </td>
-                    <td>@(string.IsNullOrWhiteSpace(item.RejectReason) ? "-" : item.RejectReason)</td>
-                    <td>
-                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.Id">Chi tiết</a>
-                    </td>
+@if (Model.Reservations.Count == 0)
+{
+    <div class="alert alert-info">Bạn chưa có đơn đặt mượn nào.</div>
+}
+else
+{
+    <div class="table-responsive table-responsive--stack">
+        <table class="table table-striped align-middle table-stack">
+            <thead>
+                <tr>
+                    <th scope="col">Sách</th>
+                    <th scope="col">Chi nhánh</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Ngày tạo</th>
+                    <th scope="col">Hạn trả</th>
+                    <th scope="col">Hàng chờ</th>
+                    <th scope="col"><span class="visually-hidden">Thao tác</span></th>
                 </tr>
-            }
-        }
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Reservations)
+                {
+                    <tr data-reservation-id="@item.Id">
+                        <td data-label="Sách">@item.BookTitle</td>
+                        <td data-label="Chi nhánh">@(string.IsNullOrWhiteSpace(item.BranchName) ? "Bất kỳ" : item.BranchName)</td>
+                        <td data-label="Trạng thái"><span class="badge @item.Status.ToBadgeClass()" data-status-badge>@item.Status.ToLabel()</span></td>
+                        <td data-label="Ngày tạo">@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td data-label="Hạn trả">@(item.DueDate?.ToLocalTime().ToString("dd/MM/yyyy") ?? "-")</td>
+                        <td data-label="Hàng chờ">@(item.WaitlistPosition is null ? "-" : $"#{item.WaitlistPosition}")</td>
+                        <td data-label="Thao tác"><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@item.Id">Chi tiết</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

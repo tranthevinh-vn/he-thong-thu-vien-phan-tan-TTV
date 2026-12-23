@@ -5,6 +5,7 @@ using Library.Contracts.Messaging;
 using Library.Contracts.Options;
 using Library.Data;
 using Library.Data.Entities;
+using Library.Data.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -125,6 +126,24 @@ public sealed class ReservationExpiryService : BackgroundService
             copy.Status = BookCopyStatus.Available;
         }
 
+        var entry = await db.WaitlistEntries.FirstOrDefaultAsync(w => w.ReservationId == reservation.Id, ct);
+        if (entry is not null && entry.Status == WaitlistStatus.Offered)
+        {
+            entry.Status = WaitlistStatus.Expired;
+            entry.UpdatedAt = now;
+        }
+
+        db.Notifications.Add(new Notification
+        {
+            Id = Guid.NewGuid(),
+            UserId = reservation.UserId,
+            Title = "Hết hạn giữ sách",
+            Message = "Thời gian giữ sách cho bạn đã hết hạn. Bản sách đã được chuyển cho người tiếp theo trong danh sách chờ.",
+            Type = NotificationType.General,
+            ReservationId = reservation.Id,
+            CreatedAt = now
+        });
+
         db.AuditLogs.Add(new AuditLog
         {
             Id = Guid.NewGuid(),
@@ -158,12 +177,21 @@ public sealed class ReservationExpiryService : BackgroundService
         try
         {
             await db.SaveChangesAsync(ct);
-            return true;
         }
         catch (DbUpdateConcurrencyException)
         {
             _logger.LogInformation("Bỏ qua reservation {ReservationId} do thay đổi đồng thời", id);
             return false;
         }
+
+        try
+        {
+            await WaitlistAllocator.TryAllocateNextAsync(db, reservation.BookId, DateTime.UtcNow, correlationId, _options.HoldHours, ct);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+        }
+
+        return true;
     }
 }

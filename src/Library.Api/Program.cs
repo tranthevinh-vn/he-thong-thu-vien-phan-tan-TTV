@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using Library.Api.Endpoints;
 using Library.Api.Health;
 using Library.Api.Services;
@@ -32,14 +32,26 @@ builder.Services.Configure<RabbitMqOptions>(builder.Configuration.GetSection("Ra
 builder.Services.Configure<ApiKeyOptions>(builder.Configuration.GetSection("ApiKey"));
 builder.Services.Configure<ReservationOptions>(builder.Configuration.GetSection("Reservations"));
 builder.Services.Configure<MaintenanceOptions>(builder.Configuration.GetSection("Maintenance"));
+builder.Services.Configure<RedisOptions>(builder.Configuration.GetSection("Redis"));
+builder.Services.Configure<RateLimitOptions>(builder.Configuration.GetSection("RateLimit"));
+builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
+builder.Services.Configure<ReminderOptions>(builder.Configuration.GetSection("Reminders"));
 builder.Services.AddSingleton<RabbitMqPublisher>();
+builder.Services.AddSingleton<RedisConnectionProvider>();
+builder.Services.AddSingleton<ICacheService, RedisCacheService>();
+builder.Services.AddSingleton<IDistributedLock, RedisDistributedLock>();
+builder.Services.AddSingleton<IRateLimiter, RedisRateLimiter>();
+builder.Services.AddSingleton<UserPasswordService>();
+builder.Services.AddSingleton<IEmailSender, SmtpEmailSender>();
 builder.Services.AddHostedService<OutboxPublisher>();
 builder.Services.AddHostedService<ReservationExpiryService>();
+builder.Services.AddHostedService<ReminderService>();
 builder.Services.AddHostedService<MaintenanceService>();
 
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseHealthCheck>("postgres", tags: new[] { "ready" })
-    .AddCheck<RabbitMqHealthCheck>("rabbitmq", tags: new[] { "ready" });
+    .AddCheck<RabbitMqHealthCheck>("rabbitmq", tags: new[] { "ready" })
+    .AddCheck<RedisHealthCheck>("redis");
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -85,10 +97,15 @@ if (app.Configuration.GetValue("Database:AutoMigrate", false))
 }
 
 app.MapGet("/", () => Results.Ok(new { name = "Library API", status = "ok" }));
+app.MapAuthEndpoints();
 app.MapBooksEndpoints();
 app.MapShelfEndpoints();
 app.MapReservationsEndpoints();
 app.MapUsersEndpoints();
+app.MapBranchesEndpoints();
+app.MapTransfersEndpoints();
+app.MapNotificationsEndpoints();
+app.MapAdminEndpoints();
 app.MapStatisticsEndpoints();
 
 app.MapHealthChecks("/health");

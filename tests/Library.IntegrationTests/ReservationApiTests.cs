@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Library.IntegrationTests;
 
+[Collection("api")]
 public sealed class ReservationApiTests : IClassFixture<LibraryApiFactory>, IAsyncLifetime
 {
     private static readonly Guid SeedUser = new("11111111-1111-1111-1111-111111111101");
@@ -342,3 +343,4 @@ public sealed class ReservationApiTests : IClassFixture<LibraryApiFactory>, IAsy
 
     private sealed record ApiError(string? Error);
 }
+

@@ -1,4 +1,4 @@
-// Nhận thông báo thời gian thực về thay đổi trạng thái đơn đặt mượn qua SignalR.
+﻿// Nhận thông báo thời gian thực về thay đổi trạng thái đơn đặt mượn qua SignalR.
 (function () {
   "use strict";
 
@@ -14,7 +14,8 @@
     Rejected: "Từ chối",
     Borrowed: "Đang mượn",
     Returned: "Đã trả",
-    Cancelled: "Đã hủy"
+    Cancelled: "Đã hủy",
+    Waitlisted: "Chờ sách"
   };
 
   var statusBadges = {
@@ -23,7 +24,8 @@
     Rejected: "text-bg-danger",
     Borrowed: "text-bg-primary",
     Returned: "text-bg-success",
-    Cancelled: "text-bg-secondary"
+    Cancelled: "text-bg-secondary",
+    Waitlisted: "text-bg-dark"
   };
 
   function removeToast(toast) {

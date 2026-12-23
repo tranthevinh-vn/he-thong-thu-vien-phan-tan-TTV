@@ -1,3 +1,4 @@
+using Library.Api.Services;
 using Library.Contracts.Dtos;
 using Library.Data;
 using Microsoft.EntityFrameworkCore;
@@ -10,8 +11,15 @@ public static class ShelfEndpoints
     {
         var group = app.MapGroup("/shelves").WithTags("Shelves");
 
-        group.MapGet("/", async (LibraryDbContext db, CancellationToken ct) =>
+        group.MapGet("/", async (LibraryDbContext db, ICacheService cache, CancellationToken ct) =>
         {
+            const string cacheKey = "shelves:all";
+            var cached = await cache.GetAsync<List<ShelfDto>>(cacheKey, ct);
+            if (cached is not null)
+            {
+                return Results.Ok(cached);
+            }
+
             var shelves = await db.Shelves
                 .AsNoTracking()
                 .OrderBy(s => s.Name)
@@ -27,6 +35,7 @@ public static class ShelfEndpoints
                 })
                 .ToListAsync(ct);
 
+            await cache.SetAsync(cacheKey, shelves, TimeSpan.FromMinutes(5), ct);
             return Results.Ok(shelves);
         })
         .WithName("GetShelves");

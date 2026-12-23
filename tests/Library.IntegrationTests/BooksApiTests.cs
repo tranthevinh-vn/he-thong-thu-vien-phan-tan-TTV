@@ -1,10 +1,11 @@
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Library.Contracts.Dtos;
 
 namespace Library.IntegrationTests;
 
+[Collection("api")]
 public sealed class BooksApiTests : IClassFixture<LibraryApiFactory>
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
@@ -95,3 +96,4 @@ public sealed class BooksApiTests : IClassFixture<LibraryApiFactory>
         Assert.Equal(3, detail.TotalCopies);
     }
 }
+
