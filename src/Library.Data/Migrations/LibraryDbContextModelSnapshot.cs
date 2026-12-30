@@ -83,6 +83,11 @@ namespace Library.Data.Migrations
                         .HasColumnType("character varying(30)")
                         .HasDefaultValue("tech");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(2000)
@@ -90,6 +95,11 @@ namespace Library.Data.Migrations
 
                     b.Property<bool>("IsArchived")
                         .HasColumnType("boolean");
+
+                    b.Property<bool>("IsFeatured")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
 
                     b.Property<string>("Isbn")
                         .IsRequired()
@@ -142,8 +152,10 @@ namespace Library.Data.Migrations
                             Category = "Văn học",
                             CoverImageUrl = "/images/covers/chi-pheo.jpg",
                             CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tập truyện ngắn tiêu biểu của Nam Cao về người nông dân bị tha hóa trong xã hội cũ, nổi bật với bi kịch Chí Phèo và khát vọng làm người lương thiện.",
                             IsArchived = false,
+                            IsFeatured = true,
                             Isbn = "9786049761249",
                             PageCount = 326,
                             PreviewPageCount = 5,
@@ -160,8 +172,10 @@ namespace Library.Data.Migrations
                             Category = "Văn học",
                             CoverImageUrl = "/images/covers/de-men-phieu-luu-ky.jpg",
                             CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 1, 4, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Truyện đồng thoại kinh điển của Tô Hoài kể về hành trình phiêu lưu của Dế Mèn qua thế giới loài vật, gửi gắm bài học về lòng nhân ái và lý tưởng sống.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9786042030540",
                             PageCount = 192,
                             PreviewPageCount = 5,
@@ -178,8 +192,10 @@ namespace Library.Data.Migrations
                             Category = "Văn học",
                             CoverImageUrl = "/images/covers/truyen-kieu.jpg",
                             CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 1, 7, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Kiệt tác thơ Nôm của Nguyễn Du xoay quanh cuộc đời Thúy Kiều, phản ánh thân phận con người và khát vọng công lý, tình yêu, tự do.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780394483993",
                             PageCount = 166,
                             PreviewPageCount = 5,
@@ -196,8 +212,10 @@ namespace Library.Data.Migrations
                             Category = "Văn học",
                             CoverImageUrl = "/images/covers/toi-thay-hoa-vang-tren-co-xanh.jpg",
                             CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tiểu thuyết tuổi thơ của Nguyễn Nhật Ánh về làng quê nghèo, tình anh em và những rung động đầu đời trong trẻo.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9786041158023",
                             PageCount = 376,
                             PreviewPageCount = 5,
@@ -214,8 +232,10 @@ namespace Library.Data.Migrations
                             Category = "Văn học",
                             CoverImageUrl = "/images/covers/mat-biec.jpg",
                             CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 1, 13, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tiểu thuyết Nguyễn Nhật Ánh về mối tình đơn phương của Ngạn dành cho Hà Lan, gắn với một làng quê và tuổi trẻ nhiều tiếc nuối.",
                             IsArchived = false,
+                            IsFeatured = true,
                             Isbn = "9786041005143",
                             PageCount = 234,
                             PreviewPageCount = 5,
@@ -232,8 +252,10 @@ namespace Library.Data.Migrations
                             Category = "Văn học",
                             CoverImageUrl = "/images/covers/cho-toi-xin-mot-ve-di-tuoi-tho.jpg",
                             CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 1, 16, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tác phẩm Nguyễn Nhật Ánh kể về nhóm bạn nhỏ mong lớn lên, rồi khi lớn lại muốn trở về tuổi thơ hồn nhiên.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780715649824",
                             PreviewPageCount = 5,
                             PreviewPdfUrl = "/previews/cho-toi-xin-mot-ve-di-tuoi-tho.pdf",
@@ -249,8 +271,10 @@ namespace Library.Data.Migrations
                             Category = "Lịch sử",
                             CoverImageUrl = "/images/covers/ho-chi-minh-a-life.jpg",
                             CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 1, 19, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tiểu sử của William J. Duiker về Chủ tịch Hồ Chí Minh, dựa trên nhiều nguồn tư liệu quốc tế, từ tuổi thơ đến vai trò lãnh đạo cách mạng Việt Nam.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780786887019",
                             PageCount = 695,
                             PreviewPageCount = 5,
@@ -267,8 +291,10 @@ namespace Library.Data.Migrations
                             Category = "Lịch sử",
                             CoverImageUrl = "/images/covers/ho-chi-minh-a-biography.jpg",
                             CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 1, 22, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Nghiên cứu tiểu sử của Pierre Brocheux, khắc họa Hồ Chí Minh trong bối cảnh lịch sử Việt Nam và phong trào cộng sản quốc tế thế kỷ XX.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780521850629",
                             PageCount = 288,
                             PreviewPageCount = 5,
@@ -285,8 +311,10 @@ namespace Library.Data.Migrations
                             Category = "Lịch sử",
                             CoverImageUrl = "/images/covers/prison-diary.jpg",
                             CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 1, 25, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tập thơ Nhật ký trong tù của Hồ Chí Minh, được sáng tác trong thời gian bị giam giữ tại Trung Quốc, thể hiện tinh thần kiên cường và tình yêu thiên nhiên.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780552671651",
                             PageCount = 103,
                             PreviewPageCount = 5,
@@ -303,8 +331,10 @@ namespace Library.Data.Migrations
                             Category = "Lịch sử",
                             CoverImageUrl = "/images/covers/ho-chi-minh-missing-years.jpg",
                             CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 1, 28, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Công trình của Sophie Quinn-Judge tập trung vào giai đoạn 1919–1941, góp phần làm rõ những năm ít được biết đến trong cuộc đời Hồ Chí Minh.",
                             IsArchived = false,
+                            IsFeatured = true,
                             Isbn = "9781850656586",
                             PageCount = 356,
                             PreviewPageCount = 5,
@@ -321,8 +351,10 @@ namespace Library.Data.Migrations
                             Category = "Khoa học tự nhiên",
                             CoverImageUrl = "/images/covers/a-brief-history-of-time.jpg",
                             CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 1, 31, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tác phẩm phổ biến khoa học của Stephen Hawking về vũ trụ học, hố đen, thời gian và nguồn gốc vũ trụ.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780553173253",
                             PageCount = 198,
                             PreviewPageCount = 5,
@@ -339,8 +371,10 @@ namespace Library.Data.Migrations
                             Category = "Khoa học tự nhiên",
                             CoverImageUrl = "/images/covers/on-the-origin-of-species.jpg",
                             CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tác phẩm nền tảng của Charles Darwin trình bày thuyết chọn lọc tự nhiên và cách các loài tiến hóa qua thời gian.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780486450063",
                             PageCount = 384,
                             PreviewPageCount = 5,
@@ -357,8 +391,10 @@ namespace Library.Data.Migrations
                             Category = "Khoa học tự nhiên",
                             CoverImageUrl = "/images/covers/a-short-history-of-nearly-everything.jpg",
                             CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Bill Bryson dẫn người đọc qua những câu hỏi lớn của khoa học, từ Vụ nổ lớn đến sự sống, bằng lối kể chuyện dí dỏm, dễ hiểu.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780767908184",
                             PageCount = 544,
                             PreviewPageCount = 5,
@@ -375,8 +411,10 @@ namespace Library.Data.Migrations
                             Category = "Khoa học tự nhiên",
                             CoverImageUrl = "/images/covers/cosmos.jpg",
                             CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 2, 9, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Cuốn sách của Carl Sagan đưa độc giả khám phá vũ trụ, sự sống và vị trí của con người trong dòng chảy tiến hóa tri thức.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780394502946",
                             PageCount = 365,
                             PreviewPageCount = 5,
@@ -393,8 +431,10 @@ namespace Library.Data.Migrations
                             Category = "Kỹ năng sống",
                             CoverImageUrl = "/images/covers/how-to-win-friends.jpg",
                             CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 2, 12, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Sách kỹ năng kinh điển của Dale Carnegie về giao tiếp, ứng xử, xây dựng quan hệ và ảnh hưởng tích cực đến người khác.",
                             IsArchived = false,
+                            IsFeatured = true,
                             Isbn = "9780762462018",
                             PageCount = 288,
                             PreviewPageCount = 5,
@@ -411,8 +451,10 @@ namespace Library.Data.Migrations
                             Category = "Kỹ năng sống",
                             CoverImageUrl = "/images/covers/7-habits-teens.jpg",
                             CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 2, 15, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Sean Covey chuyển hóa 7 thói quen thành đạt thành lời khuyên gần gũi cho tuổi teen về học tập, quan hệ và định hướng tương lai.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780684856094",
                             PageCount = 268,
                             PreviewPageCount = 5,
@@ -429,8 +471,10 @@ namespace Library.Data.Migrations
                             Category = "Kỹ năng sống",
                             CoverImageUrl = "/images/covers/rich-dad-poor-dad.jpg",
                             CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 2, 18, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Robert Kiyosaki kể câu chuyện hai người cha với hai cách nhìn về tiền bạc, nhấn mạnh giáo dục tài chính và tư duy đầu tư.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9781612680194",
                             PageCount = 336,
                             PreviewPageCount = 5,
@@ -447,8 +491,10 @@ namespace Library.Data.Migrations
                             Category = "Kỹ năng sống",
                             CoverImageUrl = "/images/covers/atomic-habits.jpg",
                             CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 2, 21, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "James Clear trình bày phương pháp xây dựng thói quen tốt và loại bỏ thói quen xấu bằng những thay đổi nhỏ, có hệ thống.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780735211292",
                             PageCount = 320,
                             PreviewPageCount = 5,
@@ -465,8 +511,10 @@ namespace Library.Data.Migrations
                             Category = "Công nghệ thông tin",
                             CoverImageUrl = "/images/covers/clean-code.jpg",
                             CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 2, 24, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Robert C. Martin chia sẻ nguyên tắc viết mã nguồn dễ đọc, dễ bảo trì, kèm nhiều ví dụ refactoring thực tế.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780132350884",
                             PageCount = 464,
                             PreviewPageCount = 5,
@@ -483,8 +531,10 @@ namespace Library.Data.Migrations
                             Category = "Công nghệ thông tin",
                             CoverImageUrl = "/images/covers/the-pragmatic-programmer.jpg",
                             CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 2, 27, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Andrew Hunt và David Thomas đúc kết thói quen, nguyên lý và công cụ giúp lập trình viên làm việc chuyên nghiệp, thích ứng nhanh.",
                             IsArchived = false,
+                            IsFeatured = true,
                             Isbn = "9780135957059",
                             PageCount = 352,
                             PreviewPageCount = 5,
@@ -501,8 +551,10 @@ namespace Library.Data.Migrations
                             Category = "Công nghệ thông tin",
                             CoverImageUrl = "/images/covers/design-patterns.jpg",
                             CoverTheme = "data",
+                            CreatedAt = new DateTime(2026, 3, 2, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Nhóm GoF giới thiệu 23 mẫu thiết kế hướng đối tượng kinh điển, cách áp dụng và đánh đổi khi xây dựng phần mềm.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780201633610",
                             PageCount = 395,
                             PreviewPageCount = 5,
@@ -519,8 +571,10 @@ namespace Library.Data.Migrations
                             Category = "Công nghệ thông tin",
                             CoverImageUrl = "/images/covers/introduction-to-algorithms.jpg",
                             CoverTheme = "ai",
+                            CreatedAt = new DateTime(2026, 3, 5, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Giáo trình thuật toán toàn diện của CLRS, trình bày nền tảng lý thuyết và nhiều thuật toán quan trọng kèm phân tích độ phức tạp.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780262033848",
                             PageCount = 1312,
                             PreviewPageCount = 5,
@@ -537,8 +591,10 @@ namespace Library.Data.Migrations
                             Category = "Công nghệ thông tin",
                             CoverImageUrl = "/images/covers/the-phoenix-project.jpg",
                             CoverTheme = "network",
+                            CreatedAt = new DateTime(2026, 3, 8, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Gene Kim và cộng sự kể câu chuyện về một doanh nghiệp đang gặp khủng hoảng IT, qua đó minh họa DevOps, Lean và quản trị luồng công việc.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9781942788300",
                             PageCount = 432,
                             PreviewPageCount = 5,
@@ -555,8 +611,10 @@ namespace Library.Data.Migrations
                             Category = "Nghệ thuật",
                             CoverImageUrl = "/images/covers/the-story-of-art.jpg",
                             CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 3, 11, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tác phẩm kinh điển của E. H. Gombrich về lịch sử nghệ thuật thế giới, từ tranh hang động đến nghệ thuật hiện đại.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780714832470",
                             PageCount = 688,
                             PreviewPageCount = 5,
@@ -573,8 +631,10 @@ namespace Library.Data.Migrations
                             Category = "Nghệ thuật",
                             CoverImageUrl = "/images/covers/color-and-light.jpg",
                             CoverTheme = "ai",
+                            CreatedAt = new DateTime(2026, 3, 14, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "James Gurney hướng dẫn họa sĩ quan sát và sử dụng màu sắc, ánh sáng trong vẽ tranh thực tế và minh họa.",
                             IsArchived = false,
+                            IsFeatured = true,
                             Isbn = "9780740797712",
                             PageCount = 224,
                             PreviewPageCount = 5,
@@ -591,8 +651,10 @@ namespace Library.Data.Migrations
                             Category = "Nghệ thuật",
                             CoverImageUrl = "/images/covers/ways-of-seeing.jpg",
                             CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 3, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "John Berger phân tích cách con người nhìn và cảm nhận hình ảnh, mối quan hệ giữa nghệ thuật, quảng cáo và quyền lực.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780140135152",
                             PageCount = 176,
                             PreviewPageCount = 5,
@@ -609,8 +671,10 @@ namespace Library.Data.Migrations
                             Category = "Danh nhân",
                             CoverImageUrl = "/images/covers/steve-jobs.jpg",
                             CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 3, 20, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tiểu sử Steve Jobs của Walter Isaacson dựa trên nhiều cuộc phỏng vấn, tái hiện con người và di sản của nhà đồng sáng lập Apple.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9781451648539",
                             PageCount = 656,
                             PreviewPageCount = 5,
@@ -627,8 +691,10 @@ namespace Library.Data.Migrations
                             Category = "Danh nhân",
                             CoverImageUrl = "/images/covers/einstein.jpg",
                             CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 3, 23, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Walter Isaacson kể về cuộc đời Albert Einstein, từ những năm thiên tài vật lý đến vai trò công dân và nhà hoạt động hòa bình.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780743264730",
                             PageCount = 675,
                             PreviewPageCount = 5,
@@ -645,8 +711,10 @@ namespace Library.Data.Migrations
                             Category = "Danh nhân",
                             CoverImageUrl = "/images/covers/leonardo-da-vinci.jpg",
                             CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 3, 26, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tiểu sử của Walter Isaacson về Leonardo da Vinci, người nghệ sĩ – nhà phát minh – nhà khoa học với trí tò mò bất tận.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9781501139154",
                             PageCount = 599,
                             PreviewPageCount = 5,
@@ -663,8 +731,10 @@ namespace Library.Data.Migrations
                             Category = "Danh nhân",
                             CoverImageUrl = "/images/covers/marie-curie.jpg",
                             CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 3, 29, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tiểu sử của Susan Quinn về Marie Curie, nhà khoa học tiên phong với hai giải Nobel và cuộc đời nghiên cứu phóng xạ đầy thử thách.",
                             IsArchived = false,
+                            IsFeatured = false,
                             Isbn = "9780201887945",
                             PageCount = 509,
                             PreviewPageCount = 5,
@@ -673,6 +743,1266 @@ namespace Library.Data.Migrations
                             Publisher = "Addison-Wesley",
                             ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
                             Title = "Marie Curie: Một cuộc đời (Marie Curie: A Life)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000231"),
+                            Author = "Vũ Trọng Phụng",
+                            Category = "Văn học",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 4, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Số đỏ của Vũ Trọng Phụng là đầu sách tiêu biểu thuộc nhóm Văn học, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000000",
+                            PageCount = 320,
+                            PreviewPageCount = 0,
+                            PublishYear = 2018,
+                            Publisher = "NXB Văn học",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Số đỏ"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000232"),
+                            Author = "Ngô Tất Tố",
+                            Category = "Văn học",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 4, 4, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tắt đèn của Ngô Tất Tố là đầu sách tiêu biểu thuộc nhóm Văn học, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000017",
+                            PageCount = 280,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Văn học",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Tắt đèn"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000233"),
+                            Author = "Nam Cao",
+                            Category = "Văn học",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 4, 7, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Lão Hạc của Nam Cao là đầu sách tiêu biểu thuộc nhóm Văn học, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = true,
+                            Isbn = "9786042000024",
+                            PageCount = 240,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Văn học",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Lão Hạc"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000234"),
+                            Author = "Kim Lân",
+                            Category = "Văn học",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 4, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Vợ nhặt của Kim Lân là đầu sách tiêu biểu thuộc nhóm Văn học, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000031",
+                            PageCount = 210,
+                            PreviewPageCount = 0,
+                            PublishYear = 2017,
+                            Publisher = "NXB Văn học",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Vợ nhặt"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000235"),
+                            Author = "Nguyễn Minh Châu",
+                            Category = "Văn học",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 4, 13, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Truyện ngắn Nguyễn Minh Châu của Nguyễn Minh Châu là đầu sách tiêu biểu thuộc nhóm Văn học, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000048",
+                            PageCount = 350,
+                            PreviewPageCount = 0,
+                            PublishYear = 2016,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Truyện ngắn Nguyễn Minh Châu"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000236"),
+                            Author = "Nguyễn Tuân",
+                            Category = "Văn học",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 4, 16, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Người lái đò sông Đà của Nguyễn Tuân là đầu sách tiêu biểu thuộc nhóm Văn học, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000055",
+                            PageCount = 250,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Văn học",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Người lái đò sông Đà"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000237"),
+                            Author = "Thạch Lam",
+                            Category = "Văn học",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 4, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Gió lạnh đầu mùa của Thạch Lam là đầu sách tiêu biểu thuộc nhóm Văn học, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000062",
+                            PageCount = 230,
+                            PreviewPageCount = 0,
+                            PublishYear = 2018,
+                            Publisher = "NXB Hội Nhà văn",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Gió lạnh đầu mùa"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000238"),
+                            Author = "Bảo Ninh",
+                            Category = "Văn học",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 4, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nỗi buồn chiến tranh của Bảo Ninh là đầu sách tiêu biểu thuộc nhóm Văn học, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000079",
+                            PageCount = 412,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Trẻ",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Nỗi buồn chiến tranh"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000239"),
+                            Author = "Thạch Lam",
+                            Category = "Văn học",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 4, 25, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Hà Nội băm sáu phố phường của Thạch Lam là đầu sách tiêu biểu thuộc nhóm Văn học, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000086",
+                            PageCount = 220,
+                            PreviewPageCount = 0,
+                            PublishYear = 2016,
+                            Publisher = "NXB Hội Nhà văn",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Hà Nội băm sáu phố phường"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000240"),
+                            Author = "Nguyễn Tuân",
+                            Category = "Văn học",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 4, 28, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tùy bút Nguyễn Tuân của Nguyễn Tuân là đầu sách tiêu biểu thuộc nhóm Văn học, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000093",
+                            PageCount = 300,
+                            PreviewPageCount = 0,
+                            PublishYear = 2015,
+                            Publisher = "NXB Văn học",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444401"),
+                            Title = "Tùy bút Nguyễn Tuân"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000241"),
+                            Author = "Stephen Hawking",
+                            Category = "Khoa học tự nhiên",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Vũ trụ trong vỏ hạt dẻ của Stephen Hawking là đầu sách tiêu biểu thuộc nhóm Khoa học tự nhiên, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000109",
+                            PageCount = 320,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Trẻ",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Vũ trụ trong vỏ hạt dẻ"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000242"),
+                            Author = "Yuval Noah Harari",
+                            Category = "Khoa học tự nhiên",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 5, 4, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Sapiens: Lược sử loài người của Yuval Noah Harari là đầu sách tiêu biểu thuộc nhóm Khoa học tự nhiên, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000116",
+                            PageCount = 560,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Thế giới",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Sapiens: Lược sử loài người"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000243"),
+                            Author = "Charles Darwin",
+                            Category = "Khoa học tự nhiên",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 5, 7, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nguồn gốc các loài của Charles Darwin là đầu sách tiêu biểu thuộc nhóm Khoa học tự nhiên, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = true,
+                            Isbn = "9786042000123",
+                            PageCount = 520,
+                            PreviewPageCount = 0,
+                            PublishYear = 2018,
+                            Publisher = "NXB Tri thức",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Nguồn gốc các loài"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000244"),
+                            Author = "Nhiều tác giả",
+                            Category = "Khoa học tự nhiên",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Hóa học vui của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Khoa học tự nhiên, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000130",
+                            PageCount = 280,
+                            PreviewPageCount = 0,
+                            PublishYear = 2017,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Hóa học vui"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000245"),
+                            Author = "Nhiều tác giả",
+                            Category = "Khoa học tự nhiên",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 5, 13, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Vật lý lượng tử cho người bận rộn của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Khoa học tự nhiên, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000147",
+                            PageCount = 300,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Tri thức",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Vật lý lượng tử cho người bận rộn"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000246"),
+                            Author = "Nhiều tác giả",
+                            Category = "Khoa học tự nhiên",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 5, 16, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Thế giới vi mô của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Khoa học tự nhiên, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000154",
+                            PageCount = 260,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Khoa học tự nhiên",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Thế giới vi mô"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000247"),
+                            Author = "Nhiều tác giả",
+                            Category = "Khoa học tự nhiên",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 5, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Toán học và trí tưởng tượng của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Khoa học tự nhiên, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000161",
+                            PageCount = 340,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Toán học và trí tưởng tượng"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000248"),
+                            Author = "Nhiều tác giả",
+                            Category = "Khoa học tự nhiên",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 5, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Địa chất học đại cương của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Khoa học tự nhiên, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000178",
+                            PageCount = 420,
+                            PreviewPageCount = 0,
+                            PublishYear = 2018,
+                            Publisher = "NXB Đại học Quốc gia",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Địa chất học đại cương"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000249"),
+                            Author = "Nhiều tác giả",
+                            Category = "Khoa học tự nhiên",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 5, 25, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Sinh thái học và môi trường của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Khoa học tự nhiên, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000185",
+                            PageCount = 390,
+                            PreviewPageCount = 0,
+                            PublishYear = 2022,
+                            Publisher = "NXB Khoa học tự nhiên",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Sinh thái học và môi trường"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000250"),
+                            Author = "Nhiều tác giả",
+                            Category = "Khoa học tự nhiên",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 5, 28, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Thiên văn học quan sát của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Khoa học tự nhiên, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000192",
+                            PageCount = 360,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Tri thức",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444402"),
+                            Title = "Thiên văn học quan sát"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000251"),
+                            Author = "Daniel Kahneman",
+                            Category = "Kỹ năng sống",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 5, 31, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tư duy nhanh và chậm của Daniel Kahneman là đầu sách tiêu biểu thuộc nhóm Kỹ năng sống, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000208",
+                            PageCount = 620,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Thế giới",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Tư duy nhanh và chậm"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000252"),
+                            Author = "Charles Duhigg",
+                            Category = "Kỹ năng sống",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 6, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Sức mạnh của thói quen của Charles Duhigg là đầu sách tiêu biểu thuộc nhóm Kỹ năng sống, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000215",
+                            PageCount = 450,
+                            PreviewPageCount = 0,
+                            PublishYear = 2018,
+                            Publisher = "NXB Lao động",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Sức mạnh của thói quen"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000253"),
+                            Author = "Ichiro Kishimi",
+                            Category = "Kỹ năng sống",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 6, 6, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Dám bị ghét của Ichiro Kishimi là đầu sách tiêu biểu thuộc nhóm Kỹ năng sống, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000222",
+                            PageCount = 360,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Dân trí",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Dám bị ghét"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000254"),
+                            Author = "Angela Duckworth",
+                            Category = "Kỹ năng sống",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 6, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Grit: Bền bỉ của Angela Duckworth là đầu sách tiêu biểu thuộc nhóm Kỹ năng sống, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = true,
+                            Isbn = "9786042000239",
+                            PageCount = 420,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Lao động",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Grit: Bền bỉ"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000255"),
+                            Author = "Cal Newport",
+                            Category = "Kỹ năng sống",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 6, 12, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Làm việc sâu của Cal Newport là đầu sách tiêu biểu thuộc nhóm Kỹ năng sống, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000246",
+                            PageCount = 380,
+                            PreviewPageCount = 0,
+                            PublishYear = 2022,
+                            Publisher = "NXB Dân trí",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Làm việc sâu"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000256"),
+                            Author = "Rolf Dobelli",
+                            Category = "Kỹ năng sống",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 6, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nghệ thuật tư duy rành mạch của Rolf Dobelli là đầu sách tiêu biểu thuộc nhóm Kỹ năng sống, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000253",
+                            PageCount = 330,
+                            PreviewPageCount = 0,
+                            PublishYear = 2017,
+                            Publisher = "NXB Thế giới",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Nghệ thuật tư duy rành mạch"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000257"),
+                            Author = "Nhiều tác giả",
+                            Category = "Kỹ năng sống",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 6, 18, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Kỹ năng giao tiếp hiệu quả của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Kỹ năng sống, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000260",
+                            PageCount = 240,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Lao động",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Kỹ năng giao tiếp hiệu quả"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000258"),
+                            Author = "Francesco Cirillo",
+                            Category = "Kỹ năng sống",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Quản lý thời gian theo phương pháp Pomodoro của Francesco Cirillo là đầu sách tiêu biểu thuộc nhóm Kỹ năng sống, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000277",
+                            PageCount = 220,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Lao động",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Quản lý thời gian theo phương pháp Pomodoro"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000259"),
+                            Author = "Nhiều tác giả",
+                            Category = "Kỹ năng sống",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 6, 24, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tài chính cá nhân cho người mới bắt đầu của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Kỹ năng sống, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000284",
+                            PageCount = 280,
+                            PreviewPageCount = 0,
+                            PublishYear = 2022,
+                            Publisher = "NXB Tài chính",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Tài chính cá nhân cho người mới bắt đầu"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000260"),
+                            Author = "Carol Dweck",
+                            Category = "Kỹ năng sống",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 6, 27, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Mindset: Tư duy phát triển của Carol Dweck là đầu sách tiêu biểu thuộc nhóm Kỹ năng sống, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000291",
+                            PageCount = 400,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Dân trí",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444403"),
+                            Title = "Mindset: Tư duy phát triển"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000261"),
+                            Author = "Nhiều tác giả",
+                            Category = "Lịch sử",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 6, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Hồ Chí Minh: Tác phẩm và cuộc đời của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Lịch sử, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000307",
+                            PageCount = 420,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Chính trị Quốc gia",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Hồ Chí Minh: Tác phẩm và cuộc đời"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000262"),
+                            Author = "Nhiều tác giả",
+                            Category = "Lịch sử",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 7, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Lịch sử Việt Nam từ nguồn gốc đến thế kỷ XIX của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Lịch sử, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000314",
+                            PageCount = 480,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Lịch sử Việt Nam từ nguồn gốc đến thế kỷ XIX"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000263"),
+                            Author = "Trần Trọng Kim",
+                            Category = "Lịch sử",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 7, 6, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Việt Nam sử lược của Trần Trọng Kim là đầu sách tiêu biểu thuộc nhóm Lịch sử, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000321",
+                            PageCount = 520,
+                            PreviewPageCount = 0,
+                            PublishYear = 2018,
+                            Publisher = "NXB Văn học",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Việt Nam sử lược"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000264"),
+                            Author = "Ngô Sĩ Liên",
+                            Category = "Lịch sử",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 7, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Đại Việt sử ký toàn thư (trích) của Ngô Sĩ Liên là đầu sách tiêu biểu thuộc nhóm Lịch sử, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000338",
+                            PageCount = 600,
+                            PreviewPageCount = 0,
+                            PublishYear = 2017,
+                            Publisher = "NXB Khoa học xã hội",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Đại Việt sử ký toàn thư (trích)"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000265"),
+                            Author = "Nhiều tác giả",
+                            Category = "Lịch sử",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 7, 12, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Chiến thắng Điện Biên Phủ của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Lịch sử, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000345",
+                            PageCount = 360,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Chính trị Quốc gia",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Chiến thắng Điện Biên Phủ"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000266"),
+                            Author = "Nhiều tác giả",
+                            Category = "Lịch sử",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 7, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Tuyên ngôn độc lập và giá trị lịch sử của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Lịch sử, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = true,
+                            Isbn = "9786042000352",
+                            PageCount = 300,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Chính trị Quốc gia",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Tuyên ngôn độc lập và giá trị lịch sử"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000267"),
+                            Author = "Nhiều tác giả",
+                            Category = "Lịch sử",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 7, 18, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Hành trình tìm đường cứu nước của Nguyễn Ái Quốc của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Lịch sử, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000369",
+                            PageCount = 350,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Chính trị Quốc gia",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Hành trình tìm đường cứu nước của Nguyễn Ái Quốc"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000268"),
+                            Author = "Nhiều tác giả",
+                            Category = "Lịch sử",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 7, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Lịch sử thế giới cận đại của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Lịch sử, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000376",
+                            PageCount = 410,
+                            PreviewPageCount = 0,
+                            PublishYear = 2018,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Lịch sử thế giới cận đại"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000269"),
+                            Author = "Nhiều tác giả",
+                            Category = "Lịch sử",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 7, 24, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Văn hóa và lịch sử Việt Nam của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Lịch sử, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000383",
+                            PageCount = 390,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Khoa học xã hội",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Văn hóa và lịch sử Việt Nam"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000270"),
+                            Author = "Nhiều tác giả",
+                            Category = "Lịch sử",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 7, 27, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Ký ức lịch sử và truyền thống cách mạng của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Lịch sử, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000390",
+                            PageCount = 280,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Chính trị Quốc gia",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444404"),
+                            Title = "Ký ức lịch sử và truyền thống cách mạng"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000271"),
+                            Author = "Nhiều tác giả",
+                            Category = "Công nghệ thông tin",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 7, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Cấu trúc dữ liệu và giải thuật của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Công nghệ thông tin, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000406",
+                            PageCount = 480,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Cấu trúc dữ liệu và giải thuật"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000272"),
+                            Author = "Nhiều tác giả",
+                            Category = "Công nghệ thông tin",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 8, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Lập trình Python cơ bản của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Công nghệ thông tin, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000413",
+                            PageCount = 420,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Bách Khoa",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Lập trình Python cơ bản"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000273"),
+                            Author = "Nhiều tác giả",
+                            Category = "Công nghệ thông tin",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 8, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nhập môn trí tuệ nhân tạo của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Công nghệ thông tin, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000420",
+                            PageCount = 520,
+                            PreviewPageCount = 0,
+                            PublishYear = 2022,
+                            Publisher = "NXB Bách Khoa",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Nhập môn trí tuệ nhân tạo"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000274"),
+                            Author = "Nhiều tác giả",
+                            Category = "Công nghệ thông tin",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 8, 8, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Mạng máy tính và Internet của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Công nghệ thông tin, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000437",
+                            PageCount = 400,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Mạng máy tính và Internet"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000275"),
+                            Author = "Nhiều tác giả",
+                            Category = "Công nghệ thông tin",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 8, 11, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Cơ sở dữ liệu quan hệ của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Công nghệ thông tin, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000444",
+                            PageCount = 450,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Bách Khoa",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Cơ sở dữ liệu quan hệ"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000276"),
+                            Author = "Nhiều tác giả",
+                            Category = "Công nghệ thông tin",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 8, 14, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "An toàn thông tin cho người dùng của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Công nghệ thông tin, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000451",
+                            PageCount = 360,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Thông tin và Truyền thông",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "An toàn thông tin cho người dùng"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000277"),
+                            Author = "Nhiều tác giả",
+                            Category = "Công nghệ thông tin",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 8, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Thiết kế web hiện đại của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Công nghệ thông tin, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000468",
+                            PageCount = 380,
+                            PreviewPageCount = 0,
+                            PublishYear = 2022,
+                            Publisher = "NXB Bách Khoa",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Thiết kế web hiện đại"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000278"),
+                            Author = "Nhiều tác giả",
+                            Category = "Công nghệ thông tin",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 8, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Học máy ứng dụng của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Công nghệ thông tin, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000475",
+                            PageCount = 500,
+                            PreviewPageCount = 0,
+                            PublishYear = 2022,
+                            Publisher = "NXB Bách Khoa",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Học máy ứng dụng"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000279"),
+                            Author = "Nhiều tác giả",
+                            Category = "Công nghệ thông tin",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 8, 23, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Điện tử cơ bản cho học sinh của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Công nghệ thông tin, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = true,
+                            Isbn = "9786042000482",
+                            PageCount = 300,
+                            PreviewPageCount = 0,
+                            PublishYear = 2018,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Điện tử cơ bản cho học sinh"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000280"),
+                            Author = "Nhiều tác giả",
+                            Category = "Công nghệ thông tin",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 8, 26, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Sáng tạo với Arduino và robot của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Công nghệ thông tin, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000499",
+                            PageCount = 340,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Trẻ",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444405"),
+                            Title = "Sáng tạo với Arduino và robot"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000281"),
+                            Author = "Ernst Gombrich",
+                            Category = "Nghệ thuật",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 8, 29, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Lịch sử nghệ thuật của Ernst Gombrich là đầu sách tiêu biểu thuộc nhóm Nghệ thuật, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000505",
+                            PageCount = 680,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Tri thức",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Lịch sử nghệ thuật"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000282"),
+                            Author = "Nhiều tác giả",
+                            Category = "Nghệ thuật",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 9, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Những nguyên lý thiết kế của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Nghệ thuật, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000512",
+                            PageCount = 320,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Xây dựng",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Những nguyên lý thiết kế"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000283"),
+                            Author = "Nhiều tác giả",
+                            Category = "Nghệ thuật",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 9, 4, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Màu sắc và bố cục của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Nghệ thuật, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000529",
+                            PageCount = 280,
+                            PreviewPageCount = 0,
+                            PublishYear = 2018,
+                            Publisher = "NXB Mỹ thuật",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Màu sắc và bố cục"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000284"),
+                            Author = "Nhiều tác giả",
+                            Category = "Nghệ thuật",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 9, 7, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Âm nhạc cổ điển nhập môn của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Nghệ thuật, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000536",
+                            PageCount = 340,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Âm nhạc",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Âm nhạc cổ điển nhập môn"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000285"),
+                            Author = "Nhiều tác giả",
+                            Category = "Nghệ thuật",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 9, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nhiếp ảnh: Ngôn ngữ ánh sáng của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Nghệ thuật, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000543",
+                            PageCount = 300,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Văn hóa",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Nhiếp ảnh: Ngôn ngữ ánh sáng"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000286"),
+                            Author = "Nhiều tác giả",
+                            Category = "Nghệ thuật",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 9, 13, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Kiến trúc Việt Nam truyền thống của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Nghệ thuật, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000550",
+                            PageCount = 360,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Xây dựng",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Kiến trúc Việt Nam truyền thống"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000287"),
+                            Author = "Nhiều tác giả",
+                            Category = "Nghệ thuật",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 9, 16, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Hội họa Ấn tượng của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Nghệ thuật, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000567",
+                            PageCount = 310,
+                            PreviewPageCount = 0,
+                            PublishYear = 2017,
+                            Publisher = "NXB Mỹ thuật",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Hội họa Ấn tượng"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000288"),
+                            Author = "Nhiều tác giả",
+                            Category = "Nghệ thuật",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 9, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Thiết kế đồ họa thực hành của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Nghệ thuật, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000574",
+                            PageCount = 330,
+                            PreviewPageCount = 0,
+                            PublishYear = 2022,
+                            Publisher = "NXB Văn hóa",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Thiết kế đồ họa thực hành"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000289"),
+                            Author = "Nhiều tác giả",
+                            Category = "Nghệ thuật",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 9, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Điện ảnh: Nghệ thuật kể chuyện của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Nghệ thuật, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000581",
+                            PageCount = 400,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Thế giới",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Điện ảnh: Nghệ thuật kể chuyện"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000290"),
+                            Author = "Nhiều tác giả",
+                            Category = "Nghệ thuật",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 9, 25, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Mỹ thuật ứng dụng đương đại của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Nghệ thuật, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000598",
+                            PageCount = 290,
+                            PreviewPageCount = 0,
+                            PublishYear = 2022,
+                            Publisher = "NXB Mỹ thuật",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444406"),
+                            Title = "Mỹ thuật ứng dụng đương đại"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000291"),
+                            Author = "Nhiều tác giả",
+                            Category = "Danh nhân",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 9, 28, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Bill Gates: Cuộc đời và sự nghiệp của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Danh nhân, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = true,
+                            Isbn = "9786042000604",
+                            PageCount = 480,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Thế giới",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Bill Gates: Cuộc đời và sự nghiệp"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000292"),
+                            Author = "Nhiều tác giả",
+                            Category = "Danh nhân",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 10, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Warren Buffett: Đầu tư và triết lý sống của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Danh nhân, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000611",
+                            PageCount = 420,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Tài chính",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Warren Buffett: Đầu tư và triết lý sống"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000293"),
+                            Author = "Nhiều tác giả",
+                            Category = "Danh nhân",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 10, 4, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nelson Mandela: Cuộc đời vĩ đại của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Danh nhân, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000628",
+                            PageCount = 520,
+                            PreviewPageCount = 0,
+                            PublishYear = 2018,
+                            Publisher = "NXB Thế giới",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Nelson Mandela: Cuộc đời vĩ đại"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000294"),
+                            Author = "Nhiều tác giả",
+                            Category = "Danh nhân",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 10, 7, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Marie Curie và khoa học hiện đại của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Danh nhân, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000635",
+                            PageCount = 360,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Khoa học",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Marie Curie và khoa học hiện đại"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000295"),
+                            Author = "Nhiều tác giả",
+                            Category = "Danh nhân",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 10, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Ada Lovelace: Người tiên phong máy tính của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Danh nhân, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000642",
+                            PageCount = 300,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Bách Khoa",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Ada Lovelace: Người tiên phong máy tính"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000296"),
+                            Author = "Nhiều tác giả",
+                            Category = "Danh nhân",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 10, 13, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Alan Turing: Trí tuệ và bí ẩn của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Danh nhân, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000659",
+                            PageCount = 380,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Thế giới",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Alan Turing: Trí tuệ và bí ẩn"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000297"),
+                            Author = "Nhiều tác giả",
+                            Category = "Danh nhân",
+                            CoverTheme = "science",
+                            CreatedAt = new DateTime(2026, 10, 16, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Stephen Hawking: Vũ trụ và cuộc đời của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Danh nhân, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000666",
+                            PageCount = 350,
+                            PreviewPageCount = 0,
+                            PublishYear = 2021,
+                            Publisher = "NXB Trẻ",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Stephen Hawking: Vũ trụ và cuộc đời"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000298"),
+                            Author = "Nhiều tác giả",
+                            Category = "Danh nhân",
+                            CoverTheme = "tech",
+                            CreatedAt = new DateTime(2026, 10, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Những danh nhân Việt Nam tiêu biểu của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Danh nhân, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000673",
+                            PageCount = 320,
+                            PreviewPageCount = 0,
+                            PublishYear = 2020,
+                            Publisher = "NXB Giáo dục",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Những danh nhân Việt Nam tiêu biểu"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000299"),
+                            Author = "Nhiều tác giả",
+                            Category = "Danh nhân",
+                            CoverTheme = "architecture",
+                            CreatedAt = new DateTime(2026, 10, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Katherine Johnson: Người tính toán của NASA của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Danh nhân, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000680",
+                            PageCount = 280,
+                            PreviewPageCount = 0,
+                            PublishYear = 2022,
+                            Publisher = "NXB Thế giới",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Katherine Johnson: Người tính toán của NASA"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-000000000300"),
+                            Author = "Nhiều tác giả",
+                            Category = "Danh nhân",
+                            CoverTheme = "economy",
+                            CreatedAt = new DateTime(2026, 10, 25, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nikola Tesla: Thiên tài điện học của Nhiều tác giả là đầu sách tiêu biểu thuộc nhóm Danh nhân, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                            IsArchived = false,
+                            IsFeatured = false,
+                            Isbn = "9786042000697",
+                            PageCount = 360,
+                            PreviewPageCount = 0,
+                            PublishYear = 2019,
+                            Publisher = "NXB Khoa học",
+                            ShelfId = new Guid("44444444-4444-4444-4444-444444444407"),
+                            Title = "Nikola Tesla: Thiên tài điện học"
                         });
                 });
 
@@ -723,7 +2053,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000100000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222201"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -731,7 +2061,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000100000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222201"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -747,7 +2077,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000200000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222202"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -755,7 +2085,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000200000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222202"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -771,7 +2101,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000300000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222203"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -779,7 +2109,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000300000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222203"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -795,7 +2125,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000400000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222204"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -803,7 +2133,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000400000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222204"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -819,7 +2149,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000500000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222205"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -827,7 +2157,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000500000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222205"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -843,15 +2173,15 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000600000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222206"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
-                            Status = "Available"
+                            Status = "Borrowed"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-000600000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222206"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -867,7 +2197,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000700000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222207"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -875,7 +2205,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000700000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222207"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -891,7 +2221,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000800000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222208"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -899,9 +2229,9 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000800000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222208"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
-                            Status = "Available"
+                            Status = "Reserved"
                         },
                         new
                         {
@@ -915,7 +2245,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000900000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222209"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -923,7 +2253,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-000900000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222209"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -939,7 +2269,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001000000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222210"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -947,7 +2277,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001000000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222210"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -963,15 +2293,15 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001100000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222211"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
-                            Status = "Available"
+                            Status = "Borrowed"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001100000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222211"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -987,7 +2317,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001200000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222212"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -995,7 +2325,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001200000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222212"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1011,7 +2341,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001300000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222213"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1019,7 +2349,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001300000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222213"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1035,7 +2365,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001400000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222214"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1043,7 +2373,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001400000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222214"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1059,7 +2389,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001500000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222215"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1067,9 +2397,9 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001500000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222215"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
-                            Status = "Available"
+                            Status = "Reserved"
                         },
                         new
                         {
@@ -1083,15 +2413,15 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001600000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222216"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
-                            Status = "Available"
+                            Status = "Borrowed"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-001600000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222216"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1107,7 +2437,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001700000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222217"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1115,7 +2445,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001700000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222217"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1131,7 +2461,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001800000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222218"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1139,7 +2469,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001800000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222218"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1155,7 +2485,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001900000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222219"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1163,7 +2493,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-001900000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222219"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1179,7 +2509,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002000000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222220"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1187,7 +2517,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002000000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222220"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1203,15 +2533,15 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002100000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222221"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
-                            Status = "Available"
+                            Status = "Borrowed"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002100000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222221"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1227,7 +2557,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002200000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222222"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1235,9 +2565,9 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002200000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222222"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
-                            Status = "Available"
+                            Status = "Reserved"
                         },
                         new
                         {
@@ -1251,7 +2581,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002300000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222223"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1259,7 +2589,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002300000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222223"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1275,7 +2605,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002400000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222224"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1283,7 +2613,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002400000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222224"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1299,7 +2629,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002500000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222225"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1307,7 +2637,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002500000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222225"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1323,15 +2653,15 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002600000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222226"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
-                            Status = "Available"
+                            Status = "Borrowed"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-002600000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222226"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1347,7 +2677,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002700000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222227"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1355,7 +2685,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002700000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222227"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1371,7 +2701,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002800000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222228"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1379,7 +2709,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002800000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222228"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1395,7 +2725,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002900000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222229"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1403,9 +2733,9 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-002900000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222229"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
-                            Status = "Available"
+                            Status = "Reserved"
                         },
                         new
                         {
@@ -1419,7 +2749,7 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-003000000002"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222230"),
-                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
                             IsArchived = false,
                             Status = "Available"
                         },
@@ -1427,7 +2757,1687 @@ namespace Library.Data.Migrations
                         {
                             Id = new Guid("33333333-3333-3333-3333-003000000003"),
                             BookId = new Guid("22222222-2222-2222-2222-222222222230"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003100000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000231"),
                             BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003100000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000231"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003100000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000231"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003200000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000232"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003200000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000232"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003200000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000232"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003300000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000233"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003300000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000233"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003300000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000233"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003400000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000234"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003400000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000234"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003400000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000234"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003500000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000235"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003500000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000235"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003500000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000235"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003600000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000236"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003600000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000236"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003600000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000236"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Reserved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003700000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000237"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003700000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000237"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003700000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000237"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003800000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000238"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003800000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000238"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003800000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000238"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003900000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000239"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003900000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000239"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-003900000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000239"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004000000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000240"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004000000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000240"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004000000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000240"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004100000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000241"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004100000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000241"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004100000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000241"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004200000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000242"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004200000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000242"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004200000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000242"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004300000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000243"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004300000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000243"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004300000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000243"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Reserved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004400000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000244"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004400000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000244"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004400000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000244"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004500000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000245"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004500000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000245"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004500000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000245"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004600000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000246"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004600000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000246"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004600000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000246"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004700000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000247"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004700000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000247"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004700000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000247"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004800000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000248"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004800000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000248"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004800000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000248"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004900000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000249"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004900000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000249"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-004900000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000249"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005000000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000250"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005000000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000250"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005000000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000250"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Reserved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005100000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000251"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005100000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000251"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005100000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000251"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005200000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000252"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005200000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000252"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005200000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000252"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005300000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000253"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005300000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000253"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005300000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000253"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005400000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000254"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005400000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000254"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005400000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000254"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005500000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000255"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005500000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000255"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005500000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000255"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005600000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000256"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005600000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000256"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005600000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000256"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005700000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000257"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005700000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000257"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005700000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000257"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Reserved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005800000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000258"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005800000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000258"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005800000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000258"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005900000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000259"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005900000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000259"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-005900000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000259"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006000000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000260"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006000000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000260"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006000000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000260"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006100000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000261"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006100000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000261"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006100000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000261"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006200000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000262"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006200000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000262"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006200000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000262"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006300000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000263"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006300000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000263"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006300000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000263"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006400000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000264"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006400000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000264"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006400000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000264"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Reserved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006500000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000265"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006500000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000265"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006500000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000265"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006600000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000266"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006600000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000266"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006600000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000266"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006700000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000267"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006700000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000267"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006700000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000267"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006800000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000268"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006800000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000268"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006800000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000268"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006900000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000269"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006900000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000269"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-006900000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000269"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007000000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000270"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007000000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000270"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007000000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000270"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007100000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000271"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007100000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000271"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007100000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000271"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Reserved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007200000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000272"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007200000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000272"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007200000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000272"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007300000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000273"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007300000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000273"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007300000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000273"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007400000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000274"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007400000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000274"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007400000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000274"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007500000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000275"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007500000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000275"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007500000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000275"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007600000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000276"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007600000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000276"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007600000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000276"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007700000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000277"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007700000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000277"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007700000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000277"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007800000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000278"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007800000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000278"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007800000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000278"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Reserved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007900000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000279"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007900000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000279"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-007900000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000279"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008000000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000280"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008000000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000280"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008000000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000280"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008100000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000281"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008100000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000281"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008100000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000281"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008200000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000282"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008200000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000282"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008200000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000282"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008300000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000283"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008300000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000283"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008300000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000283"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008400000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000284"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008400000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000284"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008400000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000284"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008500000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000285"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008500000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000285"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008500000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000285"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Reserved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008600000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000286"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008600000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000286"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008600000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000286"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008700000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000287"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008700000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000287"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008700000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000287"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008800000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000288"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008800000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000288"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008800000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000288"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008900000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000289"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008900000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000289"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-008900000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000289"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009000000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000290"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009000000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000290"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009000000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000290"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009100000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000291"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009100000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000291"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009100000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000291"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009200000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000292"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009200000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000292"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009200000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000292"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Reserved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009300000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000293"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009300000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000293"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009300000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000293"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009400000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000294"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009400000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000294"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009400000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000294"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009500000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000295"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009500000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000295"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009500000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000295"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009600000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000296"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009600000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000296"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Borrowed"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009600000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000296"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009700000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000297"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009700000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000297"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009700000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000297"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009800000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000298"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009800000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000298"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009800000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000298"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009900000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000299"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009900000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000299"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-009900000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000299"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
+                            IsArchived = false,
+                            Status = "Reserved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-010000000001"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000300"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555501"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-010000000002"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000300"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555502"),
+                            IsArchived = false,
+                            Status = "Available"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-010000000003"),
+                            BookId = new Guid("22222222-2222-2222-2222-000000000300"),
+                            BranchId = new Guid("55555555-5555-5555-5555-555555555503"),
                             IsArchived = false,
                             Status = "Available"
                         });
@@ -1482,6 +4492,26 @@ namespace Library.Data.Migrations
                             IsActive = true,
                             Name = "Chi nhánh Trung tâm",
                             Phone = "024 3869 1234"
+                        },
+                        new
+                        {
+                            Id = new Guid("55555555-5555-5555-5555-555555555502"),
+                            Address = "Số 2 Phố Huế, Hà Nội",
+                            Code = "CS2",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Name = "Chi nhánh Cơ sở 2",
+                            Phone = "024 3869 5678"
+                        },
+                        new
+                        {
+                            Id = new Guid("55555555-5555-5555-5555-555555555503"),
+                            Address = "Số 3 Nguyễn Trãi, Hà Nội",
+                            Code = "CS3",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsActive = true,
+                            Name = "Chi nhánh Cơ sở 3",
+                            Phone = "024 3869 9012"
                         });
                 });
 

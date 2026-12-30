@@ -12,19 +12,33 @@ public class SeedDataTests
     {
         Assert.Equal(4, SeedData.Users.Length);
         Assert.Equal(7, SeedData.Shelves.Length);
-        Assert.Equal(30, SeedData.Books.Length);
-        Assert.Equal(90, SeedData.BookCopies.Length);
+        Assert.Equal(3, SeedData.Branches.Length);
+        Assert.Equal(100, SeedData.Books.Length);
+        Assert.Equal(300, SeedData.BookCopies.Length);
     }
 
     [Fact]
-    public void EveryBookHasThreeCopies()
+    public void Branches_HaveExpectedCodes()
     {
-        Assert.All(SeedData.Books, book =>
-            Assert.Equal(3, SeedData.BookCopies.Count(c => c.BookId == book.Id)));
+        Assert.Equal(new[] { "TT", "CS2", "CS3" }, SeedData.Branches.Select(b => b.Code).OrderBy(c => c == "TT" ? 0 : c == "CS2" ? 1 : 2));
     }
 
     [Fact]
-    public void Books_HaveValidUniqueIsbnAndCoverPreviewAssets()
+    public void EveryBookHasThreeCopiesAcrossAllBranches()
+    {
+        var branchIds = SeedData.Branches.Select(b => b.Id).ToHashSet();
+
+        Assert.All(SeedData.Books, book =>
+        {
+            var copies = SeedData.BookCopies.Where(c => c.BookId == book.Id).ToList();
+            Assert.Equal(3, copies.Count);
+            Assert.True(branchIds.SetEquals(copies.Select(c => c.BranchId!.Value)));
+            Assert.Contains(copies, c => c.Status == BookCopyStatus.Available);
+        });
+    }
+
+    [Fact]
+    public void Books_HaveValidUniqueIsbnAndCoverPreviewPolicy()
     {
         var isbns = SeedData.Books.Select(b => b.Isbn).ToList();
         Assert.Equal(SeedData.Books.Length, isbns.Distinct().Count());
@@ -33,7 +47,7 @@ public class SeedDataTests
         var webRoot = Path.Combine(FindRepositoryRoot(), "src", "Library.Client.Web", "wwwroot");
         var coverUrls = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        Assert.All(SeedData.Books, book =>
+        Assert.All(SeedData.Books.Take(30), book =>
         {
             Assert.False(string.IsNullOrWhiteSpace(book.CoverImageUrl));
             Assert.StartsWith("/images/covers/", book.CoverImageUrl, StringComparison.Ordinal);
@@ -55,6 +69,25 @@ public class SeedDataTests
             var pageCount = Regex.Matches(Encoding.Latin1.GetString(pdf), @"/Type\s*/Page\b").Count;
             Assert.Equal(5, pageCount);
         });
+
+        Assert.All(SeedData.Books.Skip(30), book =>
+        {
+            Assert.Null(book.CoverImageUrl);
+            Assert.Null(book.PreviewPdfUrl);
+            Assert.False(string.IsNullOrWhiteSpace(book.CoverTheme));
+        });
+    }
+
+    [Fact]
+    public void FeaturedBooks_AreTwelveAndCreatedAtIsOrdered()
+    {
+        Assert.Equal(12, SeedData.Books.Count(b => b.IsFeatured));
+        Assert.All(SeedData.Books, book => Assert.NotEqual(default, book.CreatedAt));
+
+        for (var i = 1; i < SeedData.Books.Length; i++)
+        {
+            Assert.True(SeedData.Books[i].CreatedAt > SeedData.Books[i - 1].CreatedAt);
+        }
     }
 
     [Fact]
@@ -76,11 +109,16 @@ public class SeedDataTests
     }
 
     [Fact]
-    public void EveryCopyReferencesExistingBook()
+    public void EveryCopyReferencesExistingBookAndBranch()
     {
         var bookIds = SeedData.Books.Select(b => b.Id).ToHashSet();
+        var branchIds = SeedData.Branches.Select(b => b.Id).ToHashSet();
 
-        Assert.All(SeedData.BookCopies, copy => Assert.Contains(copy.BookId, bookIds));
+        Assert.All(SeedData.BookCopies, copy =>
+        {
+            Assert.Contains(copy.BookId, bookIds);
+            Assert.Contains(copy.BranchId!.Value, branchIds);
+        });
     }
 
     [Fact]
@@ -92,9 +130,12 @@ public class SeedDataTests
     }
 
     [Fact]
-    public void AllCopiesStartAvailable()
+    public void Copies_HaveMostlyAvailableWithSomeBorrowedAndReserved()
     {
-        Assert.All(SeedData.BookCopies, copy => Assert.Equal(BookCopyStatus.Available, copy.Status));
+        Assert.Contains(SeedData.BookCopies, copy => copy.Status == BookCopyStatus.Available);
+        Assert.Contains(SeedData.BookCopies, copy => copy.Status == BookCopyStatus.Borrowed);
+        Assert.Contains(SeedData.BookCopies, copy => copy.Status == BookCopyStatus.Reserved);
+        Assert.True(SeedData.BookCopies.Count(c => c.Status == BookCopyStatus.Available) > SeedData.BookCopies.Length / 2);
     }
 
     private static string FindRepositoryRoot()

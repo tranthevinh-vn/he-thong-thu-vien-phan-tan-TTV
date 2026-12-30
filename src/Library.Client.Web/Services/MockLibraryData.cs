@@ -175,7 +175,11 @@ public static class MockLibraryData
         return new HomeLandingViewModel
         {
             FeaturedBooks = featured,
-            Shelves = shelves
+            Shelves = shelves,
+            TotalTitles = featured.Count,
+            TotalCopies = featured.Sum(b => b.TotalCopies),
+            AvailableCopies = featured.Sum(b => b.AvailableCopies),
+            TotalShelves = shelves.Count
         };
     }
 }

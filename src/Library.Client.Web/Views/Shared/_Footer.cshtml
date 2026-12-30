@@ -20,16 +20,16 @@
         </div>
 
         <nav class="site-footer__col" aria-label="Tra cứu và mượn sách">
-            <h4>Tra cứu &amp; Mượn sách</h4>
+            <h2>Tra cứu &amp; Mượn sách</h2>
             <ul>
                 <li><a asp-controller="Books" asp-action="Index">Tìm sách</a></li>
                 <li><a asp-controller="Books" asp-action="Index" asp-route-availableOnly="true">Sách còn trống</a></li>
-                <li><a asp-controller="Shelves" asp-action="Index">Kệ sách chuyên đề</a></li>
+                <li><a asp-controller="Home" asp-action="Index" asp-fragment="tu-sach-chuyen-de">Tủ sách</a></li>
             </ul>
         </nav>
 
         <nav class="site-footer__col" aria-label="Tài khoản bạn đọc">
-            <h4>Tài khoản bạn đọc</h4>
+            <h2>Tài khoản bạn đọc</h2>
             <ul>
                 @if (isSignedIn)
                 {

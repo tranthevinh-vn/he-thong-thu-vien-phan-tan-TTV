@@ -32,7 +32,7 @@ public static class AdminEndpoints
                 return Results.Conflict(new { error = "ISBN Ä‘Ã£ tá»“n táº¡i." });
             }
 
-            var book = new Book { Id = Guid.NewGuid() };
+            var book = new Book { Id = Guid.NewGuid(), CreatedAt = DateTime.UtcNow };
             ApplyBook(book, request);
             db.Books.Add(book);
             await db.SaveChangesAsync(ct);
@@ -341,6 +341,7 @@ public static class AdminEndpoints
                     db.Books.Add(new Book
                     {
                         Id = Guid.NewGuid(),
+                        CreatedAt = DateTime.UtcNow,
                         Title = title,
                         Author = author,
                         Isbn = isbn,
@@ -426,6 +427,7 @@ public static class AdminEndpoints
         book.PublishYear = request.PublishYear;
         book.PageCount = request.PageCount;
         book.ShelfId = request.ShelfId;
+        book.IsFeatured = request.IsFeatured;
     }
 
     private static void ApplyShelf(Shelf shelf, ShelfUpsertRequest request)

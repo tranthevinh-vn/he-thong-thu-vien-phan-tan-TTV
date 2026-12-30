@@ -2,7 +2,6 @@
 @{
     ViewData["Title"] = "Danh mục sách";
     var result = Model.Result;
-    var categories = Model.Categories;
     var shelves = Model.Shelves;
     var branches = Model.Branches;
     var pageCount = result.Total == 0 ? 1 : (int)Math.Ceiling(result.Total / (double)result.PageSize);
@@ -15,7 +14,7 @@
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
     <div>
         <h1 class="mb-1">Danh mục sách</h1>
-        <p class="text-muted mb-0">Tìm sách theo tên, tác giả, nhà xuất bản, năm phát hành và chi nhánh còn sách.</p>
+        <p class="text-muted mb-0">Tìm sách theo tên, tác giả, nhà xuất bản, năm phát hành, tủ sách và chi nhánh còn sách.</p>
     </div>
     @if (User.IsLibrarian())
     {
@@ -25,7 +24,7 @@
 
 <form method="get" asp-action="Index" class="card card-body mb-4 filter-bar">
     <div class="row g-3 align-items-end">
-        <div class="col-12 col-lg-4">
+        <div class="col-12 col-lg-6">
             <label class="form-label" for="q">Từ khóa</label>
             <input id="q" name="q" value="@Model.Query" class="form-control" placeholder="Tên sách, ISBN, mô tả..." />
         </div>
@@ -45,20 +44,10 @@
             <label class="form-label" for="yearTo">Đến năm</label>
             <input id="yearTo" name="yearTo" value="@Model.YearTo" type="number" min="1000" max="2100" class="form-control" />
         </div>
-        <div class="col-12 col-md-4 col-lg-2">
-            <label class="form-label" for="category">Thể loại</label>
-            <select id="category" name="category" class="form-select">
-                <option value="">Tất cả</option>
-                @foreach (var item in categories)
-                {
-                    <option value="@item" selected="@(item == Model.Category)">@item</option>
-                }
-            </select>
-        </div>
         <div class="col-12 col-md-4 col-lg-3">
-            <label class="form-label" for="shelfId">Kệ sách</label>
+            <label class="form-label" for="shelfId">Tủ sách</label>
             <select id="shelfId" name="shelfId" class="form-select">
-                <option value="">Tất cả</option>
+                <option value="">Tất cả tủ sách</option>
                 @foreach (var shelf in shelves)
                 {
                     <option value="@shelf.Id" selected="@(shelf.Id == Model.ShelfId)">@shelf.Name (@shelf.AreaCode)</option>
@@ -81,7 +70,8 @@
                 <option value="">Mặc định</option>
                 <option value="title" selected="@(Model.Sort == "title")">Tên A-Z</option>
                 <option value="newest" selected="@(Model.Sort == "newest")">Mới nhất</option>
-                <option value="year" selected="@(Model.Sort == "year")">Năm phát hành</option>
+                <option value="year_desc" selected="@(Model.Sort is "year_desc" or "year")">Năm phát hành mới nhất</option>
+                <option value="year_asc" selected="@(Model.Sort == "year_asc")">Năm phát hành cũ nhất</option>
             </select>
         </div>
         <div class="col-12 col-md-4 col-lg-2 d-flex flex-column gap-1">
@@ -103,6 +93,7 @@
 }
 else
 {
+    <h2 class="visually-hidden">Kết quả sách</h2>
     <div class="row g-4">
         @foreach (var book in result.Items)
         {
@@ -120,7 +111,7 @@ else
                 {
                     <li class="page-item @(i == result.Page ? "active" : null)">
                         <a class="page-link" asp-action="Index"
-                           asp-route-q="@Model.Query" asp-route-category="@Model.Category" asp-route-shelfId="@Model.ShelfId"
+                           asp-route-q="@Model.Query" asp-route-shelfId="@Model.ShelfId"
                            asp-route-availableOnly="@Model.AvailableOnly" asp-route-author="@Model.Author"
                            asp-route-publisher="@Model.Publisher" asp-route-yearFrom="@Model.YearFrom" asp-route-yearTo="@Model.YearTo"
                            asp-route-branchId="@Model.BranchId" asp-route-sort="@Model.Sort" asp-route-page="@i">@i</a>

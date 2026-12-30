@@ -18,9 +18,10 @@
                 <button type="submit" class="hero__submit">Tìm sách</button>
             </form>
             <div class="hero__stats">
-                <div class="hero__stat"><strong>@Model.TotalTitles</strong><span>đầu sách nổi bật</span></div>
+                <div class="hero__stat"><strong>@Model.TotalTitles</strong><span>đầu sách</span></div>
+                <div class="hero__stat"><strong>@Model.TotalCopies</strong><span>bản sao (@Model.AvailableCopies sẵn sàng)</span></div>
                 <div class="hero__stat"><strong>@Model.TotalShelves</strong><span>tủ sách chuyên đề</span></div>
-                <div class="hero__stat"><strong>07:30–17:30</strong><span>Thứ 2 – Thứ 7</span></div>
+                <div class="hero__stat"><strong>@Model.OpeningHours</strong><span>@Model.OpeningDays</span></div>
             </div>
         </div>
         <div class="hero__art" aria-hidden="true">

@@ -15,7 +15,9 @@ public sealed class ApiKeyEndpointFilter : IEndpointFilter
 
         if (string.IsNullOrWhiteSpace(options.Value))
         {
-            return await next(context);
+            return Results.Json(
+                new { error = "API key chưa được cấu hình." },
+                statusCode: StatusCodes.Status401Unauthorized);
         }
 
         var provided = context.HttpContext.Request.Headers[options.HeaderName].FirstOrDefault();

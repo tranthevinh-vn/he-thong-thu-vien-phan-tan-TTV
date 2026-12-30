@@ -45,7 +45,7 @@ public class BookCardViewModelTests
 
         Assert.Equal("tech", card.CoverImage);
         Assert.Null(card.CoverImageUrl);
-        Assert.Equal("Chưa xếp kệ", card.ShelfLocation);
+        Assert.Equal("Chưa xếp tủ", card.ShelfLocation);
         Assert.False(card.IsAvailable);
         Assert.False(card.HasCoverImage);
     }

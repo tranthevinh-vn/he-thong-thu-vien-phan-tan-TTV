@@ -336,6 +336,11 @@ public class AdminController : Controller
             return (null, "Chỉ chấp nhận ảnh JPG, PNG hoặc WEBP.");
         }
 
+        if (!HasValidImageSignature(await ReadHeaderAsync(file, ct), extension))
+        {
+            return (null, "Nội dung tệp không phải ảnh JPG, PNG hoặc WEBP hợp lệ.");
+        }
+
         var webRoot = string.IsNullOrWhiteSpace(_environment.WebRootPath)
             ? Path.Combine(_environment.ContentRootPath, "wwwroot")
             : _environment.WebRootPath;
@@ -349,5 +354,37 @@ public class AdminController : Controller
         }
 
         return ($"/uploads/covers/{fileName}", null);
+    }
+
+    private static async Task<byte[]> ReadHeaderAsync(IFormFile file, CancellationToken ct)
+    {
+        var header = new byte[12];
+        await using var stream = file.OpenReadStream();
+        var read = await stream.ReadAsync(header.AsMemory(0, header.Length), ct);
+        return read == header.Length ? header : header[..read];
+    }
+
+    private static bool HasValidImageSignature(byte[] header, string extension)
+    {
+        var ext = extension.ToLowerInvariant();
+        if (ext is ".jpg" or ".jpeg")
+        {
+            return header.Length >= 3 && header[0] == 0xFF && header[1] == 0xD8 && header[2] == 0xFF;
+        }
+
+        if (ext == ".png")
+        {
+            ReadOnlySpan<byte> signature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+            return header.Length >= signature.Length && header.AsSpan(0, signature.Length).SequenceEqual(signature);
+        }
+
+        if (ext == ".webp")
+        {
+            return header.Length >= 12
+                && header.AsSpan(0, 4).SequenceEqual("RIFF"u8)
+                && header.AsSpan(8, 4).SequenceEqual("WEBP"u8);
+        }
+
+        return false;
     }
 }

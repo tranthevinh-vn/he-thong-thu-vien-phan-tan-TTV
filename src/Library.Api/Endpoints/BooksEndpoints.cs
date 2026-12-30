@@ -28,13 +28,14 @@ public static class BooksEndpoints
             int? yearTo = null,
             Guid? branchId = null,
             string? sort = null,
-            bool includeArchived = false) =>
+            bool includeArchived = false,
+            bool featuredOnly = false) =>
         {
             if (page < 1) page = 1;
             if (pageSize is < 1 or > 100) pageSize = 10;
 
             static string Clean(string? value) => (value ?? string.Empty).Trim().ToLowerInvariant();
-            var cacheKey = $"books:list:{page}:{pageSize}:{Clean(q)}:{Clean(category)}:{shelfId}:{availableOnly}:{Clean(author)}:{Clean(publisher)}:{yearFrom}:{yearTo}:{branchId}:{Clean(sort)}:{includeArchived}";
+            var cacheKey = $"books:list:{page}:{pageSize}:{Clean(q)}:{Clean(category)}:{shelfId}:{availableOnly}:{Clean(author)}:{Clean(publisher)}:{yearFrom}:{yearTo}:{branchId}:{Clean(sort)}:{includeArchived}:{featuredOnly}";
             var cached = await cache.GetAsync<PagedResult<BookDto>>(cacheKey, ct);
             if (cached is not null)
             {
@@ -92,6 +93,11 @@ public static class BooksEndpoints
                 query = query.Where(b => b.ShelfId == shelfId);
             }
 
+            if (featuredOnly)
+            {
+                query = query.Where(b => b.IsFeatured);
+            }
+
             if (branchId is not null)
             {
                 query = query.Where(b => b.Copies.Any(c => !c.IsArchived && c.BranchId == branchId));
@@ -108,10 +114,10 @@ public static class BooksEndpoints
 
             query = (sort ?? string.Empty).Trim().ToLowerInvariant() switch
             {
-                "year_desc" => query.OrderByDescending(b => b.PublishYear).ThenBy(b => b.Title),
+                "year_desc" or "year" => query.OrderByDescending(b => b.PublishYear).ThenBy(b => b.Title),
                 "year_asc" => query.OrderBy(b => b.PublishYear).ThenBy(b => b.Title),
                 "title_desc" => query.OrderByDescending(b => b.Title),
-                "newest" => query.OrderByDescending(b => b.Id),
+                "newest" => query.OrderByDescending(b => b.CreatedAt).ThenBy(b => b.Title),
                 _ => query.OrderBy(b => b.Title)
             };
 
@@ -125,14 +131,18 @@ public static class BooksEndpoints
                     Author = b.Author,
                     Isbn = b.Isbn,
                     Category = b.Category,
+                    Description = b.Description,
                     Publisher = b.Publisher,
                     PublishYear = b.PublishYear,
                     CoverTheme = b.CoverTheme,
                     CoverImageUrl = b.CoverImageUrl,
                     PreviewPdfUrl = b.PreviewPdfUrl,
                     PreviewPageCount = b.PreviewPageCount,
+                    ShelfId = b.ShelfId,
                     ShelfName = b.Shelf != null ? b.Shelf.Name : null,
                     IsArchived = b.IsArchived,
+                    IsFeatured = b.IsFeatured,
+                    CreatedAt = b.CreatedAt,
                     TotalCopies = b.Copies.Count(c => !c.IsArchived),
                     AvailableCopies = b.Copies.Count(c => !c.IsArchived && c.Status == BookCopyStatus.Available)
                 })
@@ -198,13 +208,17 @@ public static class BooksEndpoints
                     Author = b.Author,
                     Isbn = b.Isbn,
                     Category = b.Category,
+                    Description = b.Description,
                     Publisher = b.Publisher,
                     PublishYear = b.PublishYear,
                     CoverTheme = b.CoverTheme,
                     CoverImageUrl = b.CoverImageUrl,
                     PreviewPdfUrl = b.PreviewPdfUrl,
                     PreviewPageCount = b.PreviewPageCount,
+                    ShelfId = b.ShelfId,
                     ShelfName = b.Shelf != null ? b.Shelf.Name : null,
+                    IsFeatured = b.IsFeatured,
+                    CreatedAt = b.CreatedAt,
                     TotalCopies = b.Copies.Count(c => !c.IsArchived),
                     AvailableCopies = b.Copies.Count(c => !c.IsArchived && c.Status == BookCopyStatus.Available)
                 })
@@ -256,6 +270,8 @@ public static class BooksEndpoints
                 PublishYear = entity.PublishYear,
                 PageCount = entity.PageCount,
                 IsArchived = entity.IsArchived,
+                IsFeatured = entity.IsFeatured,
+                CreatedAt = entity.CreatedAt,
                 TotalCopies = activeCopies.Count,
                 AvailableCopies = activeCopies.Count(c => c.Status == BookCopyStatus.Available),
                 WaitlistCount = waitlistCount,

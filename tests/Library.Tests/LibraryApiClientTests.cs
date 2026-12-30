@@ -28,6 +28,34 @@ public class LibraryApiClientTests
     }
 
     [Fact]
+    public async Task GetBooksAsync_AppendsFeaturedOnly()
+    {
+        var handler = JsonHandler("""{"items":[],"page":1,"pageSize":8,"total":0}""");
+        var client = CreateClient(handler);
+
+        await client.GetBooksAsync(null, 1, 8, featuredOnly: true);
+
+        var uri = handler.Requests[0].RequestUri!.ToString();
+        Assert.Contains("featuredOnly=true", uri);
+    }
+
+    [Fact]
+    public async Task GetPublicStatisticsAsync_ReadsPublicStatistics()
+    {
+        var handler = JsonHandler("""{"totalTitles":100,"totalCopies":300,"availableCopies":260,"totalShelves":7}""");
+        var client = CreateClient(handler);
+
+        var result = await client.GetPublicStatisticsAsync();
+
+        Assert.NotNull(result);
+        Assert.Equal(100, result!.TotalTitles);
+        Assert.Equal(300, result.TotalCopies);
+        Assert.Equal(260, result.AvailableCopies);
+        Assert.Equal(7, result.TotalShelves);
+        Assert.Equal("/statistics/public", handler.Requests[0].RequestUri!.AbsolutePath);
+    }
+
+    [Fact]
     public async Task GetAllReservationsAsync_IncludesStatusAndTake()
     {
         var handler = JsonHandler("[]");

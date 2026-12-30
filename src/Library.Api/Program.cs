@@ -3,6 +3,7 @@ using Library.Api.Endpoints;
 using Library.Api.Health;
 using Library.Api.Services;
 using Library.Contracts.Options;
+using Library.Contracts.Security;
 using Library.Data;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
@@ -18,10 +19,13 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
     .Enrich.FromLogContext()
     .WriteTo.Console());
 
-var connectionString = builder.Configuration.GetConnectionString("Postgres")
-    ?? "Host=localhost;Port=5432;Database=library_db;Username=library;Password=library_pass";
-
-builder.Services.AddDbContext<LibraryDbContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddDbContext<LibraryDbContext>((services, options) =>
+{
+    var configuration = services.GetRequiredService<IConfiguration>();
+    var connectionString = configuration.GetConnectionString("Postgres")
+        ?? "Host=localhost;Port=5432;Database=library_db;Username=library;Password=library_pass";
+    options.UseNpgsql(connectionString);
+});
 
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
@@ -58,6 +62,21 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+
+app.Use(async (context, next) =>
+{
+    context.Response.OnStarting(() =>
+    {
+        foreach (var (name, value) in SecurityHeaderValues.All)
+        {
+            context.Response.Headers[name] = value;
+        }
+
+        return Task.CompletedTask;
+    });
+
+    await next();
+});
 
 app.Use(async (context, next) =>
 {

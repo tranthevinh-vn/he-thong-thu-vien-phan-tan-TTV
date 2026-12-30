@@ -28,7 +28,7 @@ public class BookCardViewModel
         CoverImage = string.IsNullOrWhiteSpace(book.CoverTheme) ? "tech" : book.CoverTheme,
         CoverImageUrl = string.IsNullOrWhiteSpace(book.CoverImageUrl) ? null : book.CoverImageUrl,
         Category = book.Category,
-        ShelfLocation = string.IsNullOrWhiteSpace(book.ShelfName) ? "Chưa xếp kệ" : book.ShelfName,
+        ShelfLocation = string.IsNullOrWhiteSpace(book.ShelfName) ? "Chưa xếp tủ" : book.ShelfName,
         TotalCopies = book.TotalCopies,
         AvailableCopies = book.AvailableCopies
     };

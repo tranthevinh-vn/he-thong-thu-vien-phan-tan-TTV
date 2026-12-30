@@ -6,13 +6,13 @@
         </span>
         <div>
             <h2 class="section-head__title">Khám phá tủ sách tại thư viện</h2>
-            <p class="section-head__sub">Chọn kệ chuyên đề phù hợp với sở thích của bạn. Mỗi tủ sách được sắp xếp theo khu vực và mã kệ để bạn dễ tìm.</p>
+            <p class="section-head__sub">Chọn tủ sách chuyên đề phù hợp với sở thích của bạn. Mỗi tủ sách được sắp xếp theo khu vực và mã tủ để bạn dễ tìm.</p>
         </div>
     </div>
 
     @if (Model.Shelves.Count == 0)
     {
-        <div class="alert alert-info mb-0">Chưa có dữ liệu kệ sách để hiển thị.</div>
+        <div class="alert alert-info mb-0">Chưa có dữ liệu tủ sách để hiển thị.</div>
     }
     else
     {
@@ -30,10 +30,10 @@
                     <h3 class="shelf-card__name">@shelf.Name</h3>
                     <p class="shelf-card__area">@shelf.AreaCode</p>
                     <p class="shelf-card__desc">@shelf.Description</p>
-                    @if (Guid.TryParse(shelf.Id, out _))
+                    @if (Guid.TryParse(shelf.Id, out var shelfId))
                     {
                         <a class="shelf-card__link"
-                           asp-controller="Shelves" asp-action="Details" asp-route-id="@shelf.Id"
+                           asp-controller="Books" asp-action="Index" asp-route-shelfId="@shelfId"
                            aria-label="Xem tủ sách @shelf.Name">Xem tủ sách &rarr;</a>
                     }
                     else
@@ -51,7 +51,7 @@
         <div class="promo-banner__content">
             <span class="promo-banner__eyebrow">Tra cứu sách</span>
             <h3 class="promo-banner__title">Tìm cuốn sách phù hợp với bạn</h3>
-            <p class="promo-banner__desc">Tra cứu theo tên sách, tác giả, thể loại hoặc kệ sách và đặt mượn trực tuyến khi còn bản trống.</p>
+            <p class="promo-banner__desc">Tra cứu theo tên sách, tác giả hoặc tủ sách và đặt mượn trực tuyến khi còn bản trống.</p>
         </div>
         <a class="btn promo-banner__cta" asp-controller="Books" asp-action="Index">Xem danh mục sách</a>
     </section>

@@ -94,6 +94,13 @@
                 <label class="form-label" for="new-preview">URL PDF đọc thử</label>
                 <input id="new-preview" name="PreviewPdfUrl" class="form-control" />
             </div>
+            <div class="col-md-6 d-flex align-items-end">
+                <input type="hidden" name="IsFeatured" value="false" />
+                <div class="form-check mb-2">
+                    <input id="new-featured" name="IsFeatured" value="true" type="checkbox" class="form-check-input" />
+                    <label class="form-check-label" for="new-featured">Sách nổi bật (hiển thị trên trang chủ)</label>
+                </div>
+            </div>
             <div class="col-12">
                 <label class="form-label" for="new-description">Mô tả</label>
                 <textarea id="new-description" name="Description" class="form-control" rows="2"></textarea>
@@ -134,7 +141,14 @@
             {
                 var collapseId = "edit-book-" + book.Id.ToString("N");
                 <tr>
-                    <td>@book.Title<br /><small class="text-muted">@book.Isbn</small></td>
+                    <td>
+                        @book.Title
+                        @if (book.IsFeatured)
+                        {
+                            <span class="badge text-bg-warning ms-1">Nổi bật</span>
+                        }
+                        <br /><small class="text-muted">@book.Isbn</small>
+                    </td>
                     <td>@book.Author</td>
                     <td>@book.Category</td>
                     <td>@book.AvailableCopies/@book.TotalCopies</td>
@@ -169,6 +183,9 @@
                         <form method="post" asp-action="SaveBook" asp-route-id="@book.Id" enctype="multipart/form-data" class="row g-2">
                             <input type="hidden" name="CoverImageUrl" value="@book.CoverImageUrl" />
                             <input type="hidden" name="PreviewPdfUrl" value="@book.PreviewPdfUrl" />
+                            <input type="hidden" name="ShelfId" value="@book.ShelfId" />
+                            <input type="hidden" name="PageCount" value="@book.PageCount" />
+                            <input type="hidden" name="PreviewPageCount" value="@book.PreviewPageCount" />
                             <div class="col-md-4"><label class="form-label">Tên sách</label><input name="Title" value="@book.Title" class="form-control" required /></div>
                             <div class="col-md-4"><label class="form-label">Tác giả</label><input name="Author" value="@book.Author" class="form-control" required /></div>
                             <div class="col-md-4"><label class="form-label">ISBN</label><input name="Isbn" value="@book.Isbn" class="form-control" required /></div>
@@ -177,7 +194,14 @@
                             <div class="col-md-2"><label class="form-label">Năm</label><input name="PublishYear" value="@book.PublishYear" type="number" class="form-control" /></div>
                             <div class="col-md-2"><label class="form-label">Theme</label><input name="CoverTheme" value="@book.CoverTheme" class="form-control" /></div>
                             <div class="col-md-2"><label class="form-label">Thay ảnh bìa</label><input name="coverFile" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" /></div>
-                            <div class="col-12"><label class="form-label">Mô tả</label><textarea name="Description" class="form-control" rows="2"></textarea></div>
+                            <div class="col-12">
+                                <input type="hidden" name="IsFeatured" value="false" />
+                                <div class="form-check">
+                                    <input id="edit-featured-@book.Id.ToString("N")" name="IsFeatured" value="true" type="checkbox" class="form-check-input" checked="@book.IsFeatured" />
+                                    <label class="form-check-label" for="edit-featured-@book.Id.ToString("N")">Sách nổi bật (hiển thị trên trang chủ)</label>
+                                </div>
+                            </div>
+                            <div class="col-12"><label class="form-label">Mô tả</label><textarea name="Description" class="form-control" rows="2">@book.Description</textarea></div>
                             <div class="col-12"><button type="submit" class="btn btn-primary btn-sm">Lưu thay đổi</button></div>
                         </form>
                     </td>

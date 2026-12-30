@@ -7,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Library.IntegrationTests;
 
+[Collection("api")]
 public sealed class AuthApiTests : IClassFixture<LibraryApiFactory>
 {
     private static readonly Guid SeedUser = new("11111111-1111-1111-1111-111111111101");

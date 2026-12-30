@@ -3,7 +3,6 @@
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
     var isHome = currentController == "Home" && currentAction == "Index";
     var isBooks = currentController == "Books";
-    var isShelves = currentController == "Shelves";
     var isReservations = currentController == "Reservations";
     var isAdmin = currentController == "Admin";
     var isNotifications = currentController == "Notifications";
@@ -38,9 +37,6 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link @(isBooks ? "active" : null)" aria-current="@(isBooks ? "page" : null)" asp-area="" asp-controller="Books" asp-action="Index">Sách</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link @(isShelves ? "active" : null)" aria-current="@(isShelves ? "page" : null)" asp-area="" asp-controller="Shelves" asp-action="Index">Kệ sách</a>
                         </li>
                         @if (isSignedIn)
                         {

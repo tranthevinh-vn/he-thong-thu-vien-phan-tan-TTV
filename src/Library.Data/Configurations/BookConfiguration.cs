@@ -20,6 +20,8 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
         builder.Property(x => x.PreviewPdfUrl).HasMaxLength(500);
         builder.Property(x => x.PreviewPageCount).HasDefaultValue(5).IsRequired();
         builder.Property(x => x.Publisher).HasMaxLength(150);
+        builder.Property(x => x.IsFeatured).HasDefaultValue(false).IsRequired();
+        builder.Property(x => x.CreatedAt).HasDefaultValueSql("NOW()").IsRequired();
         builder.HasIndex(x => x.Title);
         builder.HasIndex(x => x.Category);
         builder.HasIndex(x => x.ShelfId);

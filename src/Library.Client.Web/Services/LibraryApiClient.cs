@@ -32,6 +32,7 @@ public class LibraryApiClient
         Guid? branchId = null,
         string? sort = null,
         bool includeArchived = false,
+        bool featuredOnly = false,
         CancellationToken ct = default)
     {
         var url = $"/books?page={page}&pageSize={pageSize}&availableOnly={(availableOnly ? "true" : "false")}&includeArchived={(includeArchived ? "true" : "false")}";
@@ -44,12 +45,16 @@ public class LibraryApiClient
         if (yearTo is not null) url += $"&yearTo={yearTo}";
         if (branchId is not null) url += $"&branchId={branchId}";
         if (!string.IsNullOrWhiteSpace(sort)) url += $"&sort={Uri.EscapeDataString(sort)}";
+        if (featuredOnly) url += "&featuredOnly=true";
 
         return await _http.GetFromJsonAsync<PagedResult<BookDto>>(url, JsonOptions, ct);
     }
 
     public async Task<List<string>?> GetCategoriesAsync(CancellationToken ct = default)
         => await _http.GetFromJsonAsync<List<string>>("/books/categories", JsonOptions, ct);
+
+    public async Task<PublicStatisticsDto?> GetPublicStatisticsAsync(CancellationToken ct = default)
+        => await _http.GetFromJsonAsync<PublicStatisticsDto>("/statistics/public", JsonOptions, ct);
 
     public async Task<List<ShelfDto>?> GetShelvesAsync(CancellationToken ct = default)
         => await _http.GetFromJsonAsync<List<ShelfDto>>("/shelves", JsonOptions, ct);

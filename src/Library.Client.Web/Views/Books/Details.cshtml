@@ -39,14 +39,12 @@
         <p class="text-muted mb-3">@book.Author</p>
         <p>@book.Description</p>
         <dl class="row">
-            <dt class="col-sm-4">Thể loại</dt>
-            <dd class="col-sm-8">@book.Category</dd>
             <dt class="col-sm-4">Nhà xuất bản</dt>
             <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(book.Publisher) ? "Đang cập nhật" : book.Publisher)</dd>
             <dt class="col-sm-4">Năm phát hành</dt>
             <dd class="col-sm-8">@(book.PublishYear?.ToString() ?? "Đang cập nhật")</dd>
-            <dt class="col-sm-4">Kệ sách</dt>
-            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(book.ShelfName) ? "Chưa xếp kệ" : book.ShelfName) @book.ShelfAreaCode</dd>
+            <dt class="col-sm-4">Tủ sách</dt>
+            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(book.ShelfName) ? "Chưa xếp tủ" : book.ShelfName) @book.ShelfAreaCode</dd>
             <dt class="col-sm-4">ISBN</dt>
             <dd class="col-sm-8">@book.Isbn</dd>
             <dt class="col-sm-4">Tình trạng</dt>

@@ -4,6 +4,7 @@ using Library.Client.Web.Services;
 using Library.Contracts.Dtos;
 using Library.Contracts.Enums;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace Library.Client.Web.Controllers;
 
@@ -14,9 +15,9 @@ public class BooksController : Controller
 
     public BooksController(LibraryApiClient api) => _api = api;
 
+    [OutputCache(PolicyName = PublicPageOutputCachePolicy.PolicyName)]
     public async Task<IActionResult> Index(
         string? q,
-        string? category,
         Guid? shelfId,
         bool availableOnly,
         string? author,
@@ -33,7 +34,6 @@ public class BooksController : Controller
         var model = new BooksIndexViewModel
         {
             Query = q,
-            Category = category,
             ShelfId = shelfId,
             AvailableOnly = availableOnly,
             Author = author,
@@ -47,16 +47,14 @@ public class BooksController : Controller
 
         try
         {
-            var booksTask = _api.GetBooksAsync(q, page, PageSize, category, shelfId, availableOnly,
-                author, publisher, yearFrom, yearTo, branchId, sort, ct: ct);
-            var categoriesTask = _api.GetCategoriesAsync(ct);
+            var booksTask = _api.GetBooksAsync(q, page, PageSize, shelfId: shelfId, availableOnly: availableOnly,
+                author: author, publisher: publisher, yearFrom: yearFrom, yearTo: yearTo, branchId: branchId, sort: sort, ct: ct);
             var shelvesTask = _api.GetShelvesAsync(ct);
             var branchesTask = _api.GetBranchesAsync(ct: ct);
 
-            await Task.WhenAll(booksTask, categoriesTask, shelvesTask, branchesTask);
+            await Task.WhenAll(booksTask, shelvesTask, branchesTask);
 
             model.Result = booksTask.Result ?? model.Result;
-            model.Categories = categoriesTask.Result ?? new List<string>();
             model.Shelves = shelvesTask.Result ?? new List<ShelfDto>();
             model.Branches = branchesTask.Result ?? new List<BranchDto>();
         }
@@ -68,6 +66,7 @@ public class BooksController : Controller
         return View(model);
     }
 
+    [OutputCache(PolicyName = PublicPageOutputCachePolicy.PolicyName)]
     public async Task<IActionResult> Details(Guid id, CancellationToken ct = default)
     {
         BookDetailDto? book;

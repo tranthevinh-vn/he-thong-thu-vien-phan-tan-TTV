@@ -10,10 +10,14 @@ public static class SeedData
     public const string DemoPasswordHash = "AQAAAAIAAYagAAAAEIn8yBMrnqmhz2545bz6WaEFfxRUtwi0+zIxGRE8Pl/ThndN5owNe21KuzXqkARNgw==";
 
     public static readonly Guid CenterBranchId = new("55555555-5555-5555-5555-555555555501");
+    public static readonly Guid Branch2Id = new("55555555-5555-5555-5555-555555555502");
+    public static readonly Guid Branch3Id = new("55555555-5555-5555-5555-555555555503");
 
     public static readonly Branch[] Branches =
     {
-        new() { Id = CenterBranchId, Code = "TT", Name = "Chi nhánh Trung tâm", Address = "Số 1 Đại Cồ Việt, Hà Nội", Phone = "024 3869 1234", IsActive = true, CreatedAt = SeedTimestamp }
+        new() { Id = CenterBranchId, Code = "TT", Name = "Chi nhánh Trung tâm", Address = "Số 1 Đại Cồ Việt, Hà Nội", Phone = "024 3869 1234", IsActive = true, CreatedAt = SeedTimestamp },
+        new() { Id = Branch2Id, Code = "CS2", Name = "Chi nhánh Cơ sở 2", Address = "Số 2 Phố Huế, Hà Nội", Phone = "024 3869 5678", IsActive = true, CreatedAt = SeedTimestamp },
+        new() { Id = Branch3Id, Code = "CS3", Name = "Chi nhánh Cơ sở 3", Address = "Số 3 Nguyễn Trãi, Hà Nội", Phone = "024 3869 9012", IsActive = true, CreatedAt = SeedTimestamp }
     };
 
     public static readonly User[] Users =
@@ -35,7 +39,7 @@ public static class SeedData
         new() { Id = new Guid("44444444-4444-4444-4444-444444444407"), Name = "Danh nhân thế giới", AreaCode = "Khu A – Kệ DN07", Animal = "mouse", Description = "Tiểu sử, câu chuyện về các danh nhân và nhà khoa học.", IsRestocking = false }
     };
 
-    public static readonly Book[] Books =
+    private static readonly Book[] CuratedBooks =
     {
         new()
         {
@@ -549,6 +553,167 @@ public static class SeedData
         }
     };
 
+    public static readonly Book[] Books = BuildBooks();
+
+    private static Book[] BuildBooks()
+    {
+        var categories = new[]
+        {
+            "Văn học",
+            "Khoa học tự nhiên",
+            "Kỹ năng sống",
+            "Lịch sử",
+            "Công nghệ thông tin",
+            "Nghệ thuật",
+            "Danh nhân"
+        };
+        var shelfIds = new[]
+        {
+            new Guid("44444444-4444-4444-4444-444444444401"),
+            new Guid("44444444-4444-4444-4444-444444444402"),
+            new Guid("44444444-4444-4444-4444-444444444403"),
+            new Guid("44444444-4444-4444-4444-444444444404"),
+            new Guid("44444444-4444-4444-4444-444444444405"),
+            new Guid("44444444-4444-4444-4444-444444444406"),
+            new Guid("44444444-4444-4444-4444-444444444407")
+        };
+        var themes = new[] { "architecture", "economy", "science", "tech" };
+        var extraTitles = new (string Title, string Author, string Publisher, int Year, int Pages, int ShelfIndex)[]
+        {
+            ("Số đỏ", "Vũ Trọng Phụng", "NXB Văn học", 2018, 320, 0),
+            ("Tắt đèn", "Ngô Tất Tố", "NXB Văn học", 2019, 280, 0),
+            ("Lão Hạc", "Nam Cao", "NXB Văn học", 2020, 240, 0),
+            ("Vợ nhặt", "Kim Lân", "NXB Văn học", 2017, 210, 0),
+            ("Truyện ngắn Nguyễn Minh Châu", "Nguyễn Minh Châu", "NXB Giáo dục", 2016, 350, 0),
+            ("Người lái đò sông Đà", "Nguyễn Tuân", "NXB Văn học", 2020, 250, 0),
+            ("Gió lạnh đầu mùa", "Thạch Lam", "NXB Hội Nhà văn", 2018, 230, 0),
+            ("Nỗi buồn chiến tranh", "Bảo Ninh", "NXB Trẻ", 2019, 412, 0),
+            ("Hà Nội băm sáu phố phường", "Thạch Lam", "NXB Hội Nhà văn", 2016, 220, 0),
+            ("Tùy bút Nguyễn Tuân", "Nguyễn Tuân", "NXB Văn học", 2015, 300, 0),
+
+            ("Vũ trụ trong vỏ hạt dẻ", "Stephen Hawking", "NXB Trẻ", 2019, 320, 1),
+            ("Sapiens: Lược sử loài người", "Yuval Noah Harari", "NXB Thế giới", 2020, 560, 1),
+            ("Nguồn gốc các loài", "Charles Darwin", "NXB Tri thức", 2018, 520, 1),
+            ("Hóa học vui", "Nhiều tác giả", "NXB Giáo dục", 2017, 280, 1),
+            ("Vật lý lượng tử cho người bận rộn", "Nhiều tác giả", "NXB Tri thức", 2021, 300, 1),
+            ("Thế giới vi mô", "Nhiều tác giả", "NXB Khoa học tự nhiên", 2020, 260, 1),
+            ("Toán học và trí tưởng tượng", "Nhiều tác giả", "NXB Giáo dục", 2019, 340, 1),
+            ("Địa chất học đại cương", "Nhiều tác giả", "NXB Đại học Quốc gia", 2018, 420, 1),
+            ("Sinh thái học và môi trường", "Nhiều tác giả", "NXB Khoa học tự nhiên", 2022, 390, 1),
+            ("Thiên văn học quan sát", "Nhiều tác giả", "NXB Tri thức", 2021, 360, 1),
+
+            ("Tư duy nhanh và chậm", "Daniel Kahneman", "NXB Thế giới", 2019, 620, 2),
+            ("Sức mạnh của thói quen", "Charles Duhigg", "NXB Lao động", 2018, 450, 2),
+            ("Dám bị ghét", "Ichiro Kishimi", "NXB Dân trí", 2020, 360, 2),
+            ("Grit: Bền bỉ", "Angela Duckworth", "NXB Lao động", 2021, 420, 2),
+            ("Làm việc sâu", "Cal Newport", "NXB Dân trí", 2022, 380, 2),
+            ("Nghệ thuật tư duy rành mạch", "Rolf Dobelli", "NXB Thế giới", 2017, 330, 2),
+            ("Kỹ năng giao tiếp hiệu quả", "Nhiều tác giả", "NXB Lao động", 2019, 240, 2),
+            ("Quản lý thời gian theo phương pháp Pomodoro", "Francesco Cirillo", "NXB Lao động", 2020, 220, 2),
+            ("Tài chính cá nhân cho người mới bắt đầu", "Nhiều tác giả", "NXB Tài chính", 2022, 280, 2),
+            ("Mindset: Tư duy phát triển", "Carol Dweck", "NXB Dân trí", 2021, 400, 2),
+
+            ("Hồ Chí Minh: Tác phẩm và cuộc đời", "Nhiều tác giả", "NXB Chính trị Quốc gia", 2020, 420, 3),
+            ("Lịch sử Việt Nam từ nguồn gốc đến thế kỷ XIX", "Nhiều tác giả", "NXB Giáo dục", 2019, 480, 3),
+            ("Việt Nam sử lược", "Trần Trọng Kim", "NXB Văn học", 2018, 520, 3),
+            ("Đại Việt sử ký toàn thư (trích)", "Ngô Sĩ Liên", "NXB Khoa học xã hội", 2017, 600, 3),
+            ("Chiến thắng Điện Biên Phủ", "Nhiều tác giả", "NXB Chính trị Quốc gia", 2019, 360, 3),
+            ("Tuyên ngôn độc lập và giá trị lịch sử", "Nhiều tác giả", "NXB Chính trị Quốc gia", 2020, 300, 3),
+            ("Hành trình tìm đường cứu nước của Nguyễn Ái Quốc", "Nhiều tác giả", "NXB Chính trị Quốc gia", 2021, 350, 3),
+            ("Lịch sử thế giới cận đại", "Nhiều tác giả", "NXB Giáo dục", 2018, 410, 3),
+            ("Văn hóa và lịch sử Việt Nam", "Nhiều tác giả", "NXB Khoa học xã hội", 2019, 390, 3),
+            ("Ký ức lịch sử và truyền thống cách mạng", "Nhiều tác giả", "NXB Chính trị Quốc gia", 2021, 280, 3),
+
+            ("Cấu trúc dữ liệu và giải thuật", "Nhiều tác giả", "NXB Giáo dục", 2020, 480, 4),
+            ("Lập trình Python cơ bản", "Nhiều tác giả", "NXB Bách Khoa", 2021, 420, 4),
+            ("Nhập môn trí tuệ nhân tạo", "Nhiều tác giả", "NXB Bách Khoa", 2022, 520, 4),
+            ("Mạng máy tính và Internet", "Nhiều tác giả", "NXB Giáo dục", 2019, 400, 4),
+            ("Cơ sở dữ liệu quan hệ", "Nhiều tác giả", "NXB Bách Khoa", 2020, 450, 4),
+            ("An toàn thông tin cho người dùng", "Nhiều tác giả", "NXB Thông tin và Truyền thông", 2021, 360, 4),
+            ("Thiết kế web hiện đại", "Nhiều tác giả", "NXB Bách Khoa", 2022, 380, 4),
+            ("Học máy ứng dụng", "Nhiều tác giả", "NXB Bách Khoa", 2022, 500, 4),
+            ("Điện tử cơ bản cho học sinh", "Nhiều tác giả", "NXB Giáo dục", 2018, 300, 4),
+            ("Sáng tạo với Arduino và robot", "Nhiều tác giả", "NXB Trẻ", 2021, 340, 4),
+
+            ("Lịch sử nghệ thuật", "Ernst Gombrich", "NXB Tri thức", 2019, 680, 5),
+            ("Những nguyên lý thiết kế", "Nhiều tác giả", "NXB Xây dựng", 2020, 320, 5),
+            ("Màu sắc và bố cục", "Nhiều tác giả", "NXB Mỹ thuật", 2018, 280, 5),
+            ("Âm nhạc cổ điển nhập môn", "Nhiều tác giả", "NXB Âm nhạc", 2019, 340, 5),
+            ("Nhiếp ảnh: Ngôn ngữ ánh sáng", "Nhiều tác giả", "NXB Văn hóa", 2021, 300, 5),
+            ("Kiến trúc Việt Nam truyền thống", "Nhiều tác giả", "NXB Xây dựng", 2020, 360, 5),
+            ("Hội họa Ấn tượng", "Nhiều tác giả", "NXB Mỹ thuật", 2017, 310, 5),
+            ("Thiết kế đồ họa thực hành", "Nhiều tác giả", "NXB Văn hóa", 2022, 330, 5),
+            ("Điện ảnh: Nghệ thuật kể chuyện", "Nhiều tác giả", "NXB Thế giới", 2021, 400, 5),
+            ("Mỹ thuật ứng dụng đương đại", "Nhiều tác giả", "NXB Mỹ thuật", 2022, 290, 5),
+
+            ("Bill Gates: Cuộc đời và sự nghiệp", "Nhiều tác giả", "NXB Thế giới", 2020, 480, 6),
+            ("Warren Buffett: Đầu tư và triết lý sống", "Nhiều tác giả", "NXB Tài chính", 2019, 420, 6),
+            ("Nelson Mandela: Cuộc đời vĩ đại", "Nhiều tác giả", "NXB Thế giới", 2018, 520, 6),
+            ("Marie Curie và khoa học hiện đại", "Nhiều tác giả", "NXB Khoa học", 2019, 360, 6),
+            ("Ada Lovelace: Người tiên phong máy tính", "Nhiều tác giả", "NXB Bách Khoa", 2021, 300, 6),
+            ("Alan Turing: Trí tuệ và bí ẩn", "Nhiều tác giả", "NXB Thế giới", 2020, 380, 6),
+            ("Stephen Hawking: Vũ trụ và cuộc đời", "Nhiều tác giả", "NXB Trẻ", 2021, 350, 6),
+            ("Những danh nhân Việt Nam tiêu biểu", "Nhiều tác giả", "NXB Giáo dục", 2020, 320, 6),
+            ("Katherine Johnson: Người tính toán của NASA", "Nhiều tác giả", "NXB Thế giới", 2022, 280, 6),
+            ("Nikola Tesla: Thiên tài điện học", "Nhiều tác giả", "NXB Khoa học", 2019, 360, 6)
+        };
+
+        var books = new List<Book>(CuratedBooks.Length + extraTitles.Length);
+        for (var i = 0; i < CuratedBooks.Length; i++)
+        {
+            var book = CuratedBooks[i];
+            book.IsFeatured = false;
+            book.CreatedAt = SeedTimestamp.AddDays(i * 3);
+            books.Add(book);
+        }
+
+        for (var i = 0; i < extraTitles.Length; i++)
+        {
+            var item = extraTitles[i];
+            var shelfIndex = item.ShelfIndex;
+            var index = books.Count;
+            books.Add(new Book
+            {
+                Id = new Guid($"22222222-2222-2222-2222-{(231 + i):D12}"),
+                Title = item.Title,
+                Author = item.Author,
+                Isbn = GenerateIsbn13(i),
+                Category = categories[shelfIndex],
+                Description = $"{item.Title} của {item.Author} là đầu sách tiêu biểu thuộc nhóm {categories[shelfIndex]}, phù hợp cho bạn đọc tham khảo và nghiên cứu.",
+                CoverTheme = themes[i % themes.Length],
+                CoverImageUrl = null,
+                PreviewPdfUrl = null,
+                PreviewPageCount = 0,
+                Publisher = item.Publisher,
+                PublishYear = item.Year,
+                PageCount = item.Pages,
+                ShelfId = shelfIds[shelfIndex],
+                CreatedAt = SeedTimestamp.AddDays(index * 3)
+            });
+        }
+
+        var featuredIndexes = new HashSet<int> { 0, 4, 9, 14, 19, 24, 32, 42, 53, 65, 78, 90 };
+        for (var i = 0; i < books.Count; i++)
+        {
+            books[i].IsFeatured = featuredIndexes.Contains(i);
+        }
+
+        return books.ToArray();
+    }
+
+    private static string GenerateIsbn13(int sequence)
+    {
+        var base12 = $"978604{200000 + sequence:D6}";
+        var sum = 0;
+        for (var i = 0; i < 12; i++)
+        {
+            sum += (base12[i] - '0') * (i % 2 == 0 ? 1 : 3);
+        }
+
+        var checkDigit = (10 - sum % 10) % 10;
+        return base12 + checkDigit;
+    }
+
     public static readonly BookCopy[] BookCopies = BuildCopies();
 
     private static BookCopy[] BuildCopies()
@@ -559,12 +724,25 @@ public static class SeedData
         {
             for (var copyIndex = 1; copyIndex <= 3; copyIndex++)
             {
+                var branchId = copyIndex switch
+                {
+                    1 => CenterBranchId,
+                    2 => Branch2Id,
+                    _ => Branch3Id
+                };
+                var status = copyIndex switch
+                {
+                    1 => BookCopyStatus.Available,
+                    2 when bookIndex > 0 && bookIndex % 5 == 0 => BookCopyStatus.Borrowed,
+                    3 when bookIndex > 0 && bookIndex % 7 == 0 => BookCopyStatus.Reserved,
+                    _ => BookCopyStatus.Available
+                };
                 copies.Add(new BookCopy
                 {
                     Id = new Guid($"33333333-3333-3333-3333-{bookIndex + 1:0000}{copyIndex:00000000}"),
                     BookId = Books[bookIndex].Id,
-                    BranchId = CenterBranchId,
-                    Status = BookCopyStatus.Available
+                    BranchId = branchId,
+                    Status = status
                 });
             }
         }

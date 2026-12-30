@@ -17,6 +17,7 @@ public class BookUpsertRequest
     public int? PublishYear { get; set; }
     public int? PageCount { get; set; }
     public Guid? ShelfId { get; set; }
+    public bool IsFeatured { get; set; }
 }
 
 public class BookCopyUpsertRequest

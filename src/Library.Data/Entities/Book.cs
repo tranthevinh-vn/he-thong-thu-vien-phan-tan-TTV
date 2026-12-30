@@ -20,6 +20,8 @@ public class Book
     public Guid? ShelfId { get; set; }
     public Shelf? Shelf { get; set; }
     public bool IsArchived { get; set; }
+    public bool IsFeatured { get; set; }
+    public DateTime CreatedAt { get; set; }
 
     public ICollection<BookCopy> Copies { get; set; } = new List<BookCopy>();
     public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();

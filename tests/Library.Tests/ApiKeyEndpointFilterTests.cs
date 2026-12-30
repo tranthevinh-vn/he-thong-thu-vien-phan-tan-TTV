@@ -43,14 +43,15 @@ public class ApiKeyEndpointFilterTests
     }
 
     [Fact]
-    public async Task EmptyConfiguredKey_SkipsValidation()
+    public async Task EmptyConfiguredKey_ReturnsUnauthorized()
     {
         var context = CreateContext("");
         var called = false;
 
-        await InvokeAsync(context, () => called = true);
+        var result = await InvokeAsync(context, () => called = true);
 
-        Assert.True(called);
+        Assert.False(called);
+        Assert.Equal(StatusCodes.Status401Unauthorized, await ExecuteAsync(result, context));
     }
 
     [Fact]

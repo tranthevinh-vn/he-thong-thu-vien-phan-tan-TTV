@@ -58,9 +58,15 @@ public sealed class BooksApiTests : IClassFixture<LibraryApiFactory>
         Assert.All(byShelf.Items, b =>
         {
             Assert.Equal(shelf.Name, b.ShelfName);
-            Assert.False(string.IsNullOrWhiteSpace(b.CoverImageUrl));
-            Assert.False(string.IsNullOrWhiteSpace(b.PreviewPdfUrl));
-            Assert.Equal(5, b.PreviewPageCount);
+            if (b.CoverImageUrl is not null)
+            {
+                Assert.False(string.IsNullOrWhiteSpace(b.PreviewPdfUrl));
+                Assert.Equal(5, b.PreviewPageCount);
+            }
+            else
+            {
+                Assert.False(string.IsNullOrWhiteSpace(b.CoverTheme));
+            }
         });
 
         var category = Uri.EscapeDataString("Công nghệ thông tin");
@@ -94,6 +100,64 @@ public sealed class BooksApiTests : IClassFixture<LibraryApiFactory>
         Assert.Equal("/previews/chi-pheo.pdf", detail.PreviewPdfUrl);
         Assert.Equal(5, detail.PreviewPageCount);
         Assert.Equal(3, detail.TotalCopies);
+    }
+
+    [IntegrationFact]
+    public async Task Books_FeaturedOnly_ReturnsFeaturedBooks()
+    {
+        var client = _factory.CreateClient();
+
+        var featured = await client.GetFromJsonAsync<PagedResult<BookDto>>("/books?featuredOnly=true&pageSize=50");
+
+        Assert.NotNull(featured);
+        Assert.Equal(12, featured!.Items.Count);
+        Assert.All(featured.Items, b => Assert.True(b.IsFeatured));
+    }
+
+    [IntegrationFact]
+    public async Task Books_SortByNewest_OrdersByCreatedAtDescending()
+    {
+        var client = _factory.CreateClient();
+
+        var newest = await client.GetFromJsonAsync<PagedResult<BookDto>>("/books?sort=newest&pageSize=100");
+
+        Assert.NotNull(newest);
+        Assert.NotEmpty(newest!.Items);
+        for (var i = 1; i < newest.Items.Count; i++)
+        {
+            Assert.True(newest.Items[i - 1].CreatedAt >= newest.Items[i].CreatedAt);
+        }
+    }
+
+    [IntegrationFact]
+    public async Task Books_SortByYear_SupportsDescAscAndLegacyAlias()
+    {
+        var client = _factory.CreateClient();
+
+        var yearDesc = await client.GetFromJsonAsync<PagedResult<BookDto>>("/books?sort=year_desc&pageSize=100");
+        var yearAlias = await client.GetFromJsonAsync<PagedResult<BookDto>>("/books?sort=year&pageSize=100");
+        var yearAsc = await client.GetFromJsonAsync<PagedResult<BookDto>>("/books?sort=year_asc&pageSize=100");
+
+        Assert.NotNull(yearDesc);
+        Assert.NotNull(yearAlias);
+        Assert.NotNull(yearAsc);
+        Assert.Equal(yearDesc!.Items.Select(b => b.Id), yearAlias!.Items.Select(b => b.Id));
+        Assert.True(yearDesc.Items[0].PublishYear >= yearDesc.Items[^1].PublishYear);
+        Assert.True(yearAsc!.Items[0].PublishYear <= yearAsc.Items[^1].PublishYear);
+    }
+
+    [IntegrationFact]
+    public async Task PublicStatistics_ReturnsExpandedCatalogCounts()
+    {
+        var client = _factory.CreateClient();
+
+        var stats = await client.GetFromJsonAsync<PublicStatisticsDto>("/statistics/public");
+
+        Assert.NotNull(stats);
+        Assert.Equal(100, stats!.TotalTitles);
+        Assert.Equal(300, stats.TotalCopies);
+        Assert.Equal(7, stats.TotalShelves);
+        Assert.InRange(stats.AvailableCopies, 1, 300);
     }
 }
 

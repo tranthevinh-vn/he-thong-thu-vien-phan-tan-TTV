@@ -1,4 +1,5 @@
-﻿using Library.Contracts.Dtos;
+﻿using Library.Api.Services;
+using Library.Contracts.Dtos;
 using Library.Contracts.Enums;
 using Library.Data;
 using Microsoft.EntityFrameworkCore;
@@ -43,6 +44,34 @@ public static class StatisticsEndpoints
             return Results.Ok(dto);
         })
         .WithName("GetReservationStatistics");
+
+        group.MapGet("/public", async (LibraryDbContext db, ICacheService cache, CancellationToken ct) =>
+        {
+            const string cacheKey = "statistics:public";
+            var cached = await cache.GetAsync<PublicStatisticsDto>(cacheKey, ct);
+            if (cached is not null)
+            {
+                return Results.Ok(cached);
+            }
+
+            var totalTitles = await db.Books.AsNoTracking().CountAsync(b => !b.IsArchived, ct);
+            var totalCopies = await db.BookCopies.AsNoTracking().CountAsync(c => !c.IsArchived, ct);
+            var availableCopies = await db.BookCopies.AsNoTracking()
+                .CountAsync(c => !c.IsArchived && c.Status == BookCopyStatus.Available, ct);
+            var totalShelves = await db.Shelves.AsNoTracking().CountAsync(ct);
+
+            var dto = new PublicStatisticsDto
+            {
+                TotalTitles = totalTitles,
+                TotalCopies = totalCopies,
+                AvailableCopies = availableCopies,
+                TotalShelves = totalShelves
+            };
+
+            await cache.SetAsync(cacheKey, dto, TimeSpan.FromSeconds(60), ct);
+            return Results.Ok(dto);
+        })
+        .WithName("GetPublicStatistics");
 
         return app;
     }
