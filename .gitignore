@@ -27,6 +27,7 @@ coverage/
 ## Logs
 *.log
 logs/
+output.txt
 
 ## OS
 .DS_Store

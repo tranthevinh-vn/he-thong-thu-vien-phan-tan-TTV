@@ -9,6 +9,7 @@ public sealed class PublicPageOutputCachePolicy : IOutputCachePolicy
     public const string PolicyName = "PublicPage";
     public const string CacheStatusHeader = "X-OutputCache";
     private const string TempDataCookieMarker = "TempData";
+    private const string CacheHitItemKey = "__PublicPageOutputCacheHit";
     private readonly TimeSpan _duration;
 
     private static readonly string[] AllowedCookieNames =
@@ -28,7 +29,8 @@ public sealed class PublicPageOutputCachePolicy : IOutputCachePolicy
 
     public ValueTask CacheRequestAsync(OutputCacheContext context, CancellationToken cancellationToken)
     {
-        var allow = CanCache(context.HttpContext);
+        var httpContext = context.HttpContext;
+        var allow = CanCache(httpContext);
         context.EnableOutputCaching = allow;
         context.AllowCacheLookup = allow;
         context.AllowCacheStorage = allow;
@@ -36,6 +38,15 @@ public sealed class PublicPageOutputCachePolicy : IOutputCachePolicy
         if (allow)
         {
             context.ResponseExpirationTimeSpan = _duration;
+            // Response headers are frozen once the endpoint starts writing the body.
+            // Set the diagnostic header in OnStarting so it is not captured into the
+            // cached headers (a cached MISS would otherwise overwrite a later HIT).
+            httpContext.Response.OnStarting(() =>
+            {
+                httpContext.Response.Headers[CacheStatusHeader] =
+                    httpContext.Items.ContainsKey(CacheHitItemKey) ? "HIT" : "MISS";
+                return Task.CompletedTask;
+            });
         }
 
         return ValueTask.CompletedTask;
@@ -43,7 +54,7 @@ public sealed class PublicPageOutputCachePolicy : IOutputCachePolicy
 
     public ValueTask ServeFromCacheAsync(OutputCacheContext context, CancellationToken cancellationToken)
     {
-        context.HttpContext.Response.Headers[CacheStatusHeader] = "HIT";
+        context.HttpContext.Items[CacheHitItemKey] = true;
         return ValueTask.CompletedTask;
     }
 
@@ -72,11 +83,6 @@ public sealed class PublicPageOutputCachePolicy : IOutputCachePolicy
                     return ValueTask.CompletedTask;
                 }
             }
-        }
-
-        if (context.AllowCacheStorage)
-        {
-            httpContext.Response.Headers[CacheStatusHeader] = "MISS";
         }
 
         return ValueTask.CompletedTask;

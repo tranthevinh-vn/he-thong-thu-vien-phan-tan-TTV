@@ -73,7 +73,7 @@ builder.Services.AddHostedService<OrphanCoverCleanupService>();
 
 var app = builder.Build();
 
-//app.UseMiddleware<SecurityHeadersMiddleware>();
+app.UseMiddleware<SecurityHeadersMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
